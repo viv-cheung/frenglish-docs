@@ -14,3 +14,4 @@ We are always working on supporting more file types. Feel free to reach out to u
 - HTML ['html']
 - Markdown ['md', 'mdx']
 - DOCX ['docx', 'doc']
+- PowerPoint ['pptx', 'ppt']

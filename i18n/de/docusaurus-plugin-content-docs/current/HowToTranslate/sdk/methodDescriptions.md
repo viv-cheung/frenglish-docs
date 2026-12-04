@@ -19,7 +19,6 @@ Konfigurationsoptionen, die steuern, _was_ übersetzt wird und _wie_, können un
 
 - **rules** (String, optional) – Allgemeine Anweisungen für die Übersetzer (z. B. Tonfall, Terminologie, Stil). Gelten für alle Zielsprachen, sofern sie nicht durch sprachspezifische Regeln überschrieben werden.
 - **rulesPerLanguage** (Array von `{ language, rules }`, optional) – Überschreibt Regeln für bestimmte Zielsprachen. Jeder Eintrag enthält einen Sprachcode (z. B. `"fr"`) und einen `rules`-String. Nützlich, wenn eine Sprache einen anderen Stil oder andere Begriffe benötigt.
-- **implicitRules** (Array, optional) – Strukturierte implizite Regeln, die von der Übersetzungs-Pipeline angewendet werden.
 
 ### Include- und Exclude-Filter (Schlüsselfilter)
 Schlüsselfilter steuern, welche **Schlüssel** in Ihrem JSON (oder anderen strukturierten Inhalten) zur Übersetzung gesendet werden. Sie beziehen sich auf den Schlüsselpfad (z. B. oberster Schlüssel `"title"` oder verschachtelter Pfad wie `"meta.description"`).
@@ -86,7 +85,7 @@ Sie können Schlüsselfilter in `partialConfig` beim Aufruf von `translate()` ü
 ### translate
 
 ```javascript
-translate(contents: string[], isFullTranslation: boolean, filenames: string[], partialConfig: PartialConfiguration): Promise<RequestTranslationResponse>
+translate(content: string[], isFullTranslation?: boolean, filenames?: string[], partialConfig?: PartialConfiguration): Promise<RequestTranslationResponse>
 ```
 
 Sendet Inhalte zur Übersetzung. Diese Methode übernimmt das Polling automatisch und gibt die übersetzten Inhalte zurück, sobald sie fertig sind.
@@ -94,16 +93,16 @@ Sendet Inhalte zur Übersetzung. Diese Methode übernimmt das Polling automatisc
 #### Parameter:
 
 - content: string\[] – Ein Array von Textinhalten, die übersetzt werden sollen. Jedes Element steht für einen separaten Inhalt.
-- fullTranslation: boolean (optional, Standardwert: false) – Steuert das Übersetzungsverhalten:
+- isFullTranslation: boolean (optional, Standardwert false) - Steuert das Übersetzungsverhalten:
   - Wenn false (Standard): Optimiert die Übersetzung, indem bereits übersetzte Inhalte in der Datenbank überprüft werden. Nur neue oder geänderte Inhalte werden übersetzt, was Zeit und Kosten spart.
   - Wenn true: Erzwingt eine vollständige Neuübersetzung aller Inhalte und ignoriert vorhandene Übersetzungen.
 - filenames: string\[] (optional) – Ein Array von Dateinamen, das jedem Inhalt zugeordnet ist. Dient zur Nachverfolgung und Identifikation der Übersetzungen im Projekt. Falls angegeben, muss die Länge mit dem Content-Array übereinstimmen. Die Dateinamen sollten Dateiendungen enthalten (z. B. .json).
 - partialConfig: PartialConfiguration (optional) – Überschreibt die Standardkonfigurationseinstellungen für diese Übersetzung. Hauptoptionen:
   - **originLanguage**, **languages** – Quell- und Zielsprachcodes.
-  - **rules**, **rulesPerLanguage**, **implicitRules** – Übersetzungsregeln (siehe [Regeln und Schlüsselfilter](#rules-and-key-filters)).
+  - **rules**, **rulesPerLanguage** – Übersetzungsregeln (siehe [Regeln und Schlüsselfilter](#rules-and-key-filters)).
   - **keyFilters** – `{ includeFilters: string[], excludeFilters: string[] } | null`, um Schlüssel von der Übersetzung ein- oder auszuschließen (siehe [Include- und Exclude-Filter](#include-and-exclude-filters-key-filters)).
   - **keyFiltersPerLanguage** – Sprachspezifische Überschreibungen für Schlüsselfilter (siehe [Include- und Exclude-Filter](#include-and-exclude-filters-key-filters)).
-  - **autoMergeToBaseBranch**, **useThisConfig** – Weitere Verhaltensoptionen.
+  - **autoMergeToBaseBranch** – Einstellung für das automatische Zusammenführen.
 
 #### Rückgabewert:
 Ein Promise, das auf ein RequestTranslationResponse-Objekt mit folgenden Inhalten aufgelöst wird:
@@ -167,17 +166,18 @@ const translation = await frenglish.translate(contents, false, filenames, partia
 ### translateString
 
 ```javascript
-translateString(text: string, targetLanguage: string, partialConfig: PartialConfiguration): Promise<string>
+translateString(content: string | string[], lang: string, isFullTranslation?: boolean, partialConfig?: PartialConfiguration): Promise<string | string[] | undefined>
 ```
 
 #### Parameter:
 
-- content: string – Der zu übersetzende Text.
+- content: string | string\[] - Der zu übersetzende Text oder ein Array von Texten.
 - lang: string – Der Sprachcode der Zielsprache (z. B. 'fr' für Französisch).
+- isFullTranslation: boolean (optional, Standardwert false) - Ist der Wert true, wird der Text erneut übersetzt, auch wenn bereits eine Übersetzung vorhanden ist.
 - partialConfig: PartialConfiguration (optional) – Überschreibt die Standardkonfiguration für diese Übersetzung. Gleiche Struktur wie bei der translate()-Methode.
 
 #### Rückgabewert:
-Ein Promise, das auf den übersetzten String aufgelöst wird.
+Ein Promise, das mit der übersetzten Zeichenfolge erfüllt wird oder, falls ein Array übergeben wurde, mit einem Array übersetzter Zeichenfolgen.
 
 #### Beispiel:
 
@@ -194,43 +194,6 @@ try {
 
 - Löst einen Fehler aus, wenn die Zielsprache nicht unterstützt wird.
 - Löst einen Fehler aus, wenn die Übersetzungsanfrage fehlschlägt oder das Polling die maximal erlaubte Zeit überschreitet.
-
-### upload
-
-```javascript
-upload(content: string, filename: string): Promise<void>
-```
-
-Lädt Dateien hoch, die als Basisvergleich für Übersetzungen dienen. Dies kann helfen, Übersetzungen durch Kontext zu optimieren.
-
-#### Parameter:
-files: FileContentWithLanguage\[] – Ein Array von Dateien mit Inhalt und Sprachinformation.
-Rückgabewert:
-
-Ein Promise, das aufgelöst wird, wenn die Dateien erfolgreich hochgeladen wurden.
-
-#### Beispiel:
-
-```javascript
-const files = [
-  {
-    language: 'en',
-    filename: 'app.json',
-    content: '{"welcome": "Welcome to the app!"}'
-  }
-];
-
-try {
-  await frenglish.upload(files);
-  console.log('Files uploaded successfully.');
-} catch (error) {
-  console.error('Error uploading files:', error.message);
-}
-```
-
-#### Fehler:
-
-- Löst einen Fehler aus, wenn das Hochladen fehlschlägt.
 
 ### getTranslationContent
 
@@ -264,7 +227,7 @@ try {
 ### getDefaultConfiguration
 
 ```javascript
-getDefaultConfiguration(): Promise<string>
+getDefaultConfiguration(): Promise<Configuration>
 ```
 
 Ruft die Standardkonfiguration für das Frenglish SDK ab.
@@ -341,28 +304,3 @@ try {
 #### Fehler:
 
 - Löst einen Fehler aus, wenn die Anfrage fehlschlägt.
-
-### registerWebhook
-
-```javascript
-registerWebhook(webhookUrl: string): Promise<void>
-```
-
-Registriert eine Webhook-URL, um Benachrichtigungen zu erhalten, wenn eine Übersetzung abgeschlossen ist. Dies ist optional, aber nützlich für die asynchrone Verarbeitung von Übersetzungsergebnissen.
-
-#### Parameter:
-
-- webhookUrl: string – Die URL deines Webhook-Endpunkts, an den Benachrichtigungen gesendet werden sollen.
-
-#### Rückgabewert:
-Ein Promise, das aufgelöst wird, wenn der Webhook erfolgreich registriert wurde.
-
-#### Beispiel:
-
-```javascript
-await frenglish.registerWebhook('https://yourdomain.com/webhook-endpoint');
-```
-
-#### Fehler:
-
-- Löst einen Fehler aus, wenn die Registrierung fehlschlägt, z. B. wegen einer ungültigen URL oder Netzwerkproblemen.

@@ -22,7 +22,6 @@ Configuration options that control *what* gets translated and *how* can be group
 
 - **rules** (string, optional) – General instructions for the translator (e.g. tone, terminology, style). Applied to all target languages unless overridden by language-specific rules.
 - **rulesPerLanguage** (array of `{ language, rules }`, optional) – Override rules for specific target languages. Each entry has a language code (e.g. `"fr"`) and a `rules` string. Useful when one locale needs different style or terminology.
-- **implicitRules** (array, optional) – Structured implicit rules applied by the translation pipeline.
 
 ### Include and exclude filters (key filters)
 
@@ -92,7 +91,7 @@ You can pass key filters in `partialConfig` when calling `translate()`; see the 
 ### translate
 
 ```javascript
-translate(contents: string[], isFullTranslation: boolean, filenames: string[], partialConfig: PartialConfiguration): Promise<RequestTranslationResponse>
+translate(content: string[], isFullTranslation?: boolean, filenames?: string[], partialConfig?: PartialConfiguration): Promise<RequestTranslationResponse>
 ```
 
 Sends content for translation. This method handles the polling process automatically and returns the translated content when completed.
@@ -100,16 +99,16 @@ Sends content for translation. This method handles the polling process automatic
 #### Parameters:
 
 - content: string[] - An array of text content to be translated. Each element represents a separate piece of content.
-- fullTranslation: boolean (optional, default false) - Controls translation behavior:
+- isFullTranslation: boolean (optional, default false) - Controls translation behavior:
   - When false (default): Optimizes translation by checking previously translated content in the database. Only translates new or modified content, reducing translation time and costs.
   - When true: Forces a complete retranslation of all content, ignoring any existing translations.
 - filenames: string[] (optional) - An array of filenames corresponding to each content item. Used to track and identify translations within your project. If provided, must match the length of content array. The filenames should include file extensions (e.g., .json).
 - partialConfig: PartialConfiguration (optional) - Override default configuration settings for this translation. Main options:
   - **originLanguage**, **languages** – Source and target language codes.
-  - **rules**, **rulesPerLanguage**, **implicitRules** – Translation rules (see [Rules and key filters](#rules-and-key-filters)).
+  - **rules**, **rulesPerLanguage** – Translation rules (see [Rules and key filters](#rules-and-key-filters)).
   - **keyFilters** – `{ includeFilters: string[], excludeFilters: string[] } | null` to include or exclude keys from translation (see [Include and exclude filters](#include-and-exclude-filters-key-filters)).
   - **keyFiltersPerLanguage** – Per-language overrides for key filters (see [Include and exclude filters](#include-and-exclude-filters-key-filters)).
-  - **autoMergeToBaseBranch**, **useThisConfig** – Other behavior flags.
+  - **autoMergeToBaseBranch** – Auto-merge setting.
 
 #### Returns:
 
@@ -174,17 +173,18 @@ const translation = await frenglish.translate(contents, false, filenames, partia
 ### translateString 
 
 ```javascript
-translateString(text: string, targetLanguage: string, partialConfig: PartialConfiguration): Promise<string>
+translateString(content: string | string[], lang: string, isFullTranslation?: boolean, partialConfig?: PartialConfiguration): Promise<string | string[] | undefined>
 ```
 #### Parameters:
 
-- content: string - The text content to be translated.
+- content: string | string[] - The text to be translated, or an array of texts.
 - lang: string - The target language code (e.g., 'fr' for French).
+- isFullTranslation: boolean (optional, default false) - When true, retranslates the text even if a translation already exists.
 - partialConfig: PartialConfiguration (optional) - Override default configuration settings for this translation. Same structure as in translate() method.
 
 #### Returns:
 
-A Promise that resolves to the translated string.
+A Promise that resolves to the translated string, or to an array of translated strings when an array was passed.
 
 #### Example:
 
@@ -200,44 +200,6 @@ try {
 
 - Throws an error if the target language is not supported.
 - Throws an error if the translation request fails or if the polling exceeds the maximum allowed time.
-
-### upload
-
-```javascript
-upload(content: string, filename: string): Promise<void>
-```
-
-Uploads files to use as the base comparison for translations. This can help in optimizing translations by providing context.
-
-#### Parameters:
-
-files: FileContentWithLanguage[] - An array of files with content and language information.
-Returns:
-
-A Promise that resolves when the files are successfully uploaded.
-
-#### Example:
-
-```javascript
-const files = [
-  {
-    language: 'en',
-    filename: 'app.json',
-    content: '{"welcome": "Welcome to the app!"}'
-  }
-];
-
-try {
-  await frenglish.upload(files);
-  console.log('Files uploaded successfully.');
-} catch (error) {
-  console.error('Error uploading files:', error.message);
-}
-```
-
-#### Errors:
-
-- Throws an error if the upload fails.
 
 ### getTranslationContent
 
@@ -272,7 +234,7 @@ try {
 ### getDefaultConfiguration
 
 ```javascript
-getDefaultConfiguration(): Promise<string>
+getDefaultConfiguration(): Promise<Configuration>
 ```
 Retrieves the default configuration for the Frenglish SDK.
 
@@ -352,29 +314,3 @@ try {
 #### Errors:
 
 - Throws an error if the request fails.
-
-### registerWebhook
-
-```javascript
-registerWebhook(webhookUrl: string): Promise<void>
-```
-
-Registers a webhook URL to receive notifications when a translation is completed. This is optional but useful for asynchronous handling of translation results.
-
-#### Parameters:
-
-- webhookUrl: string - The URL of your webhook endpoint where you want to receive notifications.
-
-#### Returns:
-
-A Promise that resolves when the webhook is successfully registered.
-
-#### Example:
-
-```javascript
-await frenglish.registerWebhook('https://yourdomain.com/webhook-endpoint');
-```
-
-#### Errors:
-
-- Throws an error if the registration fails, e.g., due to an invalid URL or network issues.

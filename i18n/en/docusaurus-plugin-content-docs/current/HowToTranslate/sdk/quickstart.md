@@ -56,6 +56,7 @@ const result = await sdk.translate(
 const translated = await sdk.translateString(
   content: string | string[],            // String or string[] to translate
   lang: string,                          // Target language code
+  isFullTranslation?: boolean,           // Whether to perform a full translation
   partialConfig?: PartialConfiguration
 );
 ```
@@ -99,14 +100,6 @@ const fileTypes = await sdk.getSupportedFileTypes();
 ### File Management
 
 ```javascript
-// Upload files for translation
-const uploadResult = await sdk.upload([
-  {
-    content: 'Hello world',
-    language: 'en'
-  }
-]);
-
 // Get project's text map
 const textMap = await sdk.getTextMap();
 ```
@@ -129,6 +122,7 @@ const textMap = await sdk.getTextMap();
    - Parameters:
      - `content`: string | string [] - Single string to translate or an array of strings to translate
      - `lang`: string - Target language code
+     - `isFullTranslation`: boolean (optional) - Whether to perform a full translation
      - `partialConfig`: PartialConfiguration (optional) - Configuration overrides
    - Returns: `Promise<string | string[] | undefined>`
 
@@ -194,15 +188,37 @@ const textMap = await sdk.getTextMap();
 
 ### File Management Methods
 
-1. **upload**
-   - Description: Uploads files for translation, typically used as base files to compare against
-   - Parameters:
-     - `files`: FileContentWithLanguage[] - Array of files to upload
-   - Returns: `Promise<{ message: string, originFilesInfo: Array<{ fileId: string, originS3Version: string }> }>`
-
-2. **getTextMap**
+1. **getTextMap**
    - Description: Retrieves the project's text map, which contains mappings of text content for consistency
    - Returns: `Promise<{ content: FlatJSON[] } | null>`
+
+### Glossary Methods
+
+See [Rules and glossary](./rules-and-glossary.md) for examples.
+
+1. **saveGlossaryEntries**
+   - Description: Adds or updates glossary terms. Terms you do not send are kept
+   - Parameters:
+     - `entries`: TranslationResponse[] - One entry per target language, each mapping source terms to translations
+   - Returns: `Promise<{ success: boolean }>`
+
+2. **getGlossaryEntries**
+   - Description: Retrieves the project's glossary, one entry per target language
+   - Returns: `Promise<TranslationResponse[]>`
+
+3. **modifyGlossaryEntries**
+   - Description: Changes existing glossary terms in one target language
+   - Parameters:
+     - `entries`: GlossaryModification[] - The terms to change (`oldKey`, `newKey`, `oldValue`, `newValue`)
+     - `language`: string (optional) - The target language to change. Required when the project has more than one target language
+   - Returns: `Promise<{ success: boolean, language: string, updated: number }>`
+
+4. **deleteGlossaryEntries**
+   - Description: Deletes glossary terms, named by their source text
+   - Parameters:
+     - `entries`: string[] - Source texts of the terms to delete
+     - `language`: string (optional) - Delete only this language's translation. Omit to delete the terms in every language
+   - Returns: `Promise<{ success: boolean, removed: number }>`
 
 ### Domain Management Methods
 
@@ -224,7 +240,7 @@ type PartialConfiguration = {
   originLanguage?: string;
   languages?: string[];
   rules?: string;
-  languageSpecificRules?: Record<string, string>;
+  rulesPerLanguage?: { language: string; rules: string }[];
   // ... other configuration options
 };
 ```

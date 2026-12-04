@@ -55,6 +55,7 @@ const result = await sdk.translate(
 const translated = await sdk.translateString(
   content: string | string[],            // String or string[] to translate
   lang: string,                          // Target language code
+  isFullTranslation?: boolean,           // Whether to perform a full translation
   partialConfig?: PartialConfiguration
 );
 ```
@@ -98,14 +99,6 @@ const fileTypes = await sdk.getSupportedFileTypes();
 ### ファイル管理
 
 ```javascript
-// Upload files for translation
-const uploadResult = await sdk.upload([
-  {
-    content: 'Hello world',
-    language: 'en'
-  }
-]);
-
 // Get project's text map
 const textMap = await sdk.getTextMap();
 ```
@@ -128,6 +121,7 @@ const textMap = await sdk.getTextMap();
     - パラメータ：
       - `content`: string | string \[] - 翻訳する単一の文字列、または複数文字列の配列
       - `lang`: string - 対象言語コード
+      - `isFullTranslation`: boolean（オプション）- 完全な再翻訳を行うかどうか
       - `partialConfig`: PartialConfiguration（オプション）- 設定の上書き
     - 戻り値：`Promise<string | string[] | undefined>`
 
@@ -193,15 +187,35 @@ const textMap = await sdk.getTextMap();
 
 ### ファイル管理メソッド
 
-1.  **upload**
-    - 説明：翻訳用のファイルをアップロードします。通常は比較用のベースファイルとして使います
-    - パラメータ：
-      - `files`: FileContentWithLanguage\[] - アップロードするファイルの配列
-    - 戻り値：`Promise<{ message: string, originFilesInfo: Array<{ fileId: string, originS3Version: string }> }>`
+1. **getTextMap**
+   - 説明：プロジェクトのテキストマップを取得します。これは一貫性のためのテキスト内容のマッピングです
+   - 戻り値：`Promise<{ content: FlatJSON[] } | null>`
 
-2.  **getTextMap**
-    - 説明：プロジェクトのテキストマップを取得します。これは一貫性のためのテキスト内容のマッピングです
-    - 戻り値：`Promise<{ content: FlatJSON[] } | null>`
+### 用語集メソッド
+例については、[ルールと用語集](./rules-and-glossary.md)を参照してください。
+1.  **saveGlossaryEntries**
+    - 説明: 用語集の用語を追加または更新します。送信しなかった用語はそのまま保持されます。
+    - パラメータ：
+      - `entries`: TranslationResponse\[] - 翻訳先言語ごとに1つのエントリを指定し、それぞれに原文の用語と翻訳の対応を設定します。
+    - 戻り値: `Promise<{ success: boolean }>`
+
+2.  **getGlossaryEntries**
+    - 説明: プロジェクトの用語集を取得します。戻り値には、翻訳先言語ごとに1つのエントリが含まれます。
+    - 戻り値：`Promise<TranslationResponse[]>`
+
+3.  **modifyGlossaryEntries**
+    - 説明: 指定した1つの翻訳先言語について、既存の用語集の用語を変更します。
+    - パラメータ：
+      - `entries`: GlossaryModification\[] - 変更する用語（`oldKey`、`newKey`、`oldValue`、`newValue`）。
+      - `language`: string（省略可能）- 用語を変更する対象の翻訳先言語。プロジェクトに複数の翻訳先言語がある場合は必須です。
+    - 戻り値: `Promise<{ success: boolean, language: string, updated: number }>`
+
+4.  **deleteGlossaryEntries**
+    - 説明: 原文のテキストを指定して、用語集の用語を削除します。
+    - パラメータ：
+      - `entries`: string\[] - 削除する用語の原文テキスト。
+      - `language`: string（省略可能）- 指定した言語の翻訳のみを削除します。省略すると、すべての言語の用語が削除されます。
+    - 戻り値: `Promise<{ success: boolean, removed: number }>`
 
 ### ドメイン管理メソッド
 
@@ -223,7 +237,7 @@ type PartialConfiguration = {
   originLanguage?: string;
   languages?: string[];
   rules?: string;
-  languageSpecificRules?: Record<string, string>;
+  rulesPerLanguage?: { language: string; rules: string }[];
   // ... other configuration options
 };
 ```

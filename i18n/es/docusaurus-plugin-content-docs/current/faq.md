@@ -35,7 +35,7 @@ No, el nombre "Frenglish" fue elegido para representar el origen quebequense de 
 
 Ofrecemos soporte para los siguientes idiomas:
 
-Afrikáans, árabe, armenio, azerbaiyano, bielorruso, bosnio, búlgaro, catalán, chino, croata, checo, danés, neerlandés, inglés, estonio, finés, francés, gallego, alemán, griego, hebreo, hindi, húngaro, islandés, indonesio, italiano, japonés, canarés, kazajo, coreano, letón, lituano, macedonio, malayo, maratí, maorí, nepalí, noruego, persa, polaco, portugués, rumano, ruso, serbio, eslovaco, esloveno, español, suajili, sueco, tagalo, tamil, tailandés, turco, ucraniano, urdu, vietnamita y galés.
+Árabe, chino, checo, danés, neerlandés, inglés, filipino (tagalo), finés, francés, alemán, griego, hebreo, húngaro, indonesio, italiano, japonés, coreano, malayo, noruego, polaco, portugués, rumano, ruso, español, sueco, tailandés, turco y vietnamita.
 
 ## ¿Qué sucede si cierro un PR de Frenglish?
 El contenido de ese PR NO se traducirá en futuros PR de Frenglish. Solo cierra un PR de Frenglish si no quieres que ese contenido sea traducido por Frenglish. Siempre puedes editar el texto en el PR de Frenglish y fusionarlo

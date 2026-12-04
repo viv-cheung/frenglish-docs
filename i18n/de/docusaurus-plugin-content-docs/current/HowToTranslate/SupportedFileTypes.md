@@ -12,3 +12,4 @@ Wir arbeiten ständig daran, weitere Dateitypen zu unterstützen. Wenn du einen 
 - HTML \['html']
 - Markdown \['md', 'mdx']
 - DOCX \['docx', 'doc']
+- PowerPoint \['pptx', 'ppt']

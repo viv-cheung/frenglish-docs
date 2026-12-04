@@ -55,6 +55,7 @@ const result = await sdk.translate(
 const translated = await sdk.translateString(
   content: string | string[],            // String or string[] to translate
   lang: string,                          // Target language code
+  isFullTranslation?: boolean,           // Whether to perform a full translation
   partialConfig?: PartialConfiguration
 );
 ```
@@ -98,14 +99,6 @@ const fileTypes = await sdk.getSupportedFileTypes();
 ### Gestion des fichiers
 
 ```javascript
-// Upload files for translation
-const uploadResult = await sdk.upload([
-  {
-    content: 'Hello world',
-    language: 'en'
-  }
-]);
-
 // Get project's text map
 const textMap = await sdk.getTextMap();
 ```
@@ -128,6 +121,7 @@ const textMap = await sdk.getTextMap();
     - Paramètres :
       - `content`: string | string \[] - Chaîne à traduire ou tableau de chaînes à traduire
       - `lang`: string - Code de la langue cible
+      - `isFullTranslation`: boolean (optionnel) - Indique si une traduction complète doit être effectuée
       - `partialConfig`: PartialConfiguration (optionnel) - Surcharges de configuration
     - Retourne : `Promise<string | string[] | undefined>`
 
@@ -193,15 +187,35 @@ const textMap = await sdk.getTextMap();
 
 ### Méthodes de gestion des fichiers
 
-1.  **upload**
-    - Description : Téléverser des fichiers pour la traduction, généralement utilisés comme fichiers de base pour la comparaison
-    - Paramètres :
-      - `files`: FileContentWithLanguage\[] - Tableau de fichiers à téléverser
-    - Retourne : `Promise<{ message: string, originFilesInfo: Array<{ fileId: string, originS3Version: string }> }>`
+1. **getTextMap**
+   - Description : Récupère la carte des textes du projet, qui contient les correspondances de contenu pour assurer la cohérence
+   - Retourne : `Promise<{ content: FlatJSON[] } | null>`
 
-2.  **getTextMap**
-    - Description : Récupère la carte des textes du projet, qui contient les correspondances de contenu pour assurer la cohérence
-    - Retourne : `Promise<{ content: FlatJSON[] } | null>`
+### Méthodes du glossaire
+Consultez [Règles et glossaire](./rules-and-glossary.md) pour voir des exemples.
+1.  **saveGlossaryEntries**
+    - Description : Ajoute ou met à jour des termes du glossaire. Les termes que vous n’envoyez pas sont conservés
+    - Paramètres :
+      - `entries`: TranslationResponse\[] - Une entrée par langue cible, chacune associant les termes sources à leurs traductions
+    - Renvoie : `Promise<{ success: boolean }>`
+
+2.  **getGlossaryEntries**
+    - Description : Récupère le glossaire du projet, avec une entrée par langue cible
+    - Retourne : `Promise<TranslationResponse[]>`
+
+3.  **modifyGlossaryEntries**
+    - Description : Modifie les termes existants du glossaire dans une langue cible
+    - Paramètres :
+      - `entries`: GlossaryModification\[] - Les termes à modifier (`oldKey`, `newKey`, `oldValue`, `newValue`)
+      - `language`: string (facultatif) - La langue cible dans laquelle modifier les termes du glossaire. Obligatoire lorsque le projet comporte plusieurs langues cibles
+    - Renvoie : `Promise<{ success: boolean, language: string, updated: number }>`
+
+4.  **deleteGlossaryEntries**
+    - Description : Supprime des termes du glossaire, désignés par leur texte source
+    - Paramètres :
+      - `entries`: string\[] - Textes sources des termes à supprimer
+      - `language`: string (facultatif) - Indiquez la langue dont vous souhaitez supprimer la traduction. Omettez ce paramètre pour supprimer les termes dans toutes les langues
+    - Renvoie : `Promise<{ success: boolean, removed: number }>`
 
 ### Méthodes de gestion de domaine
 
@@ -223,7 +237,7 @@ type PartialConfiguration = {
   originLanguage?: string;
   languages?: string[];
   rules?: string;
-  languageSpecificRules?: Record<string, string>;
+  rulesPerLanguage?: { language: string; rules: string }[];
   // ... other configuration options
 };
 ```

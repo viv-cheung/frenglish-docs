@@ -11,7 +11,7 @@ Haz clic en tu icono de perfil y selecciona "Traducir" (o ve a [https://www.fren
 Frenglish ofrece tres métodos principales para traducir su contenido. Elija el método que mejor se adapte a sus necesidades:
 
 ## 1. Traducción de documentos
-Perfecto para traducir documentos individuales como archivos PDF o Word.
+Ideal para traducir documentos individuales, como archivos de Word o PowerPoint.
 1. Haga clic en "Agregar proyecto" y seleccione el icono de documento como tipo de proyecto
 2. Configure los ajustes de su proyecto:
    - Seleccione su idioma de origen (el idioma de su documento)

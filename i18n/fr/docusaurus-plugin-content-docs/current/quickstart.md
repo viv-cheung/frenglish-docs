@@ -11,7 +11,7 @@ Clique sur ton icône de profil et clique sur « Traduire » (ou va sur [https:/
 Frenglish offre trois façons principales de traduire ton contenu. Choisis la méthode qui te convient le mieux :
 
 ## 1. Traduction de document
-Parfait pour traduire des documents individuels comme des PDF ou des fichiers Word.
+Idéal pour traduire des documents à l’unité, par exemple des fichiers Word ou PowerPoint.
 1. Clique sur « Ajouter un projet » et sélectionne l’icône de document comme type de projet
 2. Configure les paramètres de ton projet :
    - Sélectionne ta langue d’origine (la langue de ton document)

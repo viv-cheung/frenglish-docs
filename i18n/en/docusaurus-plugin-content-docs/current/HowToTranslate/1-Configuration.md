@@ -23,11 +23,11 @@ In the "Language Configuration" tab,
 
 Optionally, in the "Rules Configuration" tab,
     a. Enter all the general rules all your translation files should follow, then click "Save"
-    b. Enter language specific rules for yoru translation files, then click "Save"
+    b. Enter language specific rules for your translation files, then click "Save"
 
 ![Rule Configuration](../../../../../assets/rule-configuration.png)
 
-### Terrminology
+### Terminology
 
 **Origin Language**: The origin language of your document/webpage. This is the language that you will regularly update to add new content.
 

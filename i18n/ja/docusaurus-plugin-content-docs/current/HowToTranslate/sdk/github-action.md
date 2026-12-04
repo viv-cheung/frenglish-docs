@@ -4,7 +4,7 @@
 ## 事前準備
 
 1. 翻訳を導入したいGitHubリポジトリ
-2. FrenglishのプライベートAPIキー（[www.frenglish.ai](http://www.frenglish.ai) のcli/sdkプロジェクトの開発者設定タブで取得）
+2. FrenglishのプライベートAPIキー（[www.frenglish.ai](https://www.frenglish.ai)のCLI/SDKプロジェクトにある開発者設定タブで取得できます）
 
 ## セットアップ手順
 
@@ -13,7 +13,7 @@
     リポジトリ内に `.github/workflows/frenglish-translation.yml` という新しいファイルを作成し、下記のGitHub Actionコードをコピーしてください（コードは下記参照）。
 
 <details>
-  <summary>コピー用の**GitHub Action**ワークフローコードを表示</summary>
+  <summary>コピー用の<strong>GitHub Actions</strong>ワークフローコードを表示</summary>
 
   ```yaml
   # ------------------------------------------------------------------------------
@@ -27,8 +27,8 @@
   # - PRs - External: Only translate when external PR is merged
   #     • Example: merge PR => fork → main (from a contributor fork)
   #
-  # - Default‑branch pushes: translate unless
-  #     a) author is github‑actions[bot], or
+  # - Default-branch pushes: translate unless
+  #     a) author is github-actions[bot], or
   #     b) the push includes a commit with “chore(i18n): update translations”
   #     • Example: Hotfix push → main
   #
@@ -39,7 +39,7 @@
 
   name: Frenglish Translation
   on:
-    # Run once per pull‑request (feature → any target)
+    # Run once per pull-request (feature → any target)
     pull_request:
       types: [opened, synchronize, reopened]
 
@@ -68,10 +68,10 @@
         pull-requests: write
       steps:
         # We check if commit message include `chore(i18n): update translations` and assume it's been fully translated if so
-        - name: Detect translation commit in push range 
+        - name: Detect translation commit in push range
           id: detect
           if: github.event_name == 'push' # PRs always run
-          run: | 
+          run: |
             echo "Looking for 'chore(i18n): update translations' between ${{ github.event.before }}..${{ github.sha }}"
             if git log --format=%B ${{ github.event.before }}..${{ github.sha }} | grep -qF 'chore(i18n): update translations'; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -296,14 +296,93 @@
     e. 値: あなたのFrenglishプライベートAPIキー
     f. 「Add secret」をクリック
 
-3.  **翻訳スクリプトを作成**
+3.  **Frenglish設定取得用のヘルパースクリプトを作成する**
+
+    `.github/scripts/fetch-frenglish-configuration.js`に新しいファイルを作成します。 このスクリプトはFrenglishプロジェクトの設定（原文言語と翻訳先言語）を取得し、ワークフローで使用できるようにGitHub Actionsの出力として公開します。
+
+<details>
+  <summary>コピー用の<strong>.github/scripts/fetch-frenglish-configuration.js</strong>のコードを表示</summary>
+
+  ```javascript
+  const fs = require('fs');
+
+  // Use dynamic import
+  (async () => {
+    const { FrenglishSDK } = await import('@frenglish/sdk');
+
+    async function fetchConfigAndSetOutputs() {
+      const apiKey = process.env.FRENGLISH_API_KEY;
+
+      if (!apiKey) {
+        console.error('::error::FRENGLISH_API_KEY secret is not set.');
+        process.exit(1);
+      }
+
+      // Check if GITHUB_OUTPUT path is available
+      if (!process.env.GITHUB_OUTPUT) {
+        console.error('::error::GITHUB_OUTPUT environment variable is not set. Are you running this script in GitHub Actions?');
+        process.exit(1);
+      }
+
+      try {
+        console.log('Initializing Frenglish SDK...');
+        const frenglish = FrenglishSDK(apiKey); // Assuming this is correct based on your usage
+
+        console.log('Fetching default configuration from Frenglish SDK instance...');
+        const config = await frenglish.getDefaultConfiguration();
+
+        if (!config || !config.originLanguage || !config.languages || !Array.isArray(config.languages)) {
+          console.error(`::error::Failed to retrieve a valid configuration object from SDK. Received: ${JSON.stringify(config)}`);
+          process.exit(1);
+        }
+
+        const originLanguage = config.originLanguage;
+        const targetLanguages = config.languages; // Assuming 'languages' contains ALL languages including origin
+
+        // It's safer to check if originLanguage is actually in the languages array before filtering
+        const actualTargetLanguages = targetLanguages.filter(lang => lang !== originLanguage);
+
+        if (actualTargetLanguages.length === 0) {
+          console.warn('::warning::No target languages found in the configuration after filtering out the origin language.');
+        }
+
+        const targetLangsString = actualTargetLanguages.join(' '); // Create space-separated string
+
+        console.log(`Source Language Determined: ${originLanguage}`);
+        console.log(`Target Languages Determined: ${targetLangsString}`);
+
+        // --- Use GITHUB_OUTPUT to set outputs ---
+        // Write outputs to the file specified by GITHUB_OUTPUT
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `source_lang=${originLanguage}\n`);
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_langs=${targetLangsString}\n`);
+        // --- End of GITHUB_OUTPUT usage ---
+
+        console.log('Outputs set successfully.');
+
+      } catch (error) {
+        console.error(`::error::Error during Frenglish configuration fetch: ${error.message}`);
+        process.exit(1);
+      }
+    }
+
+    await fetchConfigAndSetOutputs();
+  })().catch(error => {
+    console.error('::error::Fatal error executing script:', error);
+    process.exit(1);
+  });
+  ```
+</details>
+
+4.  **翻訳スクリプトを作成**
 
     `.github/scripts/translate.js` に新しいファイルを作成します。このスクリプトでFrenglish SDKを使って翻訳を実行します。
+
+    **重要：** スクリプトをコピーしたら、`🔧 REQUIRED CONFIGURATION` セクションのパスを調整してください。`ORIGIN_LANGUAGE_DIR` は原文ファイルが保存されているフォルダー、`TRANSLATION_OUTPUT_DIR` は各言語の翻訳ファイルが出力されるフォルダーです。
 
     `.github/scripts/translate.js` にインストールできる翻訳スクリプトをコピーしてください:
 
 <details>
-  <summary>コピー用の\*\*.github/scripts/translate.js\*\*コードを表示</summary>
+  <summary>コピー用の<strong>.github/scripts/translate.js</strong>のコードを表示</summary>
 
   ```javascript
   const { execSync } = require('child_process');
@@ -405,7 +484,7 @@
                   return [];
               }
 
-              // Figure out what we’re diffing against
+              // Figure out what we’re diffing against
               const baseBranch = isPR ? process.env.GITHUB_BASE_REF : defaultBranch;
 
               let baseSha;
@@ -526,42 +605,37 @@
   ```
 </details>
 
-:::注意
+5.  **Frenglish SDKの依存関係をインストール**
 
-上記スクリプト内の `🔧 必須設定` セクションのパラメータを必ず調整してください
+    お好きなパッケージマネージャーでFrenglishをインストールしてください:
 
-:::
-4\.  **Frenglish SDKの依存関係をインストール**
+    ```bash
+    npm install @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-お好きなパッケージマネージャーでFrenglishをインストールしてください:
+    または
 
-```bash
-npm install @frenglish/cli @frenglish/sdk @frenglish/utils
-```
+    ```bash
+    yarn add @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-または
+    または
 
-```bash
-yarn add @frenglish/cli @frenglish/sdk @frenglish/utils
-```
+    ```bash
+    pnpm add @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-または
-
-```bash
-pnpm add @frenglish/cli @frenglish/sdk @frenglish/utils
-```
-
-5.  **変更をコミット＆プッシュ**
+6.  **変更をコミット＆プッシュ**
 
     新しいファイルをリポジトリに追加します:
 
     ```bash
-    git add .github/workflows/frenglish-translation.yml .github/scripts/translate.js
+    git add .github/workflows/frenglish-translation.yml .github/scripts/translate.js .github/scripts/fetch-frenglish-configuration.js
     git commit -m "Add Frenglish translation GitHub Action"
     git push
     ```
 
-6.  **Actionの確認**
+7.  **Actionの確認**
 
     変更をプッシュした後:
     a. GitHubでリポジトリを開く
@@ -605,7 +679,7 @@ GitHub Actionは以下のように動作します:
 もし問題が発生した場合は：
 1. GitHub ActionsタブのActionログでエラーメッセージを確認してください。
 2. FrenglishのプライベートAPIキーがリポジトリのシークレットに正しく設定されているか確認してください。
-3. `translate.js`スクリプトがFrenglish SDKを正しく使っているか確認してください。
+3. `translate.js`と`fetch-frenglish-configuration.js`のスクリプトがFrenglish SDKを正しく使用していることを確認してください。
 4. 翻訳が期待通りに実行されない場合は、コミットメッセージに `chore(i18n): update translations` が含まれていないか、コミットの作成者が `github-actions[bot]` になっていないか確認してください。これらの場合は意図的に翻訳が実行されません。
 
 FrenglishのAPIキーは必ず秘密にして、リポジトリに直接コミットしないようにしましょう。

@@ -35,7 +35,7 @@ Nein, der Name "Frenglish" wurde gewählt, um die Herkunft des Unternehmens aus 
 
 Wir unterstützen folgende Sprachen:
 
-Afrikaans, Arabisch, Armenisch, Aserbaidschanisch, Weißrussisch, Bosnisch, Bulgarisch, Katalanisch, Chinesisch, Kroatisch, Tschechisch, Dänisch, Niederländisch, Englisch, Estnisch, Finnisch, Französisch, Galizisch, Deutsch, Griechisch, Hebräisch, Hindi, Ungarisch, Isländisch, Indonesisch, Italienisch, Japanisch, Kannada, Kasachisch, Koreanisch, Lettisch, Litauisch, Mazedonisch, Malaiisch, Marathi, Maori, Nepali, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Suaheli, Schwedisch, Tagalog, Tamil, Thailändisch, Türkisch, Ukrainisch, Urdu, Vietnamesisch und Walisisch.
+Arabisch, Chinesisch, Tschechisch, Dänisch, Niederländisch, Englisch, Filipino (Tagalog), Finnisch, Französisch, Deutsch, Griechisch, Hebräisch, Ungarisch, Indonesisch, Italienisch, Japanisch, Koreanisch, Malaiisch, Norwegisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Spanisch, Schwedisch, Thailändisch, Türkisch und Vietnamesisch.
 
 ## Was passiert, wenn ich einen PR von Frenglish schließe?
 Die Inhalte dieses PR werden in zukünftigen Frenglish-PRs NICHT übersetzt. Schließen Sie einen Frenglish-PR nur, wenn Sie nicht möchten, dass dieser Inhalt von Frenglish übersetzt wird. Sie können den Text im Frenglish-PR jederzeit bearbeiten und mergen.

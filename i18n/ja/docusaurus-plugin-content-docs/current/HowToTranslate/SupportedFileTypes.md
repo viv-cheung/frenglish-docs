@@ -12,3 +12,4 @@ slug: /supported-file-types
 - HTML \['html']
 - Markdown \['md', 'mdx']
 - DOCX \['docx', 'doc']
+- PowerPoint \['pptx', 'ppt']

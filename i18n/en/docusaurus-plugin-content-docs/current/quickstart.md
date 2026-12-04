@@ -13,7 +13,7 @@ Frenglish offers three main ways to translate your content. Choose the method th
 
 ## 1. Document Translation
 
-Perfect for translating individual documents like PDFs, or Word files.
+Perfect for translating individual documents like Word or PowerPoint files.
 
 1. Click "Add Project" and select the document icon as your project type
 2. Configure your project settings:

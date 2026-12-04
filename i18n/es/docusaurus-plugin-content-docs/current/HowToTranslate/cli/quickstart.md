@@ -70,7 +70,7 @@ frenglish translate
 frenglish translate --path ./src/locales
 
 # Full translation with custom configuration
-frenglish translate --isFullTranslation --partialConfig '{"targetLanguages":["fr","es"]}'
+frenglish translate --isFullTranslation --partialConfig '{"languages":["fr","es"]}'
 
 # Translation using a configuration file
 frenglish translate --partialConfig "./config.json"

@@ -19,7 +19,6 @@ Frenglish SDKは、開発者がアプリケーションに自動翻訳機能を�
 
 - **rules**（文字列、省略可）– 翻訳者への一般的な指示（例：トーン、用語、スタイル）。特定の言語用のルールで上書きされない限り、すべてのターゲット言語に適用されます。
 - **rulesPerLanguage**（`{ language, rules }` の配列、省略可）– 特定のターゲット言語用のルールを上書きします。各エントリは言語コード（例：`"fr"`）と `rules` 文字列を持ちます。あるロケールだけ異なるスタイルや用語が必要な場合に便利です。
-- **implicitRules**（配列、省略可）– 翻訳パイプラインによって適用される構造化された暗黙のルール。
 
 ### インクルード・除外フィルター（キー・フィルター）
 キー・フィルターは、JSON（または他の構造化コンテンツ）内のどの**キー**が翻訳対象になるかを制御します。これはキーのパス（例：トップレベルのキー `"title"` や、`"meta.description"` のようなネストされたパス）に適用されます。
@@ -86,7 +85,7 @@ Frenglish SDKは、開発者がアプリケーションに自動翻訳機能を�
 ### translate
 
 ```javascript
-translate(contents: string[], isFullTranslation: boolean, filenames: string[], partialConfig: PartialConfiguration): Promise<RequestTranslationResponse>
+translate(content: string[], isFullTranslation?: boolean, filenames?: string[], partialConfig?: PartialConfiguration): Promise<RequestTranslationResponse>
 ```
 
 コンテンツを翻訳に送信します。このメソッドは自動的にポーリング処理を行い、翻訳が完了したら結果を返します。
@@ -94,16 +93,16 @@ translate(contents: string[], isFullTranslation: boolean, filenames: string[], p
 #### パラメータ：
 
 - content: string\[] - 翻訳したいテキストの配列。各要素が個別のコンテンツを表します。
-- fullTranslation: boolean（オプション、デフォルトはfalse）- 翻訳の挙動を制御します：
+- isFullTranslation: boolean（省略可能、デフォルトは false）- 翻訳の動作を制御します。
   - false（デフォルト）の場合：データベース内の既存の翻訳をチェックして、新規または変更されたコンテンツのみを翻訳します。これにより、翻訳時間とコストを削減できます。
   - trueの場合：既存の翻訳を無視して、すべてのコンテンツを強制的に再翻訳します。
 - filenames: string\[]（オプション）- 各コンテンツに対応するファイル名の配列。プロジェクト内で翻訳を追跡・識別するために使います。指定する場合はcontent配列と同じ長さにしてください。ファイル名には拡張子（例：.json）を含めてください。
 - partialConfig: PartialConfiguration（省略可）- この翻訳のデフォルト設定を上書きします。主なオプション：
   - **originLanguage**, **languages** – 元言語とターゲット言語のコード。
-  - **rules**, **rulesPerLanguage**, **implicitRules** – 翻訳ルール（[ルールとキー・フィルター](#rules-and-key-filters) を参照）。
+  - **rules**、**rulesPerLanguage** – 翻訳ルール（[ルールとキーフィルター](#rules-and-key-filters)を参照）。
   - **keyFilters** – `{ includeFilters: string[], excludeFilters: string[] } | null` で翻訳対象キーを指定（[インクルード・除外フィルター](#include-and-exclude-filters-key-filters) を参照）。
   - **keyFiltersPerLanguage** – 言語ごとのキー・フィルター上書き（[インクルード・除外フィルター](#include-and-exclude-filters-key-filters) を参照）。
-  - **autoMergeToBaseBranch**, **useThisConfig** – その他の動作フラグ。
+  - **autoMergeToBaseBranch** – 自動マージの設定。
 
 #### 戻り値：
 Promiseで、RequestTranslationResponseオブジェクト（以下を含む）を返します：
@@ -167,17 +166,18 @@ const translation = await frenglish.translate(contents, false, filenames, partia
 ### translateString
 
 ```javascript
-translateString(text: string, targetLanguage: string, partialConfig: PartialConfiguration): Promise<string>
+translateString(content: string | string[], lang: string, isFullTranslation?: boolean, partialConfig?: PartialConfiguration): Promise<string | string[] | undefined>
 ```
 
 #### パラメータ：
 
-- content: string - 翻訳したいテキスト。
+- content: string | string\[] - 翻訳するテキスト、またはテキストの配列。
 - lang: string - 対象言語のコード（例：フランス語なら 'fr'）。
+- isFullTranslation: boolean（省略可能、デフォルトは false）- true の場合、翻訳がすでに存在していてもテキストを再翻訳します。
 - partialConfig: PartialConfiguration（オプション）- この翻訳のデフォルト設定を上書きします。translate()メソッドと同じ構造です。
 
 #### 戻り値：
-Promiseで、翻訳された文字列を返します。
+翻訳後の文字列に解決される Promise。配列を渡した場合は、翻訳後の文字列の配列に解決されます。
 
 #### 例：
 
@@ -194,43 +194,6 @@ try {
 
 - 対象言語がサポートされていない場合はエラーを投げます。
 - 翻訳リクエストが失敗した場合や、ポーリングが最大許容時間を超えた場合はエラーを投げます。
-
-### upload
-
-```javascript
-upload(content: string, filename: string): Promise<void>
-```
-
-翻訳のベース比較用としてファイルをアップロードします。これにより、コンテキストを提供して翻訳の最適化に役立ちます。
-
-#### パラメータ：
-files: FileContentWithLanguage\[] - コンテンツと言語情報を含むファイルの配列。
-戻り値：
-
-ファイルのアップロードが成功したときに解決されるPromise。
-
-#### 例：
-
-```javascript
-const files = [
-  {
-    language: 'en',
-    filename: 'app.json',
-    content: '{"welcome": "Welcome to the app!"}'
-  }
-];
-
-try {
-  await frenglish.upload(files);
-  console.log('Files uploaded successfully.');
-} catch (error) {
-  console.error('Error uploading files:', error.message);
-}
-```
-
-#### エラー：
-
-- アップロードに失敗した場合はエラーを投げます。
 
 ### getTranslationContent
 
@@ -264,7 +227,7 @@ try {
 ### getDefaultConfiguration
 
 ```javascript
-getDefaultConfiguration(): Promise<string>
+getDefaultConfiguration(): Promise<Configuration>
 ```
 
 Frenglish SDKのデフォルト設定を取得します。
@@ -341,28 +304,3 @@ try {
 #### エラー：
 
 - リクエストが失敗した場合はエラーを投げます。
-
-### registerWebhook
-
-```javascript
-registerWebhook(webhookUrl: string): Promise<void>
-```
-
-翻訳が完了したときに通知を受け取るためのWebhook URLを登録します。これは任意ですが、非同期で翻訳結果を処理したい場合に便利です。
-
-#### パラメータ：
-
-- webhookUrl: string - 通知を受け取りたいWebhookエンドポイントのURL。
-
-#### 戻り値：
-Webhookの登録が成功したときに解決されるPromise。
-
-#### 例：
-
-```javascript
-await frenglish.registerWebhook('https://yourdomain.com/webhook-endpoint');
-```
-
-#### エラー：
-
-- URLが無効だったりネットワークの問題などで登録に失敗した場合はエラーを投げます。

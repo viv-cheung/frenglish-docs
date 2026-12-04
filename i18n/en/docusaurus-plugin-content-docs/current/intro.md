@@ -26,6 +26,7 @@ Frenglish is built with a strong focus on the developer and content manager expe
     - JSON (.json)
     - HTML (.html)
     - Doc files (.docx)
+    - PowerPoint files (.pptx)
 - **Docusaurus Example**:
   - Frenglish utilizes Docusaurus to display all the documentation. [View the code](https://github.com/Frenglish/frenglish-docs) to see how it works!
 - **Developer experience**:

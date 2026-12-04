@@ -89,5 +89,8 @@ Oui. Le bundle Frenglish surveille les changements dans le DOM et traduit le con
 Non. Frenglish est optimisé pour la rapidité. Comme tout est servi à la périphérie via Cloudflare et fortement mis en cache, les utilisateurs ne verront pratiquement aucune latence. Le bundle JavaScript est minuscule et non-bloquant.
 
 ## Les traductions restent en cache combien de temps ?
-Le contenu traduit est mis en cache pendant une heure par défaut. Tu peux vider le cache en ajoutant `?frenglish_cache_bust` à n’importe quelle URL. Ça va effacer le cache de traduction pour tout ton site et forcer la récupération du nouveau contenu.\
-Par exemple : `https://example.com?frenglish_cache_bust`.
+Les pages en cache sont vérifiées toutes les 15 minutes pour détecter les modifications. Entre ces vérifications et pendant l’actualisation d’une page, les visiteurs reçoivent la version en cache.
+
+Pour actualiser plus rapidement, ajoutez l’un des paramètres suivants à une URL :
+- `?frenglish_bust_cache_local` actualise uniquement cette page. Par exemple : `https://example.com/fr/pricing?frenglish_bust_cache_local`.
+- `?frenglish_bust_cache_global` vide le cache de l’ensemble de votre site et force la récupération du nouveau contenu.

@@ -26,6 +26,7 @@ const sidebars: SidebarsConfig = {
             'HowToTranslate/sdk/method-descriptions',
             'HowToTranslate/sdk/github-action',,
             'HowToTranslate/sdk/json-field-filters',
+            'HowToTranslate/sdk/rules-and-glossary',
           ],
         },
         {

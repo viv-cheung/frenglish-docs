@@ -103,5 +103,9 @@ No. Frenglish is optimized for speed. Because everything is served at the edge v
 
 ## How long are translations cached?
 
-Translated content is cached for one hour by default. You can bust the cache by appending `?frenglish_cache_bust` to any URL. This will clear the translation cache for your entire site and force new content to be fetched.  
-For example: `https://example.com?frenglish_cache_bust`.
+Cached pages are checked for changes every 15 minutes. In between, and while a page is being refreshed, visitors are served the cached version.
+
+To refresh sooner, append one of these to a URL:
+
+- `?frenglish_bust_cache_local` refreshes that page only. For example: `https://example.com/fr/pricing?frenglish_bust_cache_local`.
+- `?frenglish_bust_cache_global` clears the cache for your entire site and forces new content to be fetched.

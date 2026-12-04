@@ -90,5 +90,8 @@ Cloudflare Workerを自分のCloudflareアカウントでセルフホストし�
 いいえ。Frenglishはスピード重視で最適化されています。すべてCloudflareのエッジで配信され、積極的にキャッシュされるので、ユーザーはほとんど遅延を感じません。JavaScriptバンドルもとても小さく、ブロックもしません。
 
 ## 翻訳のキャッシュはどれくらいの期間保存されますか？
-翻訳されたコンテンツはデフォルトで1時間キャッシュされます。`?frenglish_cache_bust`をURLに付けることでキャッシュをクリアできます。これでサイト全体の翻訳キャッシュがクリアされ、新しいコンテンツの取得が強制されます。\\
-例: `https://example.com?frenglish_cache_bust`
+キャッシュされたページの変更は15分ごとに確認されます。確認の合間やページの更新中は、訪問者にキャッシュ版が表示されます。
+
+より早く更新するには、URL に次のいずれかを追加します。
+- `?frenglish_bust_cache_local` はそのページのみを更新します。例: `https://example.com/fr/pricing?frenglish_bust_cache_local`。
+- `?frenglish_bust_cache_global` はサイト全体のキャッシュをクリアし、新しいコンテンツを強制的に取得します。

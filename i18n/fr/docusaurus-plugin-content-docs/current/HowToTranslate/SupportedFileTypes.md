@@ -12,3 +12,4 @@ On travaille toujours à prendre en charge plus de types de fichiers. N’hésit
 - HTML \['html']
 - Markdown \['md', 'mdx']
 - DOCX \['docx', 'doc']
+- PowerPoint \['pptx', 'ppt']

@@ -12,3 +12,4 @@ Siempre estamos trabajando para admitir más tipos de archivos. Si no ves el tip
 - HTML \['html']
 - Markdown \['md', 'mdx']
 - DOCX \['docx', 'doc']
+- PowerPoint \['pptx', 'ppt']

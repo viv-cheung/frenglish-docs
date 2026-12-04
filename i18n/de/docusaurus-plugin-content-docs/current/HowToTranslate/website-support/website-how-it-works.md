@@ -90,5 +90,8 @@ Ja. Das Frenglish-Bundle überwacht DOM-Änderungen und übersetzt Inhalte, soba
 Nein. Frenglish ist auf Geschwindigkeit optimiert. Da alles über Cloudflare am Edge bereitgestellt und aggressiv zwischengespeichert wird, erleben Nutzer kaum Verzögerungen. Das JavaScript-Bundle ist winzig und blockiert nichts.
 
 ## Wie lange werden Übersetzungen zwischengespeichert?
-Übersetzte Inhalte werden standardmäßig eine Stunde lang zwischengespeichert. Sie können den Cache leeren, indem Sie `?frenglish_cache_bust` an eine beliebige URL anhängen. Dadurch wird der Übersetzungscache für Ihre gesamte Seite gelöscht und neue Inhalte werden abgerufen.\
-Zum Beispiel: `https://example.com?frenglish_cache_bust`.
+Zwischengespeicherte Seiten werden alle 15 Minuten auf Änderungen geprüft. Zwischen den Prüfungen sowie während der Aktualisierung einer Seite wird Besuchern die zwischengespeicherte Version angezeigt.
+
+Um eine frühere Aktualisierung auszulösen, hängen Sie einen der folgenden Parameter an eine URL an:
+- `?frenglish_bust_cache_local` aktualisiert nur diese Seite. Beispiel: `https://example.com/fr/pricing?frenglish_bust_cache_local`.
+- `?frenglish_bust_cache_global` leert den Cache für Ihre gesamte Website und erzwingt das Abrufen neuer Inhalte.

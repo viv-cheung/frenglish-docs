@@ -35,7 +35,7 @@ Non, le nom « Frenglish » a été choisi pour représenter ses origines québ�
 
 Nous prenons en charge les langues suivantes :
 
-Afrikaans, arabe, arménien, azerbaïdjanais, biélorusse, bosniaque, bulgare, catalan, chinois, croate, tchèque, danois, néerlandais, anglais, estonien, finnois, français, galicien, allemand, grec, hébreu, hindi, hongrois, islandais, indonésien, italien, japonais, kannada, kazakh, coréen, letton, lituanien, macédonien, malais, marathi, maori, népalais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, espagnol, swahili, suédois, tagalog, tamoul, thaï, turc, ukrainien, ourdou, vietnamien et gallois.
+Allemand, anglais, arabe, chinois, coréen, danois, espagnol, finnois, français, grec, hébreu, hongrois, indonésien, italien, japonais, malais, néerlandais, norvégien, philippin (tagalog), polonais, portugais, roumain, russe, suédois, tchèque, thaï, turc et vietnamien.
 
 ## Que se passe-t-il si je ferme une PR de Frenglish ?
 Le contenu de cette PR NE sera PAS traduit dans les futures PR Frenglish. Ferme une PR Frenglish seulement si tu ne veux pas que ce contenu soit traduit par Frenglish. Tu peux toujours modifier le texte dans la PR Frenglish et la fusionner

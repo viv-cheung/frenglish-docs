@@ -4,7 +4,7 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
 ## Voraussetzungen
 
 1. Ein GitHub-Repository, in dem du Übersetzungen einrichten möchtest
-2. Einen privaten Frenglish API-Schlüssel (erhältlich unter [www.frenglish.ai](http://www.frenglish.ai) im Tab "Entwicklereinstellungen" deines cli/sdk-Projekts)
+2. Ein privater Frenglish-API-Schlüssel (erhältlich unter [www.frenglish.ai](https://www.frenglish.ai) in Ihrem CLI-/SDK-Projekt auf der Registerkarte für Entwicklereinstellungen)
 
 ## Schritte zur Einrichtung
 
@@ -13,7 +13,7 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
     Lege eine neue Datei in deinem Repository unter `.github/workflows/frenglish-translation.yml` an und kopiere den bereitgestellten GitHub Action-Code hinein (siehe unten).
 
 <details>
-  <summary>**GitHub Action** Workflow-Code zum Kopieren anzeigen</summary>
+  <summary>Code für den <strong>GitHub Action</strong>-Workflow zum Kopieren anzeigen</summary>
 
   ```yaml
   # ------------------------------------------------------------------------------
@@ -27,8 +27,8 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
   # - PRs - External: Only translate when external PR is merged
   #     • Example: merge PR => fork → main (from a contributor fork)
   #
-  # - Default‑branch pushes: translate unless
-  #     a) author is github‑actions[bot], or
+  # - Default-branch pushes: translate unless
+  #     a) author is github-actions[bot], or
   #     b) the push includes a commit with “chore(i18n): update translations”
   #     • Example: Hotfix push → main
   #
@@ -39,7 +39,7 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
 
   name: Frenglish Translation
   on:
-    # Run once per pull‑request (feature → any target)
+    # Run once per pull-request (feature → any target)
     pull_request:
       types: [opened, synchronize, reopened]
 
@@ -68,10 +68,10 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
         pull-requests: write
       steps:
         # We check if commit message include `chore(i18n): update translations` and assume it's been fully translated if so
-        - name: Detect translation commit in push range 
+        - name: Detect translation commit in push range
           id: detect
           if: github.event_name == 'push' # PRs always run
-          run: | 
+          run: |
             echo "Looking for 'chore(i18n): update translations' between ${{ github.event.before }}..${{ github.sha }}"
             if git log --format=%B ${{ github.event.before }}..${{ github.sha }} | grep -qF 'chore(i18n): update translations'; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -296,14 +296,93 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
     e. Wert: Dein privater Frenglish API-Schlüssel
     f. Klicke auf "Add secret"
 
-3.  **Erstelle das Übersetzungsskript**
+3.  **Hilfsskript für die Frenglish-Konfiguration erstellen**
+
+    Erstellen Sie eine neue Datei unter `.github/scripts/fetch-frenglish-configuration.js`. Dieses Skript ruft Ihre Frenglish-Projektkonfiguration (Ausgangs- und Zielsprachen) ab und stellt sie dem Workflow als GitHub-Action-Ausgaben zur Verfügung.
+
+<details>
+  <summary>Code für <strong>.github/scripts/fetch-frenglish-configuration.js</strong> zum Kopieren anzeigen</summary>
+
+  ```javascript
+  const fs = require('fs');
+
+  // Use dynamic import
+  (async () => {
+    const { FrenglishSDK } = await import('@frenglish/sdk');
+
+    async function fetchConfigAndSetOutputs() {
+      const apiKey = process.env.FRENGLISH_API_KEY;
+
+      if (!apiKey) {
+        console.error('::error::FRENGLISH_API_KEY secret is not set.');
+        process.exit(1);
+      }
+
+      // Check if GITHUB_OUTPUT path is available
+      if (!process.env.GITHUB_OUTPUT) {
+        console.error('::error::GITHUB_OUTPUT environment variable is not set. Are you running this script in GitHub Actions?');
+        process.exit(1);
+      }
+
+      try {
+        console.log('Initializing Frenglish SDK...');
+        const frenglish = FrenglishSDK(apiKey); // Assuming this is correct based on your usage
+
+        console.log('Fetching default configuration from Frenglish SDK instance...');
+        const config = await frenglish.getDefaultConfiguration();
+
+        if (!config || !config.originLanguage || !config.languages || !Array.isArray(config.languages)) {
+          console.error(`::error::Failed to retrieve a valid configuration object from SDK. Received: ${JSON.stringify(config)}`);
+          process.exit(1);
+        }
+
+        const originLanguage = config.originLanguage;
+        const targetLanguages = config.languages; // Assuming 'languages' contains ALL languages including origin
+
+        // It's safer to check if originLanguage is actually in the languages array before filtering
+        const actualTargetLanguages = targetLanguages.filter(lang => lang !== originLanguage);
+
+        if (actualTargetLanguages.length === 0) {
+          console.warn('::warning::No target languages found in the configuration after filtering out the origin language.');
+        }
+
+        const targetLangsString = actualTargetLanguages.join(' '); // Create space-separated string
+
+        console.log(`Source Language Determined: ${originLanguage}`);
+        console.log(`Target Languages Determined: ${targetLangsString}`);
+
+        // --- Use GITHUB_OUTPUT to set outputs ---
+        // Write outputs to the file specified by GITHUB_OUTPUT
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `source_lang=${originLanguage}\n`);
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_langs=${targetLangsString}\n`);
+        // --- End of GITHUB_OUTPUT usage ---
+
+        console.log('Outputs set successfully.');
+
+      } catch (error) {
+        console.error(`::error::Error during Frenglish configuration fetch: ${error.message}`);
+        process.exit(1);
+      }
+    }
+
+    await fetchConfigAndSetOutputs();
+  })().catch(error => {
+    console.error('::error::Fatal error executing script:', error);
+    process.exit(1);
+  });
+  ```
+</details>
+
+4.  **Erstelle das Übersetzungsskript**
 
     Lege eine neue Datei unter `.github/scripts/translate.js` an. Dieses Skript nutzt das Frenglish SDK für die Übersetzungen.
+
+    **Wichtig:** Passen Sie nach dem Kopieren des Skripts die Pfade im Abschnitt `🔧 REQUIRED CONFIGURATION` an. `ORIGIN_LANGUAGE_DIR` ist der Ordner mit Ihren Dateien in der Ausgangssprache. `TRANSLATION_OUTPUT_DIR` ist der Ordner, in dem die übersetzten Dateien für jede Sprache gespeichert werden.
 
     Kopiere das Übersetzungsskript, das du in `.github/scripts/translate.js` installieren kannst:
 
 <details>
-  <summary>**.github/scripts/translate.js** Code zum Kopieren anzeigen</summary>
+  <summary>Code für <strong>.github/scripts/translate.js</strong> zum Kopieren anzeigen</summary>
 
   ```javascript
   const { execSync } = require('child_process');
@@ -405,7 +484,7 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
                   return [];
               }
 
-              // Figure out what we’re diffing against
+              // Figure out what we’re diffing against
               const baseBranch = isPR ? process.env.GITHUB_BASE_REF : defaultBranch;
 
               let baseSha;
@@ -526,42 +605,37 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
   ```
 </details>
 
-:::caution
+5.  **Frenglish SDK-Abhängigkeiten installieren**
 
-Stelle sicher, dass du die Parameter im Abschnitt `🔧 ERFORDERLICHE KONFIGURATION` im obigen Skript anpasst
+    Nutze deinen bevorzugten Paketmanager, um Frenglish zu installieren:
 
-:::
-4\.  **Frenglish SDK-Abhängigkeiten installieren**
+    ```bash
+    npm install @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-Nutze deinen bevorzugten Paketmanager, um Frenglish zu installieren:
+    oder
 
-```bash
-npm install @frenglish/cli @frenglish/sdk @frenglish/utils
-```
+    ```bash
+    yarn add @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-oder
+    oder
 
-```bash
-yarn add @frenglish/cli @frenglish/sdk @frenglish/utils
-```
+    ```bash
+    pnpm add @frenglish/cli @frenglish/sdk @frenglish/utils
+    ```
 
-oder
-
-```bash
-pnpm add @frenglish/cli @frenglish/sdk @frenglish/utils
-```
-
-5.  **Änderungen committen und pushen**
+6.  **Änderungen committen und pushen**
 
     Füge die neuen Dateien zu deinem Repository hinzu:
 
     ```bash
-    git add .github/workflows/frenglish-translation.yml .github/scripts/translate.js
+    git add .github/workflows/frenglish-translation.yml .github/scripts/translate.js .github/scripts/fetch-frenglish-configuration.js
     git commit -m "Add Frenglish translation GitHub Action"
     git push
     ```
 
-6.  **Action überprüfen**
+7.  **Action überprüfen**
 
     Nach dem Pushen deiner Änderungen:
     a. Gehe zu deinem Repository auf GitHub
@@ -605,7 +679,7 @@ Die GitHub Action arbeitet wie folgt:
 Falls du auf Probleme stößt:
 1. Überprüfe die Action-Logs im GitHub Actions-Tab auf Fehlermeldungen.
 2. Stelle sicher, dass dein privater Frenglish API-Schlüssel korrekt in den Repository-Secrets hinterlegt ist.
-3. Überprüfe, ob dein Skript `translate.js` das Frenglish SDK korrekt verwendet.
+3. Prüfen Sie, ob Ihre Skripte `translate.js` und `fetch-frenglish-configuration.js` das Frenglish-SDK korrekt verwenden.
 4. Wenn Übersetzungen nicht wie erwartet ausgelöst werden, prüfe, ob deine Commit-Nachrichten nicht `chore(i18n): update translations` enthalten und stelle sicher, dass die Commits nicht von `github-actions[bot]` stammen, da diese absichtlich Übersetzungsläufe verhindern.
 
 Denke daran, deinen Frenglish API-Schlüssel geheim zu halten und ihn niemals direkt im Repository zu speichern.

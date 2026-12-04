@@ -90,5 +90,8 @@ Sí. El paquete de Frenglish detecta cambios en el DOM y traduce el contenido a 
 No. Frenglish está optimizado para la velocidad. Como todo se sirve en el edge a través de Cloudflare y se almacena en caché de forma agresiva, los usuarios experimentarán una latencia mínima. El paquete JavaScript es muy pequeño y no bloquea la carga.
 
 ## ¿Cuánto tiempo se almacenan las traducciones en caché?
-El contenido traducido se almacena en caché durante una hora por defecto. Puedes limpiar la caché agregando `?frenglish_cache_bust` a cualquier URL. Esto limpiará la caché de traducción de todo tu sitio y forzará la obtención de contenido nuevo.
-Por ejemplo: `https://example.com?frenglish_cache_bust`.
+Se comprueba si hay cambios en las páginas almacenadas en caché cada 15 minutos. Entre comprobaciones y mientras se actualiza una página, los visitantes reciben la versión almacenada en caché.
+
+Para actualizar antes, añade uno de estos parámetros a una URL:
+- `?frenglish_bust_cache_local` actualiza solo esa página. Por ejemplo: `https://example.com/fr/pricing?frenglish_bust_cache_local`.
+- `?frenglish_bust_cache_global` borra la caché de todo tu sitio y fuerza la obtención de contenido nuevo.

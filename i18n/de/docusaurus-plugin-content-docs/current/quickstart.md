@@ -11,7 +11,7 @@ Klicken Sie auf Ihr Profilbild und dann auf „Übersetzen“ (oder gehen Sie zu
 Frenglish bietet drei Hauptmethoden, um Ihre Inhalte zu übersetzen. Wählen Sie die Methode, die am besten zu Ihren Anforderungen passt:
 
 ## 1. Dokumentenübersetzung
-Ideal zum Übersetzen einzelner Dokumente wie PDFs oder Word-Dateien.
+Ideal für die Übersetzung einzelner Dokumente wie Word- oder PowerPoint-Dateien.
 1. Klicke auf „Projekt hinzufügen“ und wähle das Dokumenten-Symbol als Projekttyp aus
 2. Konfiguriere deine Projekteinstellungen:
    - Wähle deine Ursprungssprache (die Sprache deines Dokuments)
