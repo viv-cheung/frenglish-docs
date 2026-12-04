@@ -9,7 +9,7 @@ description: Apprends à utiliser le SDK Frenglish pour intégrer la traduction 
 ## Introduction
 Le SDK Frenglish est un outil puissant qui te permet, en tant que développeur, d’intégrer la traduction automatique de fichiers de contenu dans tes applications. Ce SDK gère tout le processus de traduction, de l’envoi des fichiers à la récupération du contenu traduit.
 
-## Installation
+## Installation \{#installation}
 
 ```bash
 npm install @frenglish/sdk

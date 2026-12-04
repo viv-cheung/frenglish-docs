@@ -12,15 +12,17 @@ Le SDK Frenglish est un outil puissant qui permet aux développeurs d’intégre
 ## Installation
 Réfère-toi au [Guide de démarrage rapide](./quickstart.md#installation) pour les instructions d’installation.
 
-## Règles et filtres de clés
+## Règles et filtres par clé \{#rules-and-key-filters}
 Les options de configuration qui déterminent _ce qui_ est traduit et _comment_ peuvent être regroupées sous les règles et les filtres de clés. Vous pouvez les transmettre via `partialConfig` lors de l'appel à `translate()` ou `translateString()`, ou les définir dans le tableau de bord de votre projet.
 
-### Règles de traduction
+### Règles de traduction \{#translation-rules}
 
 - **rules** (chaîne de caractères, optionnelle) – Instructions générales pour le traducteur (ex. : ton, terminologie, style). Appliquées à toutes les langues cibles, sauf si elles sont remplacées par des règles spécifiques à une langue.
 - **rulesPerLanguage** (tableau de `{ language, rules }`, optionnel) – Remplace les règles pour certaines langues cibles. Chaque entrée contient un code langue (ex : `"fr"`) et une chaîne `rules`. Utile si une locale nécessite un style ou une terminologie différente.
 
-### Filtres d'inclusion et d'exclusion (filtres de clés)
+Pour un exemple d’enregistrement de règles dans votre projet, consultez [Règles et glossaire](./rules-and-glossary.md#rules).
+
+### Filtres d’inclusion et d’exclusion (filtres par clé) \{#include-and-exclude-filters-key-filters}
 Les filtres de clés déterminent quelles **clés** de votre JSON (ou autre contenu structuré) sont envoyées à la traduction. Ils s'appliquent au chemin de la clé (ex : clé de premier niveau `"title"` ou chemin imbriqué comme `"meta.description"`).
 -   **keyFilters** (objet ou `null`, optionnel) :
     - **includeFilters** – Tableau de motifs. Lorsqu'il n'est **pas vide**, seules les clés dont le chemin correspond à **au moins un** de ces motifs sont traduites. Toutes les autres clés restent inchangées.

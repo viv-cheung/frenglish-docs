@@ -13,8 +13,8 @@ const frenglish = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
 
 ---
 
-## Règles
-Utilisez `rules` pour les instructions qui s’appliquent à toutes les langues et `rulesPerLanguage` pour celles propres à chaque langue. Les règles permettent aussi de fournir des informations sur votre produit ou votre public.
+## Règles \{#rules}
+Les règles sont des instructions en langage naturel destinées au traducteur. Elles permettent aussi de fournir des informations sur votre produit ou votre public. Les deux champs, `rules` et `rulesPerLanguage`, sont décrits dans la [référence du SDK](./methodDescriptions.md#translation-rules). Pour les enregistrer dans votre projet :
 
 ```ts
 await frenglish.updateConfiguration({

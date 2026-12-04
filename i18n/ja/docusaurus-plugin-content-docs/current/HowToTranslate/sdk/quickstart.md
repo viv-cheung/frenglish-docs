@@ -9,7 +9,7 @@ description: FrenglishのSDKを使って、アプリケーションに自動翻�
 ## はじめに
 Frenglish SDKは、開発者がアプリケーションに自動翻訳機能を組み込むための強力なツールです。このSDKは、ファイルの翻訳依頼から翻訳結果の取得まで、翻訳プロセス全体を管理します。
 
-## インストール方法
+## インストール \{#installation}
 
 ```bash
 npm install @frenglish/sdk

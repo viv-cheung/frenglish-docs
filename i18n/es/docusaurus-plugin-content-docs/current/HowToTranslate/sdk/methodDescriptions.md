@@ -12,15 +12,17 @@ El SDK de Frenglish es una herramienta potente que permite a los desarrolladores
 ## Instalación
 Consulta la [Guía de inicio rápido](./quickstart.md#installation) para instrucciones de instalación.
 
-## Reglas y filtros clave
+## Reglas y filtros de claves \{#rules-and-key-filters}
 Las opciones de configuración que controlan _qué_ se traduce y _cómo_ pueden agruparse bajo reglas y filtros clave. Puedes pasarlas mediante `partialConfig` al llamar a `translate()` o `translateString()`, o configurarlas en el panel de tu proyecto.
 
-### Reglas de traducción
+### Reglas de traducción \{#translation-rules}
 
 - **rules** (cadena, opcional): Instrucciones generales para el traductor (por ejemplo, tono, terminología, estilo). Se aplican a todos los idiomas de destino a menos que se sobrescriban con reglas específicas por idioma.
 - **rulesPerLanguage** (arreglo de `{ language, rules }`, opcional): Sobrescribe las reglas para idiomas de destino específicos. Cada entrada tiene un código de idioma (por ejemplo, `"fr"`) y una cadena de `rules`. Útil cuando una localización necesita un estilo o terminología diferente.
 
-### Filtros de inclusión y exclusión (filtros clave)
+Para ver un ejemplo de cómo guardar reglas en tu proyecto, consulta [Reglas y glosario](./rules-and-glossary.md#rules).
+
+### Filtros de inclusión y exclusión (filtros de claves) \{#include-and-exclude-filters-key-filters}
 Los filtros clave controlan qué **claves** de tu JSON (u otro contenido estructurado) se envían a traducir. Se aplican a la ruta de la clave (por ejemplo, clave de nivel superior `"title"` o ruta anidada como `"meta.description"`).
 -   **keyFilters** (objeto o `null`, opcional):
     - **includeFilters** – Arreglo de patrones. Cuando **no está vacío**, solo se traducen las claves cuya ruta coincide con **al menos uno** de estos patrones. Todas las demás claves permanecen sin cambios.

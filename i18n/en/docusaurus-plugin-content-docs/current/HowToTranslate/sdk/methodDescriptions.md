@@ -14,16 +14,18 @@ The Frenglish SDK is a powerful tool that enables developers to integrate automa
 
 Please refer to the [Quickstart Guide](./quickstart.md#installation) for installation instructions.
 
-## Rules and key filters
+## Rules and key filters {#rules-and-key-filters}
 
 Configuration options that control *what* gets translated and *how* can be grouped under rules and key filters. You can pass these via `partialConfig` when calling `translate()` or `translateString()`, or set them in your project dashboard.
 
-### Translation rules
+### Translation rules {#translation-rules}
 
 - **rules** (string, optional) – General instructions for the translator (e.g. tone, terminology, style). Applied to all target languages unless overridden by language-specific rules.
 - **rulesPerLanguage** (array of `{ language, rules }`, optional) – Override rules for specific target languages. Each entry has a language code (e.g. `"fr"`) and a `rules` string. Useful when one locale needs different style or terminology.
 
-### Include and exclude filters (key filters)
+For an example of saving rules on your project, see [Rules and glossary](./rules-and-glossary.md#rules).
+
+### Include and exclude filters (key filters) {#include-and-exclude-filters-key-filters}
 
 Key filters control which **keys** in your JSON (or other structured content) are sent for translation. They apply to the key path (e.g. top-level key `"title"` or nested path like `"meta.description"`).
 

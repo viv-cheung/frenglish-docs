@@ -12,15 +12,17 @@ Das Frenglish SDK ist ein leistungsstarkes Werkzeug, mit dem Entwickler automati
 ## Installation
 Siehe die [Schnellstart-Anleitung](./quickstart.md#installation) für Installationshinweise.
 
-## Regeln und Schlüsselfilter
+## Regeln und Schlüsselfilter \{#rules-and-key-filters}
 Konfigurationsoptionen, die steuern, _was_ übersetzt wird und _wie_, können unter Regeln und Schlüsselfiltern zusammengefasst werden. Sie können diese über `partialConfig` beim Aufruf von `translate()` oder `translateString()` übergeben oder in Ihrem Projekt-Dashboard festlegen.
 
-### Übersetzungsregeln
+### Übersetzungsregeln \{#translation-rules}
 
 - **rules** (String, optional) – Allgemeine Anweisungen für die Übersetzer (z. B. Tonfall, Terminologie, Stil). Gelten für alle Zielsprachen, sofern sie nicht durch sprachspezifische Regeln überschrieben werden.
 - **rulesPerLanguage** (Array von `{ language, rules }`, optional) – Überschreibt Regeln für bestimmte Zielsprachen. Jeder Eintrag enthält einen Sprachcode (z. B. `"fr"`) und einen `rules`-String. Nützlich, wenn eine Sprache einen anderen Stil oder andere Begriffe benötigt.
 
-### Include- und Exclude-Filter (Schlüsselfilter)
+Ein Beispiel zum Speichern von Regeln in Ihrem Projekt finden Sie unter [Regeln und Glossar](./rules-and-glossary.md#rules).
+
+### Ein- und Ausschlussfilter (Schlüsselfilter) \{#include-and-exclude-filters-key-filters}
 Schlüsselfilter steuern, welche **Schlüssel** in Ihrem JSON (oder anderen strukturierten Inhalten) zur Übersetzung gesendet werden. Sie beziehen sich auf den Schlüsselpfad (z. B. oberster Schlüssel `"title"` oder verschachtelter Pfad wie `"meta.description"`).
 -   **keyFilters** (Objekt oder `null`, optional):
     - **includeFilters** – Array von Mustern. Wenn **nicht leer**, werden nur Schlüssel übersetzt, deren Pfad **mindestens einem** dieser Muster entspricht. Alle anderen Schlüssel bleiben unverändert.

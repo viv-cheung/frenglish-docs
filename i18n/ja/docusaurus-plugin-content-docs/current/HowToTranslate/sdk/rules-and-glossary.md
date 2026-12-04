@@ -13,8 +13,8 @@ const frenglish = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
 
 ---
 
-## ルール
-すべての言語に適用する指示には `rules` を、言語固有の指示には `rulesPerLanguage` を使います。ルールには、製品や対象読者に関する背景情報も記載できます。
+## ルール \{#rules}
+ルールは、翻訳者に向けた平易な言葉で書く指示です。製品や対象読者に関する背景情報も記載できます。`rules`と`rulesPerLanguage`の2つのフィールドについては、[SDKリファレンス](./methodDescriptions.md#translation-rules)で説明しています。プロジェクトに保存するには、次のようにします。
 
 ```ts
 await frenglish.updateConfiguration({
