@@ -46,7 +46,7 @@ No, code snippets are not translated and DO NOT count towards your translated wo
 ## How does overage work?
 If you use more words than your plan includes, the extra words are charged at your plan's price per extra word (see [pricing](https://www.frenglish.ai/pricing)). You are charged each time the unpaid extra words reach $100, and for any amount left when a new monthly period starts. Each word is charged once.
 
-On our current paid plans, extra words are capped, so a month never costs more than the next plan up. Once you reach the next plan's word limit, new translations stop until you upgrade or a new period starts.
+On our current paid plans, the charge for extra words has a monthly maximum, so a month never costs more than the next plan up. Once you reach the next plan's word limit, new translations stop until you upgrade or a new period starts.
 
 The Free plan has no extra word charges.
 

@@ -46,11 +46,7 @@ npm run start -- --locale fr
 
 Your localized site is accessible at [http://localhost:3000/fr/](http://localhost:3000/fr/) and the `Getting Started` page is translated.
 
-:::caution
-
-In development, you can only use one language at a time.
-
-:::
+**Note:** In development, you can only use one language at a time.
 
 ## Add a Locale Dropdown
 

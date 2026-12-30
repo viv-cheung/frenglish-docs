@@ -70,7 +70,7 @@ Pass `keyFilters` in the **per‑call `PartialConfiguration`** argument to `tran
 
 ---
 
-## Pattern syntax
+## Pattern syntax {#pattern-syntax}
 
 * Paths are **dot‑separated**: `meta.title`, `profile.bio`.
 * **Without `*`**, a pattern matches every path that contains its text. `title` matches `title`, `meta.title` and `subtitle`, and `id` also matches `video`.
