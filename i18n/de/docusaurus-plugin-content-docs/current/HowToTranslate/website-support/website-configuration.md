@@ -1,15 +1,15 @@
 ---
 id: website-quickstart
-sidebar_position: 2
-description: So richten Sie die automatische Übersetzung Ihrer Website ein
+sidebar_position: 1
+description: Übersetzen Sie Ihre Website, ohne ihren Code zu ändern. Fügen Sie Ihre Domain hinzu, aktualisieren Sie Ihre DNS-Einstellungen und stellen Sie jede Sprache unter einer eigenen SEO-freundlichen URL bereit.
 slug: /website-quickstart
 ---
 
-# Schnellstart
+# Website übersetzen
 Frenglish.ai bietet Echtzeit-Website-Übersetzung über ein Reverse-Proxy-System. Wenn Besucher Ihre Website aufrufen, fängt unser Cloudflare Worker die Anfrage ab, ruft Ihren Originalinhalt ab, übersetzt ihn und liefert die übersetzte Version in der bevorzugten Sprache des Nutzers aus.
 
 ## Einrichtung der Website-Übersetzung
-![Website-Konfiguration](../../../../../../assets/website-configuration.png)
+![Registerkarte „Website“ mit der Domain und den einzurichtenden DNS-Einträgen](../../../../../../assets/website-configuration.png)
 1.  **Projekt vorbereiten**
     - Melden Sie sich in Ihrem Frenglish.ai-Dashboard an
     - Konfigurieren Sie Ihre gewünschten Zielsprachen
@@ -25,10 +25,10 @@ Frenglish.ai bietet Echtzeit-Website-Übersetzung über ein Reverse-Proxy-System
     - Folgen Sie den Anweisungen auf Ihrer Projekt-Website-Konfigurationsseite bei Frenglish
 
 ## Testen ohne Domain
-Wenn Sie die Übersetzungsfunktion testen möchten, ohne DNS zu konfigurieren, können Sie unser JavaScript-Snippet in den HTML-Body-Bereich Ihrer Website einfügen:
+Wenn Sie die Übersetzungsfunktion testen möchten, ohne DNS zu konfigurieren, können Sie unser JavaScript-Snippet zum Body Ihrer Website hinzufügen. Kopieren Sie es von der Registerkarte **Website** Ihres Projekts. Dort enthält es bereits Ihren öffentlichen API-Schlüssel und die richtige Version. Es sieht so aus:
 
 ```html
-<script src="https://frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
+<script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
 <script id="frenglish-init" strategy="afterInteractive">
    window.frenglishSettings = {
       api_key: "your-public-api-key",
@@ -55,12 +55,12 @@ Ihre übersetzten Seiten sind unter sprachspezifischen URLs verfügbar:
 
 ## Vorteile dieses Ansatzes
 
-- Die Einrichtung dauert nur wenige Minuten, es sind keine Änderungen am Code erforderlich
+- Die Einrichtung dauert nur wenige Minuten und erfordert keine Änderungen an Ihrem Code
 - Echtzeit-Übersetzung, ohne separate Sprachversionen verwalten zu müssen.
 - Automatische Spracherkennung und Weiterleitung
 - Keine Änderungen an der bestehenden Website-Struktur notwendig
 - SEO-freundliche URLs für jede Sprache
-- Diese serverseitige Übersetzung ist ein Muss für gute lokalisierte SEOs
+- Seiten werden auf dem Server übersetzt, sodass Suchmaschinen jede Sprache indexieren können
 
 ## SEO-Vorteile
 Unser Übersetzungssystem ist darauf ausgelegt, die Sichtbarkeit Ihrer Website in Suchmaschinen über verschiedene Sprachen und Regionen hinweg zu maximieren:

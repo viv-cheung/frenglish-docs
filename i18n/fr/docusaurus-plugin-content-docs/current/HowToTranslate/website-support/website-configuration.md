@@ -1,15 +1,15 @@
 ---
 id: website-quickstart
-sidebar_position: 2
-description: Comment traduire automatiquement ton site web
+sidebar_position: 1
+description: Traduisez votre site web sans modifier son code. Ajoutez votre domaine, mettez à jour votre DNS et publiez chaque version linguistique à une URL distincte, optimisée pour le référencement.
 slug: /website-quickstart
 ---
 
-# Démarrage rapide
+# Traduire votre site web
 Frenglish.ai offre la traduction de site web en temps réel grâce à un système de proxy inversé. Quand des visiteurs accèdent à ton site, notre worker Cloudflare intercepte la requête, récupère ton contenu original, le traduit, puis sert la version traduite dans la langue préférée du visiteur.
 
 ## Configuration de la traduction de site web
-![Configuration du site web](../../../../../../assets/website-configuration.png)
+![Onglet Website avec le domaine et les enregistrements DNS à configurer](../../../../../../assets/website-configuration.png)
 1.  **Prépare ton projet**
     - Connecte-toi à ton tableau de bord Frenglish.ai
     - Configure les langues cibles que tu veux
@@ -25,10 +25,10 @@ Frenglish.ai offre la traduction de site web en temps réel grâce à un systèm
     - Suis les instructions affichées sur la page de configuration de ton projet sur Frenglish
 
 ## Tester sans domaine
-Si tu veux tester la traduction sans configurer le DNS, tu peux ajouter notre extrait JavaScript dans le body de ton site :
+Si vous souhaitez tester la fonctionnalité de traduction sans configurer le DNS, vous pouvez ajouter notre extrait JavaScript dans l’élément body de votre page web. Copiez-le depuis l’onglet **Website** de votre projet : il contient déjà votre clé API publique et le numéro de version approprié. Il ressemble à ceci :
 
 ```html
-<script src="https://frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
+<script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
 <script id="frenglish-init" strategy="afterInteractive">
    window.frenglishSettings = {
       api_key: "your-public-api-key",
@@ -55,12 +55,12 @@ Tes pages traduites seront accessibles à des URLs spécifiques à chaque langue
 
 ## Avantages de cette approche
 
-- La configuration prend quelques minutes, aucun changement dans ton code nécessaire
+- La configuration prend quelques minutes, sans modification de votre code
 - Traduction en temps réel sans avoir à maintenir plusieurs versions du site
 - Détection et redirection automatique selon la langue
 - Aucune modification de la structure de ton site web
 - Des URLs optimisées pour le SEO pour chaque langue
-- Cette traduction côté serveur est essentielle pour un bon SEO localisé
+- Les pages sont traduites sur le serveur, ce qui permet aux moteurs de recherche d’indexer chaque langue
 
 ## Avantages SEO
 Notre système de traduction est conçu pour maximiser la visibilité de ton site sur les moteurs de recherche dans différentes langues et régions :

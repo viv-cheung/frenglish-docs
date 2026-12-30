@@ -1,10 +1,10 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Aprende a usar el SDK de Frenglish para integrar la traducción automática de contenido en tus aplicaciones
+description: Referencia de los métodos de traducción del SDK de Frenglish, con parámetros, valores de retorno, errores, ejemplos, reglas de traducción y filtros de claves JSON.
 ---
 
-# Descripción de funciones
+# Referencia de métodos del SDK
 
 ## Introducción
 El SDK de Frenglish es una herramienta potente que permite a los desarrolladores integrar la traducción automática de contenido en sus aplicaciones. Este SDK gestiona todo el proceso de traducción, desde enviar el contenido hasta recuperar el contenido traducido. Este documento proporciona información detallada sobre cómo usar cada método del SDK.
@@ -32,7 +32,7 @@ Los filtros clave controlan qué **claves** de tu JSON (u otro contenido estruct
 
 -   **keyFiltersPerLanguage** (arreglo de `{ language, keyFilters }`, opcional): Sobrescribe los filtros clave por idioma de destino. Cada entrada tiene un código de idioma y un objeto `keyFilters` con sus propios `includeFilters` y `excludeFilters`. Si no configuras un filtro por idioma para un idioma, se usa el filtro global `keyFilters` para ese idioma.
 
-**Formato de patrón:** Cada patrón es una ruta de clave separada por puntos (por ejemplo, `title`, `meta.description`). La ruta de la clave de una entrada se compara con estos patrones. Un segmento puede ser `*` para coincidir con cualquier clave en ese nivel (por ejemplo, `meta.*` coincide con `meta.title`, `meta.description`, etc.). No puedes usar el mismo patrón en inclusión y exclusión.
+**Formato de los patrones:** Cada patrón es una ruta de claves separadas por puntos (por ejemplo, `title`, `meta.description`). La ruta de claves de cada entrada se compara con estos patrones. Un patrón sin `*` coincide con todas las rutas de claves que contienen su texto, por lo que `id` también coincide con `video`. Usa `*` para buscar coincidencias con claves completas: `*` representa cualquier número de claves o posiciones de un array, por lo que `*.id` coincide con `id` a cualquier profundidad y `meta.*` coincide con todo lo que hay dentro de `meta`. Consulta [Filtros de claves JSON](./json-field-filters.md#pattern-syntax) para obtener más información. No puedes usar el mismo patrón en las listas de inclusión y exclusión.
 
 **Casos de uso típicos:**
 - **Incluir solo ciertas claves:** Configura `includeFilters` con los patrones de las claves que deseas traducir (por ejemplo, `["title", "meta.label"]`). Todo lo demás queda sin traducir.
@@ -210,8 +210,9 @@ Recupera el contenido traducido de una solicitud de traducción completada.
 - translationId: number - El identificador único de la solicitud de traducción.
 
 #### Devuelve:
-Una Promesa que se resuelve en un arreglo de objetos TranslationResponse.
-Ejemplo:
+Una promesa que se resuelve en un array de objetos TranslationResponse.
+
+#### Ejemplo:
 
 ```javascript
 try {
@@ -234,7 +235,7 @@ getDefaultConfiguration(): Promise<Configuration>
 
 Recupera la configuración por defecto del SDK de Frenglish.
 
-### Parámetros:
+#### Parámetros:
 Ninguno.
 
 #### Devuelve:
@@ -267,8 +268,9 @@ Recupera una lista de idiomas compatibles con la API de Frenglish.
 Ninguno.
 
 #### Devuelve:
-Una Promesa que se resuelve en un arreglo de códigos de idioma soportados.
-Ejemplo:
+Una promesa que se resuelve en un array de códigos de idiomas admitidos.
+
+#### Ejemplo:
 
 ```javascript
 try {
@@ -291,8 +293,9 @@ Recupera una lista de tipos de archivo compatibles con la API de Frenglish.
 Ninguno.
 
 #### Devuelve:
-Una Promesa que se resuelve en un arreglo de extensiones de tipos de archivo soportados.
-Ejemplo:
+Una promesa que se resuelve en un array de extensiones de archivo admitidas.
+
+#### Ejemplo:
 
 ```javascript
 try {

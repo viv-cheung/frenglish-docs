@@ -1,10 +1,10 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Apprends à utiliser le SDK Frenglish pour intégrer la traduction automatique de contenu dans tes applications
+description: Référence des méthodes de traduction du SDK Frenglish, avec les paramètres, les valeurs de retour, les erreurs, les exemples, les règles de traduction et les filtres de clés JSON.
 ---
 
-# Descriptions des fonctions
+# Référence des méthodes du SDK
 
 ## Introduction
 Le SDK Frenglish est un outil puissant qui permet aux développeurs d’intégrer la traduction automatique de contenu dans leurs applications. Ce SDK gère tout le processus de traduction, de l’envoi du contenu à traduire jusqu’à la récupération du contenu traduit. Ce document donne des infos détaillées sur chaque méthode du SDK.
@@ -32,7 +32,7 @@ Les filtres de clés déterminent quelles **clés** de votre JSON (ou autre cont
 
 -   **keyFiltersPerLanguage** (tableau de `{ language, keyFilters }`, optionnel) – Remplace les filtres de clés par langue cible. Chaque entrée contient un code langue et un objet `keyFilters` avec ses propres `includeFilters` et `excludeFilters`. Si vous ne définissez pas de filtre par langue pour une langue, le filtre global `keyFilters` est utilisé pour cette langue.
 
-**Format des motifs :** Chaque motif est un chemin de clé séparé par des points (ex : `title`, `meta.description`). Le chemin de clé d'une entrée est comparé à ces motifs. Un segment peut être `*` pour correspondre à n'importe quelle clé à ce niveau (ex : `meta.*` correspond à `meta.title`, `meta.description`, etc.). Vous ne pouvez pas utiliser le même motif à la fois en inclusion et en exclusion.
+**Format des motifs :** chaque motif est un chemin de clés séparées par des points (par exemple `title`, `meta.description`). Le chemin de clés d’une entrée est comparé à ces motifs. Un motif sans `*` correspond à tous les chemins de clés qui contiennent son texte : `id` correspond donc aussi à `video`. Utilisez `*` pour cibler des clés entières : `*` représente un nombre quelconque de clés ou de positions dans un tableau. Ainsi, `*.id` correspond à `id` à n’importe quel niveau, et `meta.*` correspond à tout ce qui se trouve dans `meta`. Pour en savoir plus, consultez les [filtres de clés JSON](./json-field-filters.md#pattern-syntax). Vous ne pouvez pas utiliser le même motif dans les listes d’inclusion et d’exclusion.
 
 **Cas d'utilisation typiques :**
 - **Inclure uniquement certaines clés :** Définissez `includeFilters` avec les motifs des clés que vous souhaitez traduire (ex : `["title", "meta.label"]`). Tout le reste reste non traduit.
@@ -210,8 +210,9 @@ Récupère le contenu traduit pour une demande de traduction terminée.
 - translationId: number - L’identifiant unique pour la demande de traduction.
 
 #### Retourne :
-Une Promise qui retourne un tableau d’objets TranslationResponse.
-Exemple :
+Une Promise qui se résout en un tableau d’objets TranslationResponse.
+
+#### Exemple :
 
 ```javascript
 try {
@@ -234,7 +235,7 @@ getDefaultConfiguration(): Promise<Configuration>
 
 Récupère la configuration par défaut du SDK Frenglish.
 
-### Paramètres :
+#### Paramètres :
 Aucun.
 
 #### Retourne :
@@ -267,8 +268,9 @@ Récupère la liste des langues supportées par l’API Frenglish.
 Aucun.
 
 #### Retourne :
-Une Promise qui retourne un tableau de codes de langues supportées.
-Exemple :
+Une Promise qui se résout en un tableau de codes de langue pris en charge.
+
+#### Exemple :
 
 ```javascript
 try {
@@ -291,8 +293,9 @@ Récupère la liste des types de fichiers supportés par l’API Frenglish.
 Aucun.
 
 #### Retourne :
-Une Promise qui retourne un tableau d’extensions de fichiers supportées.
-Exemple :
+Une Promise qui se résout en un tableau d’extensions de fichier prises en charge.
+
+#### Exemple :
 
 ```javascript
 try {

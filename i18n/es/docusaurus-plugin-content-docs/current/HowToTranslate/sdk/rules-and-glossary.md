@@ -1,4 +1,8 @@
-# Reglas y glosario (SDK)
+---
+description: Define el tono y el estilo de tus traducciones con reglas y mantén sin cambios los nombres de productos y términos clave con un glosario, mediante el SDK o la API de Frenglish.
+---
+
+# Reglas de traducción y glosario
 Controla cómo Frenglish traduce tu contenido de dos maneras:
 - **Reglas**: instrucciones sobre el tono, el estilo y tu producto, escritas en lenguaje natural.
 - **Glosario**: traducciones fijas para términos específicos, como nombres de productos o vocabulario del sector.

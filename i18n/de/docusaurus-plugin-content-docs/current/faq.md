@@ -1,22 +1,22 @@
 ---
 id: FAQ
 sidebar_position: 4
-description: Häufig gestellte Fragen
+description: Antworten zur Übersetzungsqualität und -geschwindigkeit von Frenglish, zu unterstützten Sprachen, übersetzten Inhalten und zur Abrechnung zusätzlicher Wörter.
 slug: /FAQ
 ---
 
-# FAQ
+# Häufig gestellte Fragen
 
 ## Wie weiß ich, dass die Qualität gut ist?
 Der Frenglish-Bot durchläuft folgende Validierungsschritte:
 - Mehrere Reflexions- und Überprüfungsschleifen, um sicherzustellen, dass die Übersetzung Ihren Vorgaben entspricht und natürlich klingt
 - Verfügt über eine implizite Lernfunktion, um sich selbst Regeln auf Basis manuell geänderter Übersetzungsdateien beizubringen.
 - Übersetzungen werden jedes Quartal von menschlichen Übersetzern auf Qualität geprüft
-- Es werden regelmäßig METEOR-Scores (standardisierte Übersetzungsqualitätstests) durchgeführt; dabei wird der Inhalt in die Zielsprache und zurück übersetzt. Ein Score wird vergeben, indem die Originalwerte mit den Rückübersetzungen verglichen werden
+- Der METEOR-Score (ein standardisierter Test der Übersetzungsqualität) wird regelmäßig ermittelt. Dabei werden Inhalte in die Zielsprache und anschließend zurück in die Ausgangssprache übersetzt. Der Score ergibt sich aus dem Vergleich des Ausgangstextes mit der Rückübersetzung
 - Unsere Dokumentation und Website wurden vollständig vom Frenglish-Bot übersetzt! Die Übersetzungsqualität ist also transparent und dient als Maßstab für das, was Sie erwarten können.
 
 ## Wie lange dauert es, bis meine Übersetzungsdateien fertig sind?
-Das hängt davon ab, wie viele Zeichen übersetzt werden müssen. In der Regel können Sie mit etwa 1 Minute pro Datei rechnen. Das liegt daran, dass der Frenglish-Bot mehrere Validierungsschritte durchläuft, um eine hohe Übersetzungsqualität sicherzustellen, bevor das Ergebnis ausgegeben wird.
+Das hängt davon ab, wie viel Text Sie übersetzen. Rechnen Sie in der Regel mit etwa einer Minute pro Datei. Der Frenglish-Bot durchläuft mehrere Validierungsschritte, um eine hohe Übersetzungsqualität sicherzustellen, bevor er ein Ergebnis ausgibt.
 
 ## Nicht alles in meiner Datei muss übersetzt werden. Wie wird entschieden, was übersetzt wird?
 Der Frenglish-Bot übersetzt je nach Dateityp nur relevante Inhalte. Zum Beispiel:
@@ -25,7 +25,7 @@ Der Frenglish-Bot übersetzt je nach Dateityp nur relevante Inhalte. Zum Beispie
 - Code wird nicht übersetzt
 
 **PO-Dateien**
-- Kommentare, msgid und andere PO-Metadaten werden nicht übersetzt und zählen nicht als übersetzter Inhalt
+- Kommentare, msgid und andere PO-Metadaten werden nicht übersetzt und nicht als übersetzter Inhalt gezählt
 
 **JSON-Dateien**
 - Schlüssel werden nicht übersetzt, nur die Werte werden übersetzt
@@ -38,13 +38,17 @@ Wir unterstützen folgende Sprachen:
 Arabisch, Chinesisch, Tschechisch, Dänisch, Niederländisch, Englisch, Filipino (Tagalog), Finnisch, Französisch, Deutsch, Griechisch, Hebräisch, Ungarisch, Indonesisch, Italienisch, Japanisch, Koreanisch, Malaiisch, Norwegisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Spanisch, Schwedisch, Thailändisch, Türkisch und Vietnamesisch.
 
 ## Was passiert, wenn ich einen PR von Frenglish schließe?
-Die Inhalte dieses PR werden in zukünftigen Frenglish-PRs NICHT übersetzt. Schließen Sie einen Frenglish-PR nur, wenn Sie nicht möchten, dass dieser Inhalt von Frenglish übersetzt wird. Sie können den Text im Frenglish-PR jederzeit bearbeiten und mergen.
+Die Inhalte dieses PRs werden in zukünftigen Frenglish-PRs NICHT übersetzt. Schließen Sie einen Frenglish-PR nur, wenn Sie nicht möchten, dass seine Inhalte übersetzt werden. Sie können den Text im Frenglish-PR jederzeit bearbeiten und den PR zusammenführen
 
 ## Werden Code-Snippets übersetzt?
 Nein, Code-Snippets werden nicht übersetzt und zählen NICHT zu Ihrem Übersetzungswort-Kontingent.
 
 ## Wie funktioniert das mit dem Überschreiten des Kontingents?
-Sie werden jedes Mal mit 100 $ für das angesammelte Überschreiten des Kontingents in einem Zeitraum belastet, oder für das, was beim Start eines neuen Zeitraums überschritten wurde.
+Wenn Sie mehr Wörter verwenden, als Ihr Tarif umfasst, werden die zusätzlichen Wörter zum Preis pro zusätzlichem Wort Ihres Tarifs berechnet (siehe [Preise](https://www.frenglish.ai/pricing)). Sobald sich die offenen Kosten für zusätzliche Wörter auf 100 US-Dollar summieren, wird der Betrag abgerechnet. Ein verbleibender Restbetrag wird zu Beginn des nächsten monatlichen Abrechnungszeitraums berechnet. Jedes Wort wird nur einmal berechnet.
+
+Bei unseren aktuellen kostenpflichtigen Tarifen ist die Anzahl zusätzlicher Wörter begrenzt, sodass ein Monat nie mehr kostet als der nächsthöhere Tarif. Sobald Sie das Wortlimit des nächsthöheren Tarifs erreichen, werden keine neuen Übersetzungen erstellt, bis Sie in einen höheren Tarif wechseln oder ein neuer Abrechnungszeitraum beginnt.
+
+Im kostenlosen Tarif fallen keine Kosten für zusätzliche Wörter an.
 
 ## Was passiert, wenn ich meinen Plan UPGRADE, NACHDEM ich das Kontingent überschritten habe?
-Der Betrag, den Sie im vorherigen Plan für das Überschreiten ausgegeben haben, wird für diesen Monat gutgeschrieben. Das heißt, wenn Sie im PRO-Plan 50 $ Überschreitung hatten, werden die ersten 50 $ Überschreitung im neuen Plan nicht berechnet.
+Zusätzliche Wörter, die Sie in diesem Monat bereits bezahlt haben, werden auf Ihren neuen Tarif übertragen, sodass Sie nie zweimal für dasselbe Wort bezahlen

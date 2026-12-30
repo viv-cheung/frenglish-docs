@@ -1,7 +1,7 @@
 ---
 id: sdk-quickstart
 sidebar_position: 1
-description: FrenglishのSDKを使って、アプリケーションに自動翻訳機能を組み込む方法を学ぼう
+description: JavaScriptとTypeScript向けのFrenglish SDKをインストールして最初のコンテンツを翻訳し、プロジェクト、設定、用語集に関するすべてのメソッドを確認します。
 ---
 
 # SDKクイックスタート
@@ -119,7 +119,7 @@ const textMap = await sdk.getTextMap();
 2.  **translateString**
     - 説明：単一の文字列を指定した対象言語に翻訳します
     - パラメータ：
-      - `content`: string | string \[] - 翻訳する単一の文字列、または複数文字列の配列
+      - `content`: string | string\[] - 翻訳する単一の文字列または文字列の配列
       - `lang`: string - 対象言語コード
       - `isFullTranslation`: boolean（オプション）- 完全な再翻訳を行うかどうか
       - `partialConfig`: PartialConfiguration（オプション）- 設定の上書き

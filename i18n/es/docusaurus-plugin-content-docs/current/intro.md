@@ -1,49 +1,49 @@
 ---
 id: intro
 sidebar_position: 1
-description: Frenglish está diseñado para ayudar a tu negocio a entrar rápidamente en nuevos mercados con traducciones automatizadas.
+description: Frenglish traduce automáticamente tu sitio web, tu aplicación y tus documentos, y mantiene al día todas las versiones traducidas. Descubre qué puedes traducir y cómo empezar.
 slug: /intro
 ---
 
-# Introducción \{#introduction}
+# Introducción a Frenglish
 ⏱️ Frenglish te ayuda a generar nuevo contenido traducido o mantener las traducciones existentes **en muy poco tiempo**.
 
 💸 Mantener todos tus archivos de traducción actualizados es costoso y lleva mucho tiempo. Con la herramienta de automatización integrada de Frenglish, puedes olvidarte de mantener ninguno de tus idiomas compatibles.
 
-🌐 Si tu sitio web utiliza i18n, nuestra herramienta generará y mantendrá directamente tus archivos de traducción.
+🌐 Frenglish puede [traducir tu sitio web](./HowToTranslate/website-support/website-configuration.md) sin cambiar tu código. Si tu sitio web usa i18n, nuestra herramienta generará y mantendrá directamente tus archivos de traducción.
 
-📊 No necesitas aprender a usar un nuevo panel de control o interfaz gráfica. Toda la localización se automatiza y gestiona en tu repositorio de Github.
+📊 Los desarrolladores no necesitan aprender a usar un nuevo panel de control. Con la [acción de GitHub](./HowToTranslate/sdk/github-action.md), la localización se automatiza y se gestiona en tu repositorio de GitHub.
 
 ## Características \{#features}
 Frenglish está construido con un fuerte enfoque en la experiencia del desarrollador y del administrador de contenido.
 - **Soporte para archivos de traducción**:
-  - El bot de Frenglish soporta cualquiera de los siguientes formatos de archivo (todos los archivos traducidos mantendrán el mismo formato de tipo de archivo):
+  - El bot de Frenglish admite los siguientes formatos de archivo. Los archivos traducidos conservan el formato del original:
     - Archivos PO (.po)
     - Markdown (.md, .mdx)
     - JSON (.json)
     - HTML (.html)
-    - Archivos Doc (.docx)
-    - Archivos de PowerPoint (.pptx)
+    - Archivos de Word (.docx, .doc)
+    - Archivos de PowerPoint (.pptx, .ppt)
 - **Ejemplo con Docusaurus**:
-  - Frenglish utiliza Docusaurus para mostrar toda la documentación. [Mira el código](https://github.com/Frenglish/frenglish-docs) para ver cómo funciona.
+  - Frenglish utiliza Docusaurus para mostrar toda la documentación. ¡[Consulta el código](https://github.com/viv-cheung/frenglish-docs) para ver cómo funciona!
 - **Experiencia para desarrolladores**:
   - Optimizamos para la experiencia del desarrollador con una solución CLI/SDK
   - No vuelvas a preocuparte por las traducciones
-  - Todos los usuarios con acceso a tu repositorio de Github tendrán soporte de traducción
+  - Todas las personas con acceso a tu repositorio de GitHub reciben las traducciones
 - **Aprendizaje natural**:
-  - Cuanto más uses Frenglish, más se adaptará nuestro bot a tus necesidades. El bot de Frenglish aprende cada vez que realizas un cambio en archivos traducidos por Frenglish y aplica esos aprendizajes a todas las traducciones futuras.
-  - El bot realiza múltiples etapas de reflexión y revisión para evaluar las traducciones y ver cómo puede mejorarlas antes de que vea los archivos finales.
+  - Cuanto más uses Frenglish, mejor se adaptará nuestro bot a tus necesidades. El bot de Frenglish aprende cada vez que modificas un archivo que ha traducido y aplica lo aprendido a todas las traducciones futuras.
+  - El bot realiza varias rondas de análisis y revisión para evaluar las traducciones y mejorarlas antes de que recibas los archivos de traducción finales.
 - **Tiempos de entrega rápidos**:
   - En comparación con otros servicios de traducción del mercado, sin importar cuántos archivos de traducción necesite, estarán listos en minutos. ¡No necesita esperar días o semanas para recibir sus archivos traducidos!
 - **Eficiencia de costos**:
-  - Solo traducimos las secciones que modificó. Por lo tanto, si ya tiene un archivo traducido, lo revisaremos y solo traduciremos el contenido que haya cambiado. Todo esto se hace automáticamente para usted.
+  - Solo traducimos las secciones que modificaste. Por lo tanto, si ya tienes un archivo traducido, lo revisamos y solo traducimos el contenido que cambió. Todo esto se hace automáticamente.
   - Diseñamos este producto para startups y empresas que no quieren gastar mucho presupuesto en traducciones. Queremos que su empresa tenga éxito y llegue a nuevas audiencias lo antes posible (ASAP) y a bajo costo.
 
 ## Feedback de usuarios \{#feedback}
-Para nuevas solicitudes de funciones, no dude en contactarnos directamente en [support@frenglish.ai](mailto:support@frenglish.ai). ¡Esperamos saber de ti!
+Si quieres solicitar nuevas funciones, no dudes en escribirnos a [support@frenglish.ai](mailto:support@frenglish.ai). ¡Esperamos tus comentarios!
 
 ## El compromiso de Frenglish
-Nos aseguramos de que esta herramienta sea fácil de usar probando nuestro propio producto regularmente (utilizando el bot de Frenglish internamente) y escuchando nuestro propio feedback. Nuestra página web es de código abierto para que puedas ver cómo implementamos i18n en nuestras páginas y sirve como ejemplo de la calidad de nuestras traducciones. Además, puedes ver cómo el bot crea los PRs para los archivos de traducción.
+Nos aseguramos de que esta herramienta sea fácil de usar utilizando nuestro propio producto regularmente (con el bot de Frenglish de forma interna) y escuchando tus comentarios. Este sitio de documentación es de código abierto, por lo que puedes ver cómo implementamos i18n y evaluar la calidad de nuestras traducciones. Además, puedes ver cómo el bot crea las PR para los archivos de traducción.
 
 Garantizamos una excelente calidad de traducción pasando por muchas iteraciones de reflexión con IA, revisiones y aprendizajes. Si realiza modificaciones en un archivo de traducción que no está en el idioma original, nuestra IA aprenderá implícitamente de estos cambios y los aplicará en futuras traducciones.
 

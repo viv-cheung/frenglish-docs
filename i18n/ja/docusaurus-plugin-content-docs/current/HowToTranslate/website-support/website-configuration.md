@@ -1,15 +1,15 @@
 ---
 id: website-quickstart
-sidebar_position: 2
-description: ウェブサイトを自動翻訳する方法
+sidebar_position: 1
+description: コードを変更せずにウェブサイトを翻訳します。ドメインを追加し、DNSを更新して、言語ごとにSEOに適したURLでサイトを公開します。
 slug: /website-quickstart
 ---
 
-# クイックスタート
+# ウェブサイトを翻訳する
 Frenglish.aiはリバースプロキシシステムを使ってリアルタイムでウェブサイトを翻訳します。訪問者があなたのサイトにアクセスすると、Cloudflareワーカーがリクエストを受け取り、元のコンテンツを取得して翻訳し、ユーザーの希望言語で表示します。
 
 ## ウェブサイト翻訳の設定方法
-![ウェブサイト設定](../../../../../../assets/website-configuration.png)
+![設定するドメインとDNSレコードが表示されたWebsiteタブ](../../../../../../assets/website-configuration.png)
 1.  **プロジェクトの準備**
     - Frenglish.aiのダッシュボードにログイン
     - 希望するターゲット言語を設定
@@ -25,10 +25,10 @@ Frenglish.aiはリバースプロキシシステムを使ってリアルタイ�
     - Frenglishのプロジェクトウェブサイト設定ページに表示されている手順に従う
 
 ## ドメインを設定せずにテストする方法
-DNS設定をせずに翻訳機能を試したい場合は、以下のJavaScriptスニペットをウェブサイトのbodyに追加してください：
+DNSを設定せずに翻訳機能を試したい場合は、ウェブサイトのbodyにJavaScriptスニペットを追加できます。プロジェクトの**Website**タブからコピーしてください。公開APIキーと適切なバージョンがすでに設定されています。スニペットは次のようになります。
 
 ```html
-<script src="https://frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
+<script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
 <script id="frenglish-init" strategy="afterInteractive">
    window.frenglishSettings = {
       api_key: "your-public-api-key",
@@ -55,12 +55,12 @@ DNS設定をせずに翻訳機能を試したい場合は、以下のJavaScript�
 
 ## この方法のメリット
 
-- 数分でセットアップでき、コードの変更は不要
+- コードを変更することなく、数分で設定できます
 - 別々の言語バージョンを管理せずにリアルタイム翻訳が可能
 - 自動で言語検出＆ルーティング
 - 既存のウェブサイト構造を変更する必要なし
 - 各言語ごとにSEOに適したURLを自動生成
-- このサーバーサイド翻訳は、ローカライズSEOに必須です
+- ページはサーバー上で翻訳されるため、検索エンジンは各言語版のページをインデックスに登録できます
 
 ## SEOのメリット
 当社の翻訳システムは、多言語・多地域での検索エンジンでの可視性を最大化するよう設計されています：

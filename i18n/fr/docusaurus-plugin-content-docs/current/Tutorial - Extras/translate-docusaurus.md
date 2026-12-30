@@ -1,11 +1,12 @@
 ---
 id: Translate docusaurus
 sidebar_position: 4
+description: Configurez l’i18n dans Docusaurus, traduisez une page, ajoutez un menu déroulant de langues et générez votre site de documentation en plusieurs langues.
 slug: /translate-docusaurus
 ---
 
-# Traduire docusaurus
-Pour un exemple de structure i18n avec Docusaurus, jette un œil à [la doc de Frenglish](https://github.com/viv-cheung/frenglish-docs).
+# Traduire un site Docusaurus
+Pour voir un exemple de structure i18n avec Docusaurus, consultez la [documentation de Frenglish](https://github.com/viv-cheung/frenglish-docs).
 
 Sinon, traduisons `docs/intro.md` en français.
 
@@ -30,13 +31,13 @@ mkdir -p i18n/fr/docusaurus-plugin-content-docs/current/
 cp docs/intro.md i18n/fr/docusaurus-plugin-content-docs/current/intro.md
 ```
 
-Traduis `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` en français.
+Traduisez `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` en français, manuellement ou avec la [CLI Frenglish](../HowToTranslate/cli/quickstart.md).
 
 ## Lance ton site localisé
-Lance ton site avec le fichier de traduction français :
+Lancez votre site en français :
 
 ```bash
-npm run start -- locale fr
+npm run start -- --locale fr
 ```
 
 Ton site localisé sera accessible à [http://localhost:3000/fr/](http://localhost:3000/fr/) et la page `Getting Started` sera traduite.
@@ -48,7 +49,7 @@ En développement, tu peux utiliser seulement une langue à la fois.
 :::
 
 ## Ajouter un menu déroulant de langues
-Pour naviguer facilement entre les langues, ajoute un menu déroulant de langues.
+Pour passer facilement d’une langue à l’autre, ajoutez un menu déroulant de langues à votre barre de navigation.
 
 Modifie le fichier `docusaurus.config.js` :
 
@@ -76,7 +77,7 @@ Le menu déroulant de langues apparaît maintenant dans ta barre de navigation :
 Construis ton site pour une langue spécifique :
 
 ```bash
-npm run build -- locale fr
+npm run build -- --locale fr
 ```
 
 Ou construis ton site pour inclure toutes les langues en même temps :
