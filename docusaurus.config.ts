@@ -6,7 +6,7 @@ import path from 'path';
 const config: Config = {
   title: 'Frenglish',
   tagline: 'Set up once, Continuous Translations Forever',
-  favicon: '/assets/favicon.ico',
+  favicon: '/favicon.ico',
 
   url: 'https://docs.frenglish.ai',
   baseUrl: '/',
@@ -16,6 +16,18 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
+
+  // Google picks its search result icon from these; it needs one of at least 48x48
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon/android-chrome-192x192.png' },
+    },
+    {
+      tagName: 'link',
+      attributes: { rel: 'apple-touch-icon', href: '/favicon/apple-touch-icon.png' },
+    },
+  ],
 
   i18n: {
     defaultLocale: 'en',
