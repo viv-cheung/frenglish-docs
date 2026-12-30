@@ -67,7 +67,8 @@ Sollte unsere Übersetzungs-API aus irgendeinem Grund vorübergehend nicht verf�
 ## Frenglish-Bundle
 Wir binden außerdem ein kleines JavaScript-Bundle in Ihre Website ein, das **Frenglish-Bundle**. Dieses Skript ermöglicht mehrere Funktionen:
 - **Clientseitige Übersetzung**: Es erkennt neue Inhalte, die nach dem ersten Laden der Seite erscheinen, z. B. durch JavaScript eingefügte oder über AJAX geladene Inhalte, und übersetzt sie automatisch mithilfe zwischengespeicherter Übersetzungen.
-- **Sprachauswahl**: Das Bundle bindet automatisch ein Standard-Widget zur Sprachauswahl in Ihre Website ein.\ Sie können das Aussehen und die Position dieser Sprachauswahl mit unserem **Sprachauswahl-Builder** anpassen.
+- **Sprachauswahl**: Das Bundle bindet automatisch ein Standard-Widget zur Sprachauswahl in Ihre Website ein.\
+  Sie können das Aussehen und die Position dieser Sprachauswahl mit unserem **Sprachauswahl-Builder** anpassen.
 
 <div style={{ textAlign: 'center' }}>
   <div style={{ display: 'inline-block', textAlign: 'left' }}>

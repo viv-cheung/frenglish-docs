@@ -1,7 +1,7 @@
 ---
 id: Quickstart
 sidebar_position: 2
-description: Commencez à traduire avec Frenglish en quelques étapes. Trois options s’offrent à vous : traduire un document, traduire un site web entier ou utiliser la CLI et le SDK pour traduire votre code.
+description: "Commencez à traduire avec Frenglish en quelques étapes. Trois options s’offrent à vous : traduire un document, traduire un site web entier ou utiliser la CLI et le SDK pour traduire votre code."
 slug: /quickstart
 ---
 

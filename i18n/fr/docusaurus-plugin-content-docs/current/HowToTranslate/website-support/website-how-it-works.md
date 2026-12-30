@@ -30,16 +30,20 @@ Voici comment les requêtes sont traitées :
   </div>
 </div>
 
-1.  **Vérification de la langue**\ Le proxy examine l’URL pour vérifier si elle contient un code de langue (par exemple, `/fr/about`).
+1.  **Vérification de la langue**\
+    Le proxy examine l’URL pour vérifier si elle contient un code de langue (par exemple, `/fr/about`).
 
-2.  **Détection de la langue d’origine**\ Si la requête est déjà dans votre langue d’origine (généralement l’anglais), nous la transmettons à votre serveur d’origine et renvoyons le contenu tel quel.
+2.  **Détection de la langue d’origine**\
+    Si la requête est déjà dans votre langue d’origine (généralement l’anglais), nous la transmettons à votre serveur d’origine et renvoyons le contenu tel quel.
 
-3.  **Processus de traduction**\ Si la langue demandée diffère de la langue d’origine, nous vérifions si une traduction existe déjà dans notre cache périphérique.
+3.  **Processus de traduction**\
+    Si la langue demandée diffère de la langue d’origine, nous vérifions si une traduction existe déjà dans notre cache périphérique.
     - Si elle est **en cache**, la version traduite est renvoyée instantanément.
     - Si elle **n’est pas en cache**, nous récupérons le contenu original, le plaçons dans la file d’attente de traduction et présentons entre-temps la version non traduite (généralement en anglais). Une fois la traduction terminée, les personnes suivantes recevront la version traduite et mise en cache.
     - Si elle **n’est pas en cache**, mais qu’elle a déjà été traduite, nous la récupérons depuis Amazon S3, où toutes les traductions sont stockées avec un double chiffrement.
 
-4.  **Mise en cache**\ Nous utilisons le cache périphérique mondial de Cloudflare pour garantir que les traductions sont fournies rapidement, où que se trouvent vos utilisateurs dans le monde. Notre cache continue de servir le contenu pendant sa revalidation : même lorsqu’une traduction est mise à jour, l’ancien contenu s’affiche immédiatement pendant que le nouveau est préparé en arrière-plan.
+4.  **Mise en cache**\
+    Nous utilisons le cache périphérique mondial de Cloudflare pour garantir que les traductions sont fournies rapidement, où que se trouvent vos utilisateurs dans le monde. Notre cache continue de servir le contenu pendant sa revalidation : même lorsqu’une traduction est mise à jour, l’ancien contenu s’affiche immédiatement pendant que le nouveau est préparé en arrière-plan.
 
 ## URL traduites
 Vous pouvez disposer d’**URL traduites pour chaque langue**, afin de localiser les chemins en plus du contenu. Par exemple :
@@ -63,7 +67,8 @@ Si, pour une raison quelconque, notre API de traduction est temporairement indis
 ## Bundle Frenglish
 Nous injectons également un petit bundle JavaScript dans votre site, appelé **bundle Frenglish**. Ce script active plusieurs fonctionnalités :
 - **Traduction côté client** : il détecte tout nouveau contenu qui apparaît après le chargement initial de la page (par exemple, injecté par JavaScript ou chargé via AJAX) et le traduit automatiquement à l’aide des traductions mises en cache.
-- **Interface du sélecteur de langue** : le bundle injecte automatiquement un sélecteur de langue par défaut dans votre site.\ Vous pouvez personnaliser son apparence et son emplacement à l’aide de notre **outil de création de sélecteur de langue**.
+- **Interface du sélecteur de langue** : le bundle injecte automatiquement un sélecteur de langue par défaut dans votre site.\
+  Vous pouvez personnaliser son apparence et son emplacement à l’aide de notre **outil de création de sélecteur de langue**.
 
 <div style={{ textAlign: 'center' }}>
   <div style={{ display: 'inline-block', textAlign: 'left' }}>

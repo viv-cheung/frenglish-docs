@@ -1,7 +1,7 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Référence des méthodes de traduction du SDK Frenglish : paramètres, valeurs de retour, erreurs, exemples, règles de traduction et filtres de clés JSON.
+description: "Référence des méthodes de traduction du SDK Frenglish : paramètres, valeurs de retour, erreurs, exemples, règles de traduction et filtres de clés JSON."
 ---
 
 # Référence des méthodes du SDK
