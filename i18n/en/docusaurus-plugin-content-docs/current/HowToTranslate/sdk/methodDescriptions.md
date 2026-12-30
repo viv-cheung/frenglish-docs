@@ -1,10 +1,10 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Learn how to use Frenglish's SDK to integrate automatic translation of content into your applications
+description: Reference for the Frenglish SDK translation methods, with parameters, return values, errors, examples, translation rules and JSON key filters.
 ---
 
-# Function Descriptions
+# SDK method reference
 
 ## Introduction
 
@@ -37,7 +37,7 @@ Key filters control which **keys** in your JSON (or other structured content) ar
 
 - **keyFiltersPerLanguage** (array of `{ language, keyFilters }`, optional) – Override key filters per target language. Each entry has a language code and a `keyFilters` object with its own `includeFilters` and `excludeFilters`. If you don’t set a per-language filter for a language, the global `keyFilters` is used for that language.
 
-**Pattern format:** Each pattern is a dot-separated key path (e.g. `title`, `meta.description`). The key path of an entry is matched against these patterns. A segment can be `*` to match any single key at that level (e.g. `meta.*` matches `meta.title`, `meta.description`, etc.). You cannot use the same pattern in both include and exclude.
+**Pattern format:** Each pattern is a dot-separated key path (e.g. `title`, `meta.description`). The key path of an entry is matched against these patterns. A pattern without `*` matches every key path that contains its text, so `id` also matches `video`. Use `*` to match whole keys: `*` stands for any number of keys or array positions, so `*.id` matches `id` at any depth, and `meta.*` matches everything inside `meta`. See [JSON key filters](./json-field-filters.md#pattern-syntax) for more. You cannot use the same pattern in both include and exclude.
 
 **Typical use cases:**
 
@@ -218,7 +218,8 @@ Retrieves the translated content for a completed translation request.
 #### Returns:
 
 A Promise that resolves to an array of TranslationResponse objects.
-Example:
+
+#### Example:
 
 ```javascript
 try {
@@ -240,7 +241,7 @@ getDefaultConfiguration(): Promise<Configuration>
 ```
 Retrieves the default configuration for the Frenglish SDK.
 
-### Parameters:
+#### Parameters:
 
 None.
 
@@ -277,7 +278,8 @@ None.
 #### Returns:
 
 A Promise that resolves to an array of supported language codes.
-Example:
+
+#### Example:
 
 ```javascript
 try {
@@ -303,7 +305,8 @@ None.
 #### Returns:
 
 A Promise that resolves to an array of supported file type extensions.
-Example:
+
+#### Example:
 
 ```javascript
 try {

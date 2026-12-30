@@ -1,12 +1,12 @@
 ---
 id: Quickstart
 sidebar_position: 2
-description: Schnellstart-Anleitung für verschiedene Projekttypen
+description: Mit Frenglish können Sie in wenigen Schritten mit der Übersetzung beginnen. Wählen Sie, ob Sie ein Dokument, eine ganze Website oder Ihren Code mit der CLI und dem SDK übersetzen möchten.
 slug: /quickstart
 ---
 
-# Schnellstart
-Klicken Sie auf Ihr Profilbild und dann auf „Übersetzen“ (oder gehen Sie zu [https://www.frenglish.ai/translate](https://www.frenglish.ai/translate))
+# Frenglish-Schnellstart
+Klicken Sie auf Ihr Profilsymbol und dann auf „Translate“ (oder öffnen Sie [https://www.frenglish.ai/translate](https://www.frenglish.ai/translate)).
 
 Frenglish bietet drei Hauptmethoden, um Ihre Inhalte zu übersetzen. Wählen Sie die Methode, die am besten zu Ihren Anforderungen passt:
 
@@ -32,7 +32,7 @@ Ideal, um komplette Webseiten zu übersetzen und dabei das ursprüngliche Design
    - Lege Übersetzungsregeln fest
 3. Gib die Domain deiner Webseite ein
 4. \[Optional] Klicke auf den Vorschaulink, um deine Webseite sofort übersetzt zu sehen
-5. Folge den Schritten zur Webseitenkonfiguration, um:
+5. Folgen Sie den [Schritten zur Website-Konfiguration](./HowToTranslate/website-support/website-configuration.md), um:
    - Automatische Übersetzungs-Updates einzurichten
    - Das Umschalten der Sprache zu konfigurieren
    - Dein Übersetzungsglossar zu verwalten

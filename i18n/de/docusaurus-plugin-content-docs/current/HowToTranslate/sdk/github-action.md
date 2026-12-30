@@ -1,10 +1,14 @@
-# So richtest du die GitHub Action ein
+---
+description: Übersetzen Sie Ihr Repository automatisch mit einer GitHub Action. Kopieren Sie den Workflow und die Skripte, fügen Sie Ihren Frenglish-API-Schlüssel hinzu und erhalten Sie Übersetzungen in jedem PR.
+---
+
+# GitHub Action für Übersetzungen einrichten
 Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte deines Repositories automatisch mit dem Frenglish SDK zu übersetzen.
 
 ## Voraussetzungen
 
 1. Ein GitHub-Repository, in dem du Übersetzungen einrichten möchtest
-2. Ein privater Frenglish-API-Schlüssel (erhältlich unter [www.frenglish.ai](https://www.frenglish.ai) in Ihrem CLI-/SDK-Projekt auf der Registerkarte für Entwicklereinstellungen)
+2. Ein privater Frenglish-API-Schlüssel (erhältlich auf [www.frenglish.ai](https://www.frenglish.ai) auf der Registerkarte **Developer Settings** Ihres CLI-/SDK-Projekts)
 
 ## Schritte zur Einrichtung
 
@@ -288,13 +292,12 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
 2.  **Frenglish API-Schlüssel einrichten**
 
     Speichere deinen Frenglish API-Schlüssel als GitHub Secret:
-
-    a. Gehe zu deinem Repository auf GitHub
-    b. Klicke auf "Settings" > "Secrets and variables" > "Actions"
-    c. Klicke auf "New repository secret"
-    d. Name: `FRENGLISH_API_KEY`
-    e. Wert: Dein privater Frenglish API-Schlüssel
-    f. Klicke auf "Add secret"
+    - Öffnen Sie Ihr Repository auf GitHub
+    - Klicken Sie auf „Settings“ > „Secrets and variables“ > „Actions“
+    - Klicken Sie auf „New repository secret“
+    - Name: `FRENGLISH_API_KEY`
+    - Wert: Ihr privater Frenglish-API-Schlüssel
+    - Klicken Sie auf „Add secret“
 
 3.  **Hilfsskript für die Frenglish-Konfiguration erstellen**
 
@@ -379,7 +382,7 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
 
     **Wichtig:** Passen Sie nach dem Kopieren des Skripts die Pfade im Abschnitt `🔧 REQUIRED CONFIGURATION` an. `ORIGIN_LANGUAGE_DIR` ist der Ordner mit Ihren Dateien in der Ausgangssprache. `TRANSLATION_OUTPUT_DIR` ist der Ordner, in dem die übersetzten Dateien für jede Sprache gespeichert werden.
 
-    Kopiere das Übersetzungsskript, das du in `.github/scripts/translate.js` installieren kannst:
+    Kopieren Sie dieses Skript nach `.github/scripts/translate.js`:
 
 <details>
   <summary>Code für <strong>.github/scripts/translate.js</strong> zum Kopieren anzeigen</summary>
@@ -637,10 +640,10 @@ Diese Anleitung zeigt dir, wie du eine GitHub Action einrichtest, um die Inhalte
 
 7.  **Action überprüfen**
 
-    Nach dem Pushen deiner Änderungen:
-    a. Gehe zu deinem Repository auf GitHub
-    b. Klicke auf den Tab "Actions"
-    c. Dort sollte der Workflow "Frenglish Translation" laufen
+    Nachdem Sie Ihre Änderungen gepusht haben:
+    - Öffnen Sie Ihr Repository auf GitHub
+    - Klicken Sie auf die Registerkarte „Actions“
+    - Der Workflow „Frenglish Translation“ sollte nun ausgeführt werden
 
 ## So funktioniert es
 Die GitHub Action arbeitet wie folgt:

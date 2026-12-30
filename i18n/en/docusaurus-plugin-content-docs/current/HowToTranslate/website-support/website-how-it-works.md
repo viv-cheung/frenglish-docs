@@ -1,11 +1,11 @@
 ---
 id: website-how-it-works
 sidebar_position: 2
-description: How our instant website translation service works
+description: How Frenglish translates a website through a reverse proxy, from DNS setup and caching to translated URLs, geo routing and the language switcher.
 slug: /website-how-it-works
 ---
 
-# How it works
+# How website translation works
 
 Our instant website translation system is designed to be as seamless as possible. This guide explains the technical implementation details behind the scenes so you know exactly what happens when someone visits your website through our translation proxy.
 

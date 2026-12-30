@@ -1,10 +1,12 @@
 ---
 id: Translate docusaurus
 sidebar_position: 4
+description: Richten Sie i18n in Docusaurus ein, übersetzen Sie eine Seite, fügen Sie ein Sprachauswahlmenü hinzu und erstellen Sie Ihre Dokumentationswebsite in mehreren Sprachen.
+slug: /translate-docusaurus
 ---
 
-# Docusaurus übersetzen
-Ein Beispiel, wie man i18n mit Docusaurus strukturiert, finden Sie in der Dokumentation von Frenglish.
+# Eine Docusaurus-Website übersetzen
+Ein Beispiel für die Strukturierung von i18n mit Docusaurus finden Sie in der [Frenglish-Dokumentation](https://github.com/viv-cheung/frenglish-docs).
 
 Andernfalls lassen Sie uns `docs/intro.md` ins Französische übersetzen.
 
@@ -29,13 +31,13 @@ mkdir -p i18n/fr/docusaurus-plugin-content-docs/current/
 cp docs/intro.md i18n/fr/docusaurus-plugin-content-docs/current/intro.md
 ```
 
-Übersetzen Sie `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` ins Französische.
+Übersetzen Sie `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` ins Französische, von Hand oder mit der [Frenglish CLI](../HowToTranslate/cli/quickstart.md).
 
 ## Ihre lokalisierte Seite starten
-Starten Sie Ihre Seite mit der französischen Übersetzungsdatei.
+Starten Sie Ihre Website auf Französisch:
 
 ```bash
-npm run start -- locale fr
+npm run start -- --locale fr
 ```
 
 Ihre lokalisierte Seite ist unter [http://localhost:3000/fr/](http://localhost:3000/fr/) erreichbar und die Seite `Getting Started` ist übersetzt.
@@ -47,7 +49,7 @@ Im Entwicklungsmodus können Sie jeweils nur eine Sprache gleichzeitig verwenden
 :::
 
 ## Ein Sprachwahl-Dropdown hinzufügen
-Um nahtlos zwischen den Sprachen zu wechseln, fügen Sie ein Sprachwahl-Dropdown hinzu.
+Fügen Sie Ihrer Navigationsleiste ein Sprachauswahlmenü hinzu, um nahtlos zwischen den Sprachen zu wechseln.
 
 Bearbeiten Sie die Datei `docusaurus.config.js`:
 
@@ -75,7 +77,7 @@ Das Sprachwahl-Dropdown erscheint jetzt in Ihrer Navigationsleiste:
 Bauen Sie Ihre Seite für eine bestimmte Sprache:
 
 ```bash
-npm run build -- locale fr
+npm run build -- --locale fr
 ```
 
 Oder bauen Sie Ihre Seite, um alle Sprachen gleichzeitig einzuschließen:

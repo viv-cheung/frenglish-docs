@@ -1,13 +1,13 @@
 ---
 id: Quickstart
 sidebar_position: 2
-description: Quickstart guide for different project types
+description: Start translating with Frenglish in a few steps. Choose between translating a document, a whole website, or your code with the CLI and SDK.
 slug: /quickstart
 ---
 
-# Quickstart
+# Frenglish quickstart
 
-Click on your profile icon and click "Translate" (or go to https://www.frenglish.ai/translate)
+Click your profile icon, then click "Translate" (or go to https://www.frenglish.ai/translate).
 
 Frenglish offers three main ways to translate your content. Choose the method that best suits your needs:
 
@@ -37,7 +37,7 @@ Ideal for translating entire websites while maintaining the original design and 
    - Set translation rules
 3. Enter your website's domain
 4. [Optional] Click the preview link to see your website translated instantly
-5. Follow the website configuration steps to:
+5. Follow the [website configuration steps](./HowToTranslate/website-support/website-configuration.md) to:
    - Set up automatic translation updates
    - Configure language switching
    - Manage your translation glossary

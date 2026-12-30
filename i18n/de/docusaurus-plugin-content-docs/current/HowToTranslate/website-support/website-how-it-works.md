@@ -1,11 +1,11 @@
 ---
 id: website-how-it-works
 sidebar_position: 2
-description: So funktioniert unser Sofort-Website-Übersetzungsdienst
+description: So übersetzt Frenglish eine Website über einen Reverse-Proxy – von der DNS-Einrichtung und dem Caching bis hin zu übersetzten URLs, geografischem Routing und dem Sprachumschalter.
 slug: /website-how-it-works
 ---
 
-# So funktioniert es
+# So funktioniert die Website-Übersetzung
 Unser System für die sofortige Website-Übersetzung ist so konzipiert, dass es möglichst nahtlos funktioniert. In diesem Leitfaden erklären wir die technischen Details im Hintergrund, damit Sie genau wissen, was passiert, wenn jemand Ihre Website über unseren Übersetzungs-Proxy besucht.
 
 ## DNS-Einrichtung

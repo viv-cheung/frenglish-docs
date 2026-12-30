@@ -1,10 +1,10 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: FrenglishのSDKを使って、アプリケーションに自動翻訳機能を組み込む方法を学ぼう
+description: Frenglish SDKの翻訳メソッドのリファレンスです。パラメーター、戻り値、エラー、使用例、翻訳ルール、JSONキーフィルターについて説明します。
 ---
 
-# 関数の説明
+# SDKメソッドリファレンス
 
 ## はじめに
 Frenglish SDKは、開発者がアプリケーションに自動翻訳機能を組み込むための強力なツールです。このSDKは、翻訳依頼から翻訳結果の取得まで、翻訳プロセス全体を管理します。このドキュメントでは、SDK内の各メソッドの使い方を詳しく解説します。
@@ -32,7 +32,7 @@ Frenglish SDKは、開発者がアプリケーションに自動翻訳機能を�
 
 -   **keyFiltersPerLanguage**（`{ language, keyFilters }` の配列、省略可）– ターゲット言語ごとにキー・フィルターを上書きします。各エントリは言語コードと、それぞれ独自の `includeFilters` と `excludeFilters` を持つ `keyFilters` オブジェクトを持ちます。言語ごとのフィルターを設定しない場合、その言語にはグローバルな `keyFilters` が使われます。
 
-**パターン形式：** 各パターンはドット区切りのキー・パスです（例：`title`、`meta.description`）。エントリのキー・パスがこれらのパターンと照合されます。セグメントには `*` を使って、その階層の任意のキーに一致させることができます（例：`meta.*` は `meta.title`、`meta.description` などに一致）。同じパターンをインクルードと除外の両方で使うことはできません。
+**パターンの形式：** 各パターンはドットで区切られたキーパスです（例：`title`、`meta.description`）。各エントリのキーパスがこれらのパターンと照合されます。`*`を含まないパターンは、その文字列を含むすべてのキーパスに一致するため、`id`は`video`にも一致します。キー全体に一致させるには`*`を使用します。`*`は任意の個数のキーまたは配列インデックスを表すため、`*.id`は任意の深さにある`id`に一致し、`meta.*`は`meta`内のすべてに一致します。詳しくは[JSONキーフィルター](./json-field-filters.md#pattern-syntax)を参照してください。includeとexcludeの両方に同じパターンを使用することはできません。
 
 **主な利用例：**
 - **特定のキーのみ翻訳したい場合：** 翻訳したいキーのパターンを `includeFilters` に設定します（例：`["title", "meta.label"]`）。それ以外は翻訳されません。
@@ -210,8 +210,9 @@ getTranslationContent(translationId: number): Promise<TranslationResponse[]>
 - translationId: number - 翻訳リクエストの一意なID。
 
 #### 戻り値：
-PromiseでTranslationResponseオブジェクトの配列を返します。
-例：
+TranslationResponseオブジェクトの配列を結果として返すPromise。
+
+#### 例：
 
 ```javascript
 try {
@@ -234,7 +235,7 @@ getDefaultConfiguration(): Promise<Configuration>
 
 Frenglish SDKのデフォルト設定を取得します。
 
-### パラメータ：
+#### パラメータ：
 なし。
 
 #### 戻り値：
@@ -267,8 +268,9 @@ Frenglish APIでサポートされている言語一覧を取得します。
 なし。
 
 #### 戻り値：
-Promiseでサポートされている言語コードの配列を返します。
-例：
+サポートされている言語コードの配列を結果として返すPromise。
+
+#### 例：
 
 ```javascript
 try {
@@ -291,8 +293,9 @@ Frenglish APIでサポートされているファイルタイプ一覧を取得�
 なし。
 
 #### 戻り値：
-Promiseでサポートされているファイル拡張子の配列を返します。
-例：
+サポートされているファイル拡張子の配列を結果として返すPromise。
+
+#### 例：
 
 ```javascript
 try {

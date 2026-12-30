@@ -1,10 +1,10 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Erfahre, wie du das Frenglish SDK nutzen kannst, um automatische Übersetzungen von Inhalten in deine Anwendungen zu integrieren.
+description: Referenz für die Übersetzungsmethoden des Frenglish-SDK mit Parametern, Rückgabewerten, Fehlern, Beispielen, Übersetzungsregeln und JSON-Schlüsselfiltern.
 ---
 
-# Funktionsbeschreibungen
+# SDK-Methodenreferenz
 
 ## Einführung
 Das Frenglish SDK ist ein leistungsstarkes Werkzeug, mit dem Entwickler automatische Übersetzungen von Inhalten in ihre Anwendungen integrieren können. Das SDK übernimmt den gesamten Übersetzungsprozess – vom Einreichen der Inhalte bis zum Abrufen der Übersetzung. Dieses Dokument bietet detaillierte Informationen zur Nutzung der einzelnen Methoden im SDK.
@@ -32,7 +32,7 @@ Schlüsselfilter steuern, welche **Schlüssel** in Ihrem JSON (oder anderen stru
 
 -   **keyFiltersPerLanguage** (Array von `{ language, keyFilters }`, optional) – Überschreibt Schlüsselfilter für bestimmte Zielsprachen. Jeder Eintrag enthält einen Sprachcode und ein `keyFilters`-Objekt mit eigenen `includeFilters` und `excludeFilters`. Wenn Sie keinen sprachspezifischen Filter für eine Sprache festlegen, wird der globale `keyFilters` für diese Sprache verwendet.
 
-**Musterformat:** Jedes Muster ist ein durch Punkte getrennter Schlüsselpfad (z. B. `title`, `meta.description`). Der Schlüsselpfad eines Eintrags wird mit diesen Mustern abgeglichen. Ein Segment kann `*` sein, um jeden beliebigen Schlüssel auf dieser Ebene zu erfassen (z. B. `meta.*` passt auf `meta.title`, `meta.description` usw.). Sie können dasselbe Muster nicht sowohl in Include als auch in Exclude verwenden.
+**Musterformat:** Jedes Muster ist ein durch Punkte getrennter Schlüsselpfad (z. B. `title`, `meta.description`). Der Schlüsselpfad eines Eintrags wird mit diesen Mustern abgeglichen. Ein Muster ohne `*` entspricht jedem Schlüsselpfad, der seinen Text enthält, sodass `id` auch `video` entspricht. Verwenden Sie `*`, um vollständige Schlüssel abzugleichen: `*` steht für eine beliebige Anzahl von Schlüsseln oder Array-Positionen. Daher entspricht `*.id` dem Schlüssel `id` auf jeder Ebene und `meta.*` allem innerhalb von `meta`. Weitere Informationen finden Sie unter [JSON-Schlüsselfilter](./json-field-filters.md#pattern-syntax). Sie können nicht dasselbe Muster sowohl in der Einschluss- als auch in der Ausschlussliste verwenden.
 
 **Typische Anwendungsfälle:**
 - **Nur bestimmte Schlüssel einbeziehen:** Setzen Sie `includeFilters` auf Muster für die Schlüssel, die Sie übersetzen möchten (z. B. `["title", "meta.label"]`). Alles andere bleibt unübersetzt.
@@ -210,8 +210,9 @@ Ruft die übersetzten Inhalte für eine abgeschlossene Übersetzungsanfrage ab.
 - translationId: number – Die eindeutige Kennung der Übersetzungsanfrage.
 
 #### Rückgabewert:
-Ein Promise, das auf ein Array von TranslationResponse-Objekten aufgelöst wird.
-Beispiel:
+Ein Promise, das bei erfolgreicher Auflösung ein Array von TranslationResponse-Objekten liefert.
+
+#### Beispiel:
 
 ```javascript
 try {
@@ -234,7 +235,7 @@ getDefaultConfiguration(): Promise<Configuration>
 
 Ruft die Standardkonfiguration für das Frenglish SDK ab.
 
-### Parameter:
+#### Parameter:
 Keine.
 
 #### Rückgabewert:
@@ -267,8 +268,9 @@ Ruft eine Liste der vom Frenglish API unterstützten Sprachen ab.
 Keine.
 
 #### Rückgabewert:
-Ein Promise, das auf ein Array unterstützter Sprachcodes aufgelöst wird.
-Beispiel:
+Ein Promise, das bei erfolgreicher Auflösung ein Array unterstützter Sprachcodes liefert.
+
+#### Beispiel:
 
 ```javascript
 try {
@@ -291,8 +293,9 @@ Ruft eine Liste der vom Frenglish API unterstützten Dateitypen ab.
 Keine.
 
 #### Rückgabewert:
-Ein Promise, das auf ein Array unterstützter Dateiendungen aufgelöst wird.
-Beispiel:
+Ein Promise, das bei erfolgreicher Auflösung ein Array unterstützter Dateiendungen liefert.
+
+#### Beispiel:
 
 ```javascript
 try {

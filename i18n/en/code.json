@@ -5,8 +5,13 @@
   "Frenglish Tutorial - 4min ⏱️": {
     "message": "Frenglish Tutorial - 4min ⏱️"
   },
-  "Description will go into a meta tag in <head />": {
-    "message": "Description will go into a meta tag in <head />"
+  "homepage.title": {
+    "message": "Website and app translation docs",
+    "description": "The title of the homepage, shown in search results"
+  },
+  "homepage.description": {
+    "message": "Learn how to translate your website, app or documents with Frenglish: website setup, SDK, CLI, GitHub Action, translation rules and glossary.",
+    "description": "The description of the homepage, shown in search results"
   },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",

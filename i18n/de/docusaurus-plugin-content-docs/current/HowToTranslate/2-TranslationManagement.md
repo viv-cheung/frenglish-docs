@@ -1,15 +1,15 @@
 ---
 id: translationFilesManagement
 sidebar_position: 2
-description: So strukturierst du Übersetzungsdateien
+description: Zwei Möglichkeiten, Ihre Sprachdateien für die automatische Übersetzung mit Frenglish zu organisieren, mit Beispielen für Ordnerstrukturen und Übersetzungspfade.
 slug: /translation-files-management
 ---
 
-# Verwaltung von Übersetzungsdateien
+# Übersetzungsdateien organisieren
 
 ## So strukturierst du deine Übersetzungsdateien für automatische Übersetzungen
 
-### Variante 1:
+### Option 1: ein Ordner pro Sprache
 
 - Der Ordner für die Ausgangssprache sollte mit dem Sprachcode benannt werden (z. B. "en")
 - Die Dateien im Ordner der Ausgangssprache sollten nur die zu übersetzenden Dateien enthalten
@@ -24,16 +24,16 @@ slug: /translation-files-management
         ├─ en/
         │  ├─ common.json
         │  └─ about.json
-        ├─ fr/
-        │  ├─ common.json
-        │  └─ about.json
+        └─ fr/
+           ├─ common.json
+           └─ about.json
 ```
 
-### Variante 2:
+### Option 2: der Sprachcode in jedem Dateinamen
 
 - Lege einen übergeordneten Ordner an, z. B. `locales`, `languages` oder einen anderen Namen, der darauf hinweist, dass alle Unterordner Übersetzungs-/Sprachdateien enthalten
 - Benenne jede Datei mit dem Sprachcode im Dateinamen
-- Bei dieser Methode werden keine der angegebenen Ausgangssprachen übersetzt. Alle Dateien mit Zielsprachen-Codes werden übersetzt.
+- Dateien mit dem Code Ihrer Ausgangssprache dienen als Quelle und werden nicht verändert. Frenglish schreibt die Übersetzungen in die Dateien mit den Codes Ihrer Zielsprachen
 
 **Beispiel für eine Verzeichnisstruktur**
 - Die Übersetzungsdateien werden wie folgt organisiert. Der Übersetzungspfad für dieses Beispiel wäre `docs/locales/*`:
@@ -42,7 +42,7 @@ slug: /translation-files-management
     docs/
     ├─ locales/
         ├─ en_common.json
-        │  en_about.json
+        ├─ en_about.json
         ├─ fr_common.json
-        │  fr_about.json
+        └─ fr_about.json
 ```

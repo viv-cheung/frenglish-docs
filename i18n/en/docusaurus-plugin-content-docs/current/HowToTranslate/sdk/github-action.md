@@ -1,11 +1,15 @@
-# How to set up GitHub Action
+---
+description: Translate your repository automatically with a GitHub Action. Copy the workflow and scripts, add your Frenglish API key, and get translations in each PR.
+---
+
+# Set up the translation GitHub Action
 
 This guide will walk you through the process of setting up a GitHub Action to automatically translate your repository's content using the Frenglish SDK.
 
 ## Prerequisites
 
 1. A GitHub repository where you want to implement the translations
-2. A Frenglish private API key (get it at [www.frenglish.ai](https://www.frenglish.ai) under your cli/sdk project in the developer setting's tab)
+2. A Frenglish private API key (get it at [www.frenglish.ai](https://www.frenglish.ai) in the **Developer Settings** tab of your CLI/SDK project)
 
 ## Setup Steps
 
@@ -291,12 +295,12 @@ jobs:
 
    Store your Frenglish API key as a GitHub secret:
 
-   a. Go to your repository on GitHub
-   b. Click on "Settings" > "Secrets and variables" > "Actions"
-   c. Click "New repository secret"
-   d. Name: `FRENGLISH_API_KEY`
-   e. Value: Your Frenglish private API key
-   f. Click "Add secret"
+   - Go to your repository on GitHub
+   - Click "Settings" > "Secrets and variables" > "Actions"
+   - Click "New repository secret"
+   - Name: `FRENGLISH_API_KEY`
+   - Value: your Frenglish private API key
+   - Click "Add secret"
 
 3. **Create the Frenglish configuration helper script**
 
@@ -383,7 +387,7 @@ const fs = require('fs');
 
    **Important:** after copying the script, adjust the paths in its `🔧 REQUIRED CONFIGURATION` section. `ORIGIN_LANGUAGE_DIR` is the folder holding your original language files, and `TRANSLATION_OUTPUT_DIR` is the folder where each language's translated files are written.
 
-   Copy the translation script you could install in `.github/scripts/translate.js`:
+   Copy this script into `.github/scripts/translate.js`:
 
 <details>
 <summary>Show <strong>.github/scripts/translate.js</strong> code to copy</summary>
@@ -643,9 +647,10 @@ const EXCLUDED_FILES = ['package.json', 'package-lock.json', 'node_modules'];
 7. **Verify the Action**
 
    After pushing your changes:
-   a. Go to your repository on GitHub
-   b. Click on the "Actions" tab
-   c. You should see the "Frenglish Translation" workflow running
+
+   - Go to your repository on GitHub
+   - Click the "Actions" tab
+   - You should see the "Frenglish Translation" workflow running
 
 ## How it works
 

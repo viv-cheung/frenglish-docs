@@ -1,32 +1,36 @@
 ---
 id: configuration
 sidebar_position: 1
-description: So konfigurierst du die Übersetzungseinstellungen
+description: Legen Sie die Ausgangssprache, die Zielsprachen und die Übersetzungsregeln für Ihr Frenglish-Projekt fest und aktivieren Sie das Projekt.
 slug: /configuration
 ---
 
-# Allgemeine Konfiguration
+# Übersetzungseinstellungen
 
 ## Verwalte die Übersetzungseinstellungen auf der Frenglish.ai-Website
-Im Tab "Allgemeine Konfiguration":
-a. Aktiviere den "Projekt-Status" und klicke auf "Speichern"
-b. Gib den Übersetzungspfad ein (z. B. "src/locales/\*" ), für den die Dateien übersetzt werden sollen (alle Dateien unter diesem Pfad werden übersetzt), klicke auf "Pfad hinzufügen" und dann auf "Speichern".
 
-![Allgemeine Konfiguration](../../../../../assets/general-configuration.png)
+### Allgemein
+Aktivieren Sie auf der Registerkarte **General** die Option **Project Active Status** und klicken Sie dann auf **Save**. Ein Projekt muss aktiv sein, damit Übersetzungen erstellt werden können.
 
-Im Tab "Sprachkonfiguration":
-a. Wähle deine Ausgangssprache (die Sprache, in der du regelmäßig arbeitest, z. B. Englisch) und klicke auf "Speichern"
-b. Wähle die Sprachen aus, die du unterstützen möchtest, und klicke auf "Speichern"
+![Registerkarte „General“ mit dem Projektnamen und dem Schalter für den Aktivierungsstatus](../../../../../assets/general-configuration.png)
 
-![Sprachkonfiguration](../../../../../assets/language-configuration.png)
+Wenn Sie Dateien mit der [CLI](./cli/quickstart.md) übersetzen, wählen Sie die zu übersetzenden Dateien in der CLI aus, nicht im Dashboard.
 
-Optional kannst du im Tab "Regelkonfiguration" Folgendes tun:
-a. Trage alle allgemeinen Regeln für deine Übersetzungsdateien ein und klicke auf "Speichern".
-b. Trage sprachspezifische Regeln für deine Übersetzungsdateien ein und klicke auf "Speichern".
+### Sprachen
+Auf der Registerkarte **Languages**:
+1. Wählen Sie Ihre Ausgangssprache aus (die Sprache, in der Sie schreiben, zum Beispiel Englisch) und klicken Sie dann auf **Save**.
+2. Wählen Sie die Sprachen aus, die Sie unterstützen möchten, und klicken Sie dann auf **Save**.
 
-![Regelkonfiguration](../../../../../assets/rule-configuration.png)
+![Registerkarte „Languages“ mit der Ausgangssprache und den Zielsprachen](../../../../../assets/language-configuration.png)
 
-### Begriffserklärungen
+### Regeln (optional)
+Auf der Registerkarte **Rules**:
+1. Geben Sie die allgemeinen Regeln ein, die für alle Ihre Übersetzungen gelten sollen, und klicken Sie dann auf **Save**.
+2. Geben Sie Regeln für einzelne Sprachen ein und klicken Sie dann auf **Save**.
+
+![Registerkarte „Rules“ mit allgemeinen Regeln und Regeln für einzelne Sprachen](../../../../../assets/rule-configuration.png)
+
+## Terminologie
 **Ausgangssprache**: Die Originalsprache deines Dokuments/deiner Webseite. In dieser Sprache fügst du regelmäßig neue Inhalte hinzu.
 
 **Zielsprachen**: Alle Sprachen, die du unterstützen möchtest

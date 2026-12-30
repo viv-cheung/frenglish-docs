@@ -1,15 +1,15 @@
 ---
 id: website-quickstart
-sidebar_position: 2
-description: Cómo traducir automáticamente tu sitio web
+sidebar_position: 1
+description: Traduce tu sitio web sin cambiar su código. Añade tu dominio, actualiza tu DNS y publica cada idioma en su propia URL optimizada para SEO.
 slug: /website-quickstart
 ---
 
-# Inicio rápido
+# Traduce tu sitio web
 Frenglish.ai ofrece traducción de sitios web en tiempo real a través de un sistema de proxy inverso. Cuando los visitantes acceden a tu sitio, nuestro worker de Cloudflare intercepta la solicitud, recupera tu contenido original, lo traduce y sirve la versión traducida en el idioma preferido del usuario.
 
 ## Configuración de la traducción del sitio web
-![Configuración del sitio web](../../../../../../assets/website-configuration.png)
+![Pestaña Website con el dominio y los registros DNS que se deben configurar](../../../../../../assets/website-configuration.png)
 1.  **Prepara tu proyecto**
     - Inicia sesión en tu panel de Frenglish.ai
     - Configura los idiomas de destino que desees
@@ -25,10 +25,10 @@ Frenglish.ai ofrece traducción de sitios web en tiempo real a través de un sis
     - Sigue las instrucciones que aparecen en la página de configuración de tu proyecto en Frenglish
 
 ## Prueba sin un dominio
-Si quieres probar la función de traducción sin configurar el DNS, puedes añadir nuestro fragmento de JavaScript al body de tu sitio web:
+Si quieres probar la función de traducción sin configurar el DNS, puedes añadir nuestro fragmento de JavaScript al cuerpo de tu sitio web. Cópialo de la pestaña **Website** de tu proyecto. El fragmento ya incluye tu clave pública de API y corresponde a la versión correcta. Tiene este aspecto:
 
 ```html
-<script src="https://frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
+<script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
 <script id="frenglish-init" strategy="afterInteractive">
    window.frenglishSettings = {
       api_key: "your-public-api-key",
@@ -55,12 +55,12 @@ Tus páginas traducidas estarán disponibles en URLs específicas por idioma:
 
 ## Ventajas de este enfoque
 
-- La configuración toma solo unos minutos, sin necesidad de cambiar tu código
+- La configuración tarda unos minutos y no requiere cambios en tu código
 - Traducción en tiempo real sin mantener versiones separadas por idioma
 - Detección y enrutamiento automático de idioma
 - No necesitas modificar la estructura de tu sitio web
 - URLs amigables para SEO para cada idioma
-- Esta traducción del lado del servidor es imprescindible para un buen SEO localizado
+- Las páginas se traducen en el servidor, por lo que los motores de búsqueda pueden indexar todos los idiomas
 
 ## Ventajas SEO
 Nuestro sistema de traducción está diseñado para maximizar la visibilidad de tu sitio en buscadores en diferentes idiomas y regiones:

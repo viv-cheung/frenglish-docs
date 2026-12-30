@@ -1,12 +1,12 @@
 ---
 id: Quickstart
 sidebar_position: 2
-description: プロジェクトタイプ別クイックスタートガイド
+description: わずか数ステップでFrenglishによる翻訳を始められます。ドキュメント、ウェブサイト全体、またはCLIとSDKを使ったコードの翻訳から選択できます。
 slug: /quickstart
 ---
 
-# クイックスタート
-プロフィールアイコンをクリックして「翻訳」を選択（または[https://www.frenglish.ai/translate](https://www.frenglish.ai/translate)にアクセス）
+# Frenglishクイックスタート
+プロフィールアイコンをクリックし、「Translate」をクリックします（または[https://www.frenglish.ai/translate](https://www.frenglish.ai/translate)にアクセスします）。
 
 Frenglishでは主に3つの方法でコンテンツを翻訳できます。自分に合った方法を選んでください：
 
@@ -32,7 +32,7 @@ Word や PowerPoint などの個別のドキュメントを翻訳するのに最
    - 翻訳ルールを設定
 3. 自分のウェブサイトのドメインを入力
 4. \[オプション] プレビューボタンをクリックすると、すぐに翻訳されたウェブサイトを確認できます
-5. ウェブサイトの設定手順に従って：
+5. [ウェブサイトの設定手順](./HowToTranslate/website-support/website-configuration.md)に従って、次の操作を行います:
    - 自動翻訳アップデートの設定
    - 言語切り替えの設定
    - 翻訳用グロッサリーの管理
