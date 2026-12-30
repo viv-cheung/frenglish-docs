@@ -7,6 +7,10 @@
     "message": "How to Translate",
     "description": "The label for category How to Translate in sidebar tutorialSidebar"
   },
+  "sidebar.tutorialSidebar.category.Translate your Website": {
+    "message": "Translate your Website",
+    "description": "The label for category Translate your Website in sidebar tutorialSidebar"
+  },
   "sidebar.tutorialSidebar.category.Tutorial": {
     "message": "Tutorial",
     "description": "The label for category Tutorial in sidebar tutorialSidebar"

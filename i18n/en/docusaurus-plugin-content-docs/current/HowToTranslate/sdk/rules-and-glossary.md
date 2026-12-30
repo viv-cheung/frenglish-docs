@@ -1,4 +1,8 @@
-# Rules and glossary (SDK)
+---
+description: Set the tone and style of your translations with rules, and lock product names and key terms with a glossary, using the Frenglish SDK or API.
+---
+
+# Translation rules and glossary
 
 Control how Frenglish translates your content in two ways:
 

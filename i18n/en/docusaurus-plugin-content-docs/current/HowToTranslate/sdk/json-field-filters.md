@@ -1,4 +1,8 @@
-# JSON key filters (SDK)
+---
+description: Choose which JSON fields Frenglish translates. Use keyFilters to include labels and headings, and to skip ids, slugs, URLs and routes.
+---
+
+# JSON key filters
 
 Translate **only** the JSON fields you want. Use `keyFilters` in the SDK call to include human‑visible strings (labels, headings) and exclude structural keys (ids, slugs, routes, etc.).
 
@@ -18,12 +22,12 @@ await fr.translate(
   {
     keyFilters: {
       includeFilters: [
-        'title', 'subtitle', 'label',
+        '*.title', '*.subtitle', '*.label',
         'sections.*.heading',
       ],
       excludeFilters: [
-        'id', 'slug', 'path', 'url',
-        'routes', 'pages', 'keys',
+        '*.id', '*.slug', '*.path', '*.url',
+        '*.routes',
       ],
     },
   }
@@ -69,12 +73,15 @@ Pass `keyFilters` in the **per‑call `PartialConfiguration`** argument to `tran
 ## Pattern syntax
 
 * Paths are **dot‑separated**: `meta.title`, `profile.bio`.
-* `*` wildcard matches across segments and arrays:
+* **Without `*`**, a pattern matches every path that contains its text. `title` matches `title`, `meta.title` and `subtitle`, and `id` also matches `video`.
+* **With `*`**, each part of the pattern has to match a whole key. The `*` stands for any number of keys or array positions:
 
   * `sections.*.heading` → `sections[0].heading`, `sections[1].heading`, …
+  * `*.id` → `id` at any depth, but not `video`.
   * `*.meta.title` → any `meta.title` regardless of prefix.
+  * `meta.*` → everything inside `meta`.
 * **Precedence**: `excludeFilters` win over `includeFilters`.
-* **Conflicts**: the same pattern in both lists should error.
+* **Conflicts**: the same pattern in both lists returns an error.
 
 ---
 
@@ -109,7 +116,7 @@ Keep structure intact; translate only visible labels.
 ```ts
 keyFilters: {
   includeFilters: ['nav.*.group', 'nav.*.label'],
-  excludeFilters: ['nav.*.path', 'nav.*.slug', 'nav.*.children']
+  excludeFilters: ['nav.*.path', 'nav.*.slug']
 }
 ```
 
@@ -118,6 +125,11 @@ keyFilters: {
 ## Minimal end‑to‑end
 
 ```ts
+import { promises as fs } from 'fs'
+import { FrenglishSDK } from '@frenglish/sdk'
+
+const fr = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
+
 const raw = await fs.readFile('input.json', 'utf8')
 const out = await fr.translate([raw], false, ['input.json'], {
   keyFilters: {
@@ -126,7 +138,10 @@ const out = await fr.translate([raw], false, ['input.json'], {
   }
 })
 
-await fs.writeFile('output.json', out.content[0], 'utf8')
+// One entry per target language, each with its translated files
+for (const { language, files } of out.content ?? []) {
+  await fs.writeFile(`output.${language}.json`, files[0].content, 'utf8')
+}
 ```
 
 ---

@@ -8,7 +8,7 @@ const config: Config = {
   tagline: 'Set up once, Continuous Translations Forever',
   favicon: '/assets/favicon.ico',
 
-  url: 'https://frenglish.ai',
+  url: 'https://docs.frenglish.ai',
   baseUrl: '/',
 
   organizationName: 'viv-cheung',
@@ -81,7 +81,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
+              href: 'https://github.com/viv-cheung/frenglish-docs',
             },
           ],
         },
@@ -96,6 +96,7 @@ const config: Config = {
 
   plugins: [
     path.resolve(__dirname, 'custom-webpack-plugin'),
+    path.resolve(__dirname, 'redirect-plugin'),
   ],
 };
 

@@ -1,11 +1,13 @@
 ---
 id: Translate docusaurus
 sidebar_position: 4
+description: Set up i18n in Docusaurus, translate a page, add a language dropdown, and build your documentation site in several languages.
+slug: /translate-docusaurus
 ---
 
-# Translate docusaurus
+# Translate a Docusaurus site
 
-For an example how to structure i18n with Docusaurus, take a look at [Frenglish's docs](https://github.com/viv-cheung/frenglish-docs).
+For an example of how to structure i18n with Docusaurus, take a look at [Frenglish's docs](https://github.com/viv-cheung/frenglish-docs).
 
 Otherwise, let's translate `docs/intro.md` to French.
 
@@ -32,14 +34,14 @@ mkdir -p i18n/fr/docusaurus-plugin-content-docs/current/
 cp docs/intro.md i18n/fr/docusaurus-plugin-content-docs/current/intro.md
 ```
 
-Translate `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` in French.
+Translate `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` into French, by hand or with the [Frenglish CLI](../HowToTranslate/cli/quickstart.md).
 
 ## Start your localized site
 
-Start your site on the French translation file:
+Start your site in French:
 
 ```bash
-npm run start -- locale fr
+npm run start -- --locale fr
 ```
 
 Your localized site is accessible at [http://localhost:3000/fr/](http://localhost:3000/fr/) and the `Getting Started` page is translated.
@@ -52,7 +54,7 @@ In development, you can only use one language at a time.
 
 ## Add a Locale Dropdown
 
-To navigate seamlessly across languages, add a locale dropdown.
+To navigate seamlessly across languages, add a locale dropdown to your navbar.
 
 Modify the `docusaurus.config.js` file:
 
@@ -81,7 +83,7 @@ The locale dropdown now appears in your navbar:
 Build your site for a specific locale:
 
 ```bash
-npm run build -- locale fr
+npm run build -- --locale fr
 ```
 
 Or build your site to include all the locales at once:
