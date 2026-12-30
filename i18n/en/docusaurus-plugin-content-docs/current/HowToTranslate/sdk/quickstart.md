@@ -1,10 +1,10 @@
 ---
 id: sdk-quickstart
 sidebar_position: 1
-description: Learn how to use Frenglish's SDK to integrate automatic translation of content into your applications
+description: Install the Frenglish SDK for JavaScript and TypeScript, translate your first content, and see every method for projects, settings and glossary.
 ---
 
-# SDK Quickstart
+# SDK quickstart
 
 ## Introduction
 
@@ -120,7 +120,7 @@ const textMap = await sdk.getTextMap();
 2. **translateString**
    - Description: Translates a single string to a specific target language
    - Parameters:
-     - `content`: string | string [] - Single string to translate or an array of strings to translate
+     - `content`: string | string[] - Single string to translate or an array of strings to translate
      - `lang`: string - Target language code
      - `isFullTranslation`: boolean (optional) - Whether to perform a full translation
      - `partialConfig`: PartialConfiguration (optional) - Configuration overrides
@@ -142,7 +142,7 @@ const textMap = await sdk.getTextMap();
 
 1. **getProjectInformation**
    - Description: Retrieves detailed information about the current project
-   - Returns:`Promise<Project>`
+   - Returns: `Promise<Project>`
 
 2. **updateProjectName**
    - Description: Updates the name of the current project

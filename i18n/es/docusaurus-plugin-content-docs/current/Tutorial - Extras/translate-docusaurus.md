@@ -1,6 +1,7 @@
 ---
 id: Translate docusaurus
 sidebar_position: 4
+slug: /translate-docusaurus
 ---
 
 # Traducir docusaurus

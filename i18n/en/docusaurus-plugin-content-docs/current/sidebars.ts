@@ -18,13 +18,14 @@ const sidebars: SidebarsConfig = {
       items: [
         'HowToTranslate/configuration',
         'HowToTranslate/translationFilesManagement',
+        'HowToTranslate/supported-file-types',
         {
           type: 'category',
           label: 'SDK',
           items: [
             'HowToTranslate/sdk/sdk-quickstart',
             'HowToTranslate/sdk/method-descriptions',
-            'HowToTranslate/sdk/github-action',,
+            'HowToTranslate/sdk/github-action',
             'HowToTranslate/sdk/json-field-filters',
             'HowToTranslate/sdk/rules-and-glossary',
           ],

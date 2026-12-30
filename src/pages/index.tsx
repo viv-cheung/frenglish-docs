@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { translate } from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import { Trans } from '@lingui/macro';
@@ -14,12 +14,12 @@ function HomepageHeader() {
       <div className='container'>
         <img
           src='/assets/MainLogo.svg'
-          alt='Main Logo'
+          alt='Frenglish'
           className={clsx(styles.mainLogo, 'no-border')}
         />
-        <p className={clsx('hero__subtitle', styles.hero__subtitle)}>
+        <h1 className={clsx('hero__subtitle', styles.hero__subtitle)}>
           <Trans>Set Up Once, Up to Date Translations Forever</Trans>
-        </p>
+        </h1>
         <div className={styles.buttons}>
           <Link
             className={clsx(
@@ -37,12 +37,17 @@ function HomepageHeader() {
 }
 
 export default function Home(): JSX.Element {
-  const { siteConfig } = useDocusaurusContext();
-
   return (
     <Layout
-      title={`${siteConfig.title} - Automate your translations`}
-      description='Description will go into a meta tag in <head />'
+      title={translate({
+        id: 'homepage.title',
+        message: 'Website and app translation docs',
+      })}
+      description={translate({
+        id: 'homepage.description',
+        message:
+          'Learn how to translate your website, app or documents with Frenglish: website setup, SDK, CLI, GitHub Action, translation rules and glossary.',
+      })}
     >
       <HomepageHeader />
       <main>
