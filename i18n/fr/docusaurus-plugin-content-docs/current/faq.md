@@ -46,7 +46,7 @@ Non, les extraits de code ne sont pas traduits et NE comptent PAS dans ton quota
 ## Comment fonctionne le dépassement de quota ?
 Si vous dépassez le nombre de mots inclus dans votre forfait, les mots supplémentaires sont facturés au tarif prévu par celui-ci (voir les [tarifs](https://www.frenglish.ai/pricing)). Vous êtes facturé chaque fois que le montant impayé des mots supplémentaires atteint 100 $, ainsi que pour tout solde restant au début d’une nouvelle période mensuelle. Chaque mot n’est facturé qu’une seule fois.
 
-Dans nos forfaits payants actuels, le nombre de mots supplémentaires est plafonné : un mois ne coûte donc jamais plus cher que le forfait supérieur. Une fois la limite de mots du forfait supérieur atteinte, les nouvelles traductions sont suspendues jusqu’à ce que vous passiez à un forfait supérieur ou qu’une nouvelle période commence.
+Avec nos forfaits payants actuels, les frais liés aux mots supplémentaires sont plafonnés chaque mois : vous ne paierez donc jamais plus que le prix du forfait supérieur. Une fois la limite de mots du forfait supérieur atteinte, les nouvelles traductions sont suspendues jusqu’à ce que vous passiez à un forfait supérieur ou qu’une nouvelle période commence.
 
 Le forfait gratuit ne comporte aucuns frais pour les mots supplémentaires.
 

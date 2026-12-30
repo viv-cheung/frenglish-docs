@@ -69,7 +69,7 @@ Transmettez `keyFilters` dans l’argument **`PartialConfiguration` propre à l�
 
 ---
 
-## Syntaxe des motifs
+## Syntaxe des motifs \{#pattern-syntax}
 
 - Les segments des chemins sont **séparés par des points** : `meta.title`, `profile.bio`.
 - **Sans `*`**, un motif correspond à tous les chemins qui contiennent son texte. `title` correspond à `title`, `meta.title` et `subtitle`, et `id` correspond aussi à `video`.

@@ -46,7 +46,7 @@ Nein, Code-Snippets werden nicht übersetzt und zählen NICHT zu Ihrem Übersetz
 ## Wie funktioniert das mit dem Überschreiten des Kontingents?
 Wenn Sie mehr Wörter verwenden, als Ihr Tarif umfasst, werden die zusätzlichen Wörter zum Preis pro zusätzlichem Wort Ihres Tarifs berechnet (siehe [Preise](https://www.frenglish.ai/pricing)). Sobald sich die offenen Kosten für zusätzliche Wörter auf 100 US-Dollar summieren, wird der Betrag abgerechnet. Ein verbleibender Restbetrag wird zu Beginn des nächsten monatlichen Abrechnungszeitraums berechnet. Jedes Wort wird nur einmal berechnet.
 
-Bei unseren aktuellen kostenpflichtigen Tarifen ist die Anzahl zusätzlicher Wörter begrenzt, sodass ein Monat nie mehr kostet als der nächsthöhere Tarif. Sobald Sie das Wortlimit des nächsthöheren Tarifs erreichen, werden keine neuen Übersetzungen erstellt, bis Sie in einen höheren Tarif wechseln oder ein neuer Abrechnungszeitraum beginnt.
+Bei unseren aktuellen kostenpflichtigen Tarifen sind die Kosten für zusätzliche Wörter monatlich gedeckelt, sodass du pro Monat nie mehr als für den nächsthöheren Tarif zahlst. Sobald du das Wortlimit des nächsthöheren Tarifs erreichst, werden keine neuen Übersetzungen mehr erstellt, bis du ein Upgrade durchführst oder ein neuer Abrechnungszeitraum beginnt.
 
 Im kostenlosen Tarif fallen keine Kosten für zusätzliche Wörter an.
 

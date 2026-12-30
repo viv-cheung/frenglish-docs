@@ -46,7 +46,7 @@ No, los fragmentos de código no se traducen y NO cuentan para tu uso de palabra
 ## ¿Cómo funciona el exceso de uso?
 Si usas más palabras de las que incluye tu plan, las palabras adicionales se cobran según el precio por palabra adicional de tu plan (consulta los [precios](https://www.frenglish.ai/pricing)). Se te cobra cada vez que el importe pendiente por palabras adicionales alcanza los 100 USD y por cualquier importe restante al comenzar un nuevo período mensual. Cada palabra se cobra una sola vez.
 
-En nuestros planes de pago actuales, hay un límite de palabras adicionales, por lo que el costo mensual nunca supera el del siguiente plan. Una vez que alcanzas el límite de palabras del siguiente plan, las nuevas traducciones se detienen hasta que cambies a un plan superior o comience un nuevo período.
+En nuestros planes de pago actuales, el cargo por palabras adicionales tiene un límite mensual, por lo que nunca pagarás más en un mes que el precio del siguiente plan. Una vez que alcances el límite de palabras del siguiente plan, las nuevas traducciones se detendrán hasta que pases a un plan superior o comience un nuevo período.
 
 El plan gratuito no cobra por palabras adicionales.
 

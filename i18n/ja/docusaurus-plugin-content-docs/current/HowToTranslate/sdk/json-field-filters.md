@@ -69,7 +69,7 @@ export interface Filter {
 
 ---
 
-## パターンの構文
+## パターン構文 \{#pattern-syntax}
 
 - パスは**ドット区切り**です: `meta.title`、`profile.bio`。
 - **`*`がない場合**、パターンはその文字列を含むすべてのパスに一致します。`title`は`title`、`meta.title`、`subtitle`に一致し、`id`は`video`にも一致します。

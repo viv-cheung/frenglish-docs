@@ -42,11 +42,7 @@ npm run start -- --locale fr
 
 Ihre lokalisierte Seite ist unter [http://localhost:3000/fr/](http://localhost:3000/fr/) erreichbar und die Seite `Getting Started` ist übersetzt.
 
-:::caution
-
-Im Entwicklungsmodus können Sie jeweils nur eine Sprache gleichzeitig verwenden.
-
-:::
+**Hinweis:** In der Entwicklung kannst du jeweils nur eine Sprache verwenden.
 
 ## Ein Sprachwahl-Dropdown hinzufügen
 Fügen Sie Ihrer Navigationsleiste ein Sprachauswahlmenü hinzu, um nahtlos zwischen den Sprachen zu wechseln.

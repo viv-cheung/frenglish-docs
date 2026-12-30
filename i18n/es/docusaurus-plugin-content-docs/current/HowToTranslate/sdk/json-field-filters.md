@@ -69,7 +69,7 @@ Pasa `keyFilters` en el argumento **`PartialConfiguration` de cada llamada** a `
 
 ---
 
-## Sintaxis de patrones
+## Sintaxis de patrones \{#pattern-syntax}
 
 - Las rutas están **separadas por puntos**: `meta.title`, `profile.bio`.
 - **Sin `*`**, un patrón coincide con todas las rutas que contienen su texto. `title` coincide con `title`, `meta.title` y `subtitle`, e `id` también coincide con `video`.

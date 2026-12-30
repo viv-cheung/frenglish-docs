@@ -42,11 +42,7 @@ npm run start -- --locale fr
 
 Ton site localisé sera accessible à [http://localhost:3000/fr/](http://localhost:3000/fr/) et la page `Getting Started` sera traduite.
 
-:::attention
-
-En développement, tu peux utiliser seulement une langue à la fois.
-
-:::
+**Remarque :** En développement, vous ne pouvez utiliser qu’une seule langue à la fois.
 
 ## Ajouter un menu déroulant de langues
 Pour passer facilement d’une langue à l’autre, ajoutez un menu déroulant de langues à votre barre de navigation.

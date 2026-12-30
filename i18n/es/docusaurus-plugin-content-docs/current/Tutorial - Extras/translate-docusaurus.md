@@ -42,11 +42,7 @@ npm run start -- --locale fr
 
 Tu sitio localizado estará disponible en [http://localhost:3000/fr/](http://localhost:3000/fr/) y la página `Getting Started` estará traducida.
 
-:::caution
-
-En desarrollo, solo puedes usar un idioma a la vez.
-
-:::
+**Nota:** En desarrollo, solo puedes usar un idioma a la vez.
 
 ## Agrega un menú desplegable de idiomas
 Para navegar fácilmente entre idiomas, añade un menú desplegable de idiomas a la barra de navegación.

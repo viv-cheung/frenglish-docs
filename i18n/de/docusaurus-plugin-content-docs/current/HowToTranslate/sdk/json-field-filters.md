@@ -69,7 +69,7 @@ export interface Filter {
 
 ---
 
-## Mustersyntax
+## Mustersyntax \{#pattern-syntax}
 
 - Pfade sind **durch Punkte getrennt**: `meta.title`, `profile.bio`.
 - **Ohne `*`** entspricht ein Muster jedem Pfad, der seinen Text enthält. `title` entspricht `title`, `meta.title` und `subtitle`, und `id` entspricht auch `video`.
