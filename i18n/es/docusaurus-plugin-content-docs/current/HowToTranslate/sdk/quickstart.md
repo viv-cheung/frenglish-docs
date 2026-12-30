@@ -1,7 +1,7 @@
 ---
 id: sdk-quickstart
 sidebar_position: 1
-description: Aprende a usar el SDK de Frenglish para integrar la traducción automática de contenido en tus aplicaciones
+description: Instala el SDK de Frenglish para JavaScript y TypeScript, traduce tu primer contenido y consulta todos los métodos para proyectos, configuración y glosario.
 ---
 
 # Inicio rápido del SDK
@@ -119,7 +119,7 @@ const textMap = await sdk.getTextMap();
 2.  **translateString**
     - Descripción: Traduce una sola cadena a un idioma de destino específico
     - Parámetros:
-      - `content`: string | string \[] - Cadena única a traducir o un arreglo de cadenas a traducir
+      - `content`: string | string\[] - Una cadena de texto o un array de cadenas de texto para traducir
       - `lang`: string - Código del idioma de destino
       - `isFullTranslation`: boolean (opcional) - Indica si se realiza una traducción completa
       - `partialConfig`: PartialConfiguration (opcional) - Configuración personalizada
@@ -141,7 +141,7 @@ const textMap = await sdk.getTextMap();
 
 1.  **getProjectInformation**
     - Descripción: Recupera información detallada sobre el proyecto actual
-    - Devuelve:`Promise<Project>`
+    - Devuelve: `Promise<Project>`
 
 2.  **updateProjectName**
     - Descripción: Actualiza el nombre del proyecto actual

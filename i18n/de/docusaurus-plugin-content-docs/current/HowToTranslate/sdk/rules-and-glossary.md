@@ -1,4 +1,8 @@
-# Regeln und Glossar (SDK)
+---
+description: Legen Sie mit Regeln Ton und Stil Ihrer Übersetzungen fest und stellen Sie mit einem Glossar sicher, dass Produktnamen und wichtige Begriffe unverändert bleiben. Nutzen Sie dazu das Frenglish-SDK oder die Frenglish-API.
+---
+
+# Übersetzungsregeln und Glossar
 Sie können auf zwei Arten steuern, wie Frenglish Ihre Inhalte übersetzt:
 - **Regeln**: Anweisungen zu Ton, Stil und Ihrem Produkt, in natürlicher Sprache formuliert.
 - **Glossar**: Festgelegte Übersetzungen für bestimmte Begriffe, etwa Produktnamen oder Fachvokabular.

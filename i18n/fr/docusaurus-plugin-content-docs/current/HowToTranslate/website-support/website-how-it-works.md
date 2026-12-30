@@ -1,11 +1,11 @@
 ---
 id: website-how-it-works
 sidebar_position: 2
-description: Comment fonctionne notre service de traduction instantanée de site web
+description: Découvrez comment Frenglish traduit un site web à l’aide d’un proxy inverse, de la configuration DNS et de la mise en cache aux URL traduites, au routage géographique et au sélecteur de langue.
 slug: /website-how-it-works
 ---
 
-# Comment ça fonctionne
+# Fonctionnement de la traduction de sites web
 Notre système de traduction instantanée est conçu pour être le plus transparent possible. Ce guide explique les détails techniques derrière le rideau pour que tu comprennes exactement ce qui se passe quand quelqu’un visite ton site via notre proxy de traduction.
 
 ## Configuration DNS

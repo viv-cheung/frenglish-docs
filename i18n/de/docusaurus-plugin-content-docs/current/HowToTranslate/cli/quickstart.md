@@ -1,7 +1,7 @@
 ---
 id: cli-quickstart
 sidebar_position: 4
-description: So nutzt du das CLI von Frenglish, um deinen Übersetzungs-Workflow zu optimieren
+description: Installieren Sie die Frenglish-CLI, melden Sie sich an und übersetzen Sie Ihre Lokalisierungsdateien über das Terminal. Mit Befehlen, Optionen und Umgebungsvariablen.
 slug: /CLI
 ---
 
@@ -60,7 +60,7 @@ Der interaktive CLI-Ablauf speichert deine Einstellungen in `frenglish.config.js
 
 und mehr
 
-## Beispielbefehle, wenn du den interaktiven Ablauf nicht nutzen möchtest
+## Befehlsbeispiele ohne interaktiven Ablauf
 
 ```bash
 # Basic translation with default settings
@@ -87,7 +87,7 @@ Beim Ausführen von `frenglish translate` kannst du folgende Optionen verwenden:
 ```
 
 #### Umgebungsvariablen \[OPTIONAL]
-Das ist optional, weil – wenn du deine .env-Datei nicht änderst – wir eine frenglish.config.json im Projektverzeichnis anlegen, in der alle Einstellungen gespeichert werden.
+Diese benötigen Sie nur, wenn Sie `frenglish.config.json` nicht verwenden. Die Datei wird von `frenglish login` im Stammverzeichnis Ihres Projekts erstellt, um Ihre Einstellungen zu speichern.
 
 ```bash
 FRENGLISH_API_KEY=<your_api_key>

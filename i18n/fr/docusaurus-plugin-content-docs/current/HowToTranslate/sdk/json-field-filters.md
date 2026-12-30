@@ -1,4 +1,8 @@
-# Filtres de clés JSON (SDK)
+---
+description: Choisissez les champs JSON que Frenglish traduit. Utilisez keyFilters pour inclure les libellés et les titres, et exclure les identifiants, les slugs, les URL et les routes.
+---
+
+# Filtres de clés JSON
 Traduisez **uniquement** les champs JSON souhaités. Utilisez `keyFilters` dans l’appel au SDK pour inclure les chaînes visibles par les utilisateurs (libellés, titres) et exclure les clés structurelles (identifiants, slugs, routes, etc.).
 
 ---
@@ -17,12 +21,12 @@ await fr.translate(
   {
     keyFilters: {
       includeFilters: [
-        'title', 'subtitle', 'label',
+        '*.title', '*.subtitle', '*.label',
         'sections.*.heading',
       ],
       excludeFilters: [
-        'id', 'slug', 'path', 'url',
-        'routes', 'pages', 'keys',
+        '*.id', '*.slug', '*.path', '*.url',
+        '*.routes',
       ],
     },
   }
@@ -65,14 +69,17 @@ Transmettez `keyFilters` dans l’argument **`PartialConfiguration` propre à l�
 
 ---
 
-## Syntaxe des motifs
+## Syntaxe des motifs \{#pattern-syntax}
 
 - Les segments des chemins sont **séparés par des points** : `meta.title`, `profile.bio`.
-- Le caractère générique `*` correspond aux segments et aux éléments de tableaux :
+- **Sans `*`**, un motif correspond à tous les chemins qui contiennent son texte. `title` correspond à `title`, `meta.title` et `subtitle`, et `id` correspond aussi à `video`.
+- **Avec `*`**, chaque partie du motif doit correspondre à une clé entière. Le caractère `*` représente un nombre quelconque de clés ou de positions dans un tableau :
   - `sections.*.heading` → `sections[0].heading`, `sections[1].heading`, …
+  - `*.id` → `id` à n’importe quel niveau, mais pas `video`.
   - `*.meta.title` → tout `meta.title`, quel que soit son préfixe.
+  - `meta.*` → tout ce qui se trouve dans `meta`.
 - **Priorité** : `excludeFilters` l’emporte sur `includeFilters`.
-- **Conflits** : un même motif présent dans les deux listes doit générer une erreur.
+- **Conflits** : un même motif présent dans les deux listes provoque une erreur.
 
 ---
 
@@ -104,7 +111,7 @@ Conservez la structure intacte ; traduisez uniquement les libellés visibles.
 ```ts
 keyFilters: {
   includeFilters: ['nav.*.group', 'nav.*.label'],
-  excludeFilters: ['nav.*.path', 'nav.*.slug', 'nav.*.children']
+  excludeFilters: ['nav.*.path', 'nav.*.slug']
 }
 ```
 
@@ -113,6 +120,11 @@ keyFilters: {
 ## Exemple complet minimal
 
 ```ts
+import { promises as fs } from 'fs'
+import { FrenglishSDK } from '@frenglish/sdk'
+
+const fr = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
+
 const raw = await fs.readFile('input.json', 'utf8')
 const out = await fr.translate([raw], false, ['input.json'], {
   keyFilters: {
@@ -121,7 +133,10 @@ const out = await fr.translate([raw], false, ['input.json'], {
   }
 })
 
-await fs.writeFile('output.json', out.content[0], 'utf8')
+// One entry per target language, each with its translated files
+for (const { language, files } of out.content ?? []) {
+  await fs.writeFile(`output.${language}.json`, files[0].content, 'utf8')
+}
 ```
 
 ---

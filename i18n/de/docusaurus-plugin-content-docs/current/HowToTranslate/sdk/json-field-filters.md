@@ -1,4 +1,8 @@
-# JSON-Schlüsselfilter (SDK)
+---
+description: Legen Sie fest, welche JSON-Felder Frenglish übersetzt. Verwenden Sie keyFilters, um Beschriftungen und Überschriften einzuschließen und IDs, Slugs, URLs und Routen zu überspringen.
+---
+
+# JSON-Schlüsselfilter
 Übersetzen Sie **nur** die gewünschten JSON-Felder. Verwenden Sie `keyFilters` im SDK-Aufruf, um sichtbare Texte (Beschriftungen, Überschriften) einzuschließen und strukturelle Schlüssel (IDs, Slugs, Routen usw.) auszuschließen.
 
 ---
@@ -17,12 +21,12 @@ await fr.translate(
   {
     keyFilters: {
       includeFilters: [
-        'title', 'subtitle', 'label',
+        '*.title', '*.subtitle', '*.label',
         'sections.*.heading',
       ],
       excludeFilters: [
-        'id', 'slug', 'path', 'url',
-        'routes', 'pages', 'keys',
+        '*.id', '*.slug', '*.path', '*.url',
+        '*.routes',
       ],
     },
   }
@@ -65,14 +69,17 @@ export interface Filter {
 
 ---
 
-## Mustersyntax
+## Mustersyntax \{#pattern-syntax}
 
 - Pfade sind **durch Punkte getrennt**: `meta.title`, `profile.bio`.
-- Der Platzhalter `*` steht für beliebige Pfadsegmente, einschließlich Arrayindizes:
+- **Ohne `*`** entspricht ein Muster jedem Pfad, der seinen Text enthält. `title` entspricht `title`, `meta.title` und `subtitle`, und `id` entspricht auch `video`.
+- **Mit `*`** muss jeder Teil des Musters einem vollständigen Schlüssel entsprechen. Das `*` steht für eine beliebige Anzahl von Schlüsseln oder Array-Positionen:
   - `sections.*.heading` → `sections[0].heading`, `sections[1].heading`, …
+  - `*.id` → `id` auf jeder Ebene, aber nicht `video`.
   - `*.meta.title` → jedes `meta.title`, unabhängig vom Präfix.
+  - `meta.*` → alles innerhalb von `meta`.
 - **Priorität**: `excludeFilters` haben Vorrang vor `includeFilters`.
-- **Konflikte**: Dasselbe Muster in beiden Listen sollte einen Fehler auslösen.
+- **Konflikte**: Steht dasselbe Muster in beiden Listen, wird ein Fehler zurückgegeben.
 
 ---
 
@@ -104,7 +111,7 @@ Behalten Sie die Struktur bei; übersetzen Sie nur sichtbare Beschriftungen.
 ```ts
 keyFilters: {
   includeFilters: ['nav.*.group', 'nav.*.label'],
-  excludeFilters: ['nav.*.path', 'nav.*.slug', 'nav.*.children']
+  excludeFilters: ['nav.*.path', 'nav.*.slug']
 }
 ```
 
@@ -113,6 +120,11 @@ keyFilters: {
 ## Minimales End-to-End-Beispiel
 
 ```ts
+import { promises as fs } from 'fs'
+import { FrenglishSDK } from '@frenglish/sdk'
+
+const fr = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
+
 const raw = await fs.readFile('input.json', 'utf8')
 const out = await fr.translate([raw], false, ['input.json'], {
   keyFilters: {
@@ -121,7 +133,10 @@ const out = await fr.translate([raw], false, ['input.json'], {
   }
 })
 
-await fs.writeFile('output.json', out.content[0], 'utf8')
+// One entry per target language, each with its translated files
+for (const { language, files } of out.content ?? []) {
+  await fs.writeFile(`output.${language}.json`, files[0].content, 'utf8')
+}
 ```
 
 ---

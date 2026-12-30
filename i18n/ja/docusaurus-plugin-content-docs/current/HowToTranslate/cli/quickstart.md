@@ -1,7 +1,7 @@
 ---
 id: cli-quickstart
 sidebar_position: 4
-description: FrenglishのCLIを使って翻訳ワークフローを効率化する方法
+description: Frenglish CLIをインストールしてログインし、ターミナルからローカライズファイルを翻訳します。コマンド、オプション、環境変数についても説明します。
 slug: /CLI
 ---
 
@@ -60,7 +60,7 @@ CLIの対話型フローで設定内容はプロジェクトルートの `frengl
 
 その他
 
-## 対話型ではなく、コマンドで実行したい場合のコマンド例
+## 対話形式を使わないコマンド例
 
 ```bash
 # Basic translation with default settings
@@ -87,7 +87,7 @@ frenglish translate --partialConfig "./config.json"
 ```
 
 #### 環境変数 \[任意]
-これは任意です。なぜなら、.envファイルを変更しなければ、すべての設定内容を保存するfrenglish.config.jsonがルートディレクトリに自動生成されるからです。
+これらが必要なのは、`frenglish.config.json`を使用しない場合だけです。このファイルは、設定を保存するために`frenglish login`がプロジェクトのルートに作成します。
 
 ```bash
 FRENGLISH_API_KEY=<your_api_key>

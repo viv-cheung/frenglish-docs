@@ -1,10 +1,14 @@
-# GitHub Actionの設定方法
+---
+description: GitHub Actionでリポジトリを自動翻訳します。ワークフローとスクリプトをコピーし、Frenglish APIキーを追加すると、各PRで翻訳を取得できます。
+---
+
+# 翻訳用GitHub Actionを設定する
 このガイドでは、Frenglish SDKを使ってリポジトリのコンテンツを自動翻訳するGitHub Actionの設定手順を説明します。
 
 ## 事前準備
 
 1. 翻訳を導入したいGitHubリポジトリ
-2. FrenglishのプライベートAPIキー（[www.frenglish.ai](https://www.frenglish.ai)のCLI/SDKプロジェクトにある開発者設定タブで取得できます）
+2. FrenglishのプライベートAPIキー（[www.frenglish.ai](https://www.frenglish.ai)のCLI/SDKプロジェクトの**Developer Settings**タブで取得できます）
 
 ## セットアップ手順
 
@@ -288,13 +292,12 @@
 2.  **Frenglish APIキーの設定**
 
     Frenglish APIキーをGitHubシークレットとして保存します:
-
-    a. GitHubでリポジトリを開く
-    b. 「Settings」>「Secrets and variables」>「Actions」をクリック
-    c. 「New repository secret」をクリック
-    d. 名前: `FRENGLISH_API_KEY`
-    e. 値: あなたのFrenglishプライベートAPIキー
-    f. 「Add secret」をクリック
+    - GitHubでリポジトリを開きます
+    - 「Settings」>「Secrets and variables」>「Actions」をクリックします
+    - 「New repository secret」をクリックします
+    - 名前：`FRENGLISH_API_KEY`
+    - 値：FrenglishのプライベートAPIキー
+    - 「Add secret」をクリックします
 
 3.  **Frenglish設定取得用のヘルパースクリプトを作成する**
 
@@ -379,7 +382,7 @@
 
     **重要：** スクリプトをコピーしたら、`🔧 REQUIRED CONFIGURATION` セクションのパスを調整してください。`ORIGIN_LANGUAGE_DIR` は原文ファイルが保存されているフォルダー、`TRANSLATION_OUTPUT_DIR` は各言語の翻訳ファイルが出力されるフォルダーです。
 
-    `.github/scripts/translate.js` にインストールできる翻訳スクリプトをコピーしてください:
+    このスクリプトを`.github/scripts/translate.js`にコピーします。
 
 <details>
   <summary>コピー用の<strong>.github/scripts/translate.js</strong>のコードを表示</summary>
@@ -637,10 +640,10 @@
 
 7.  **Actionの確認**
 
-    変更をプッシュした後:
-    a. GitHubでリポジトリを開く
-    b. 「Actions」タブをクリック
-    c. 「Frenglish Translation」ワークフローが実行されていることを確認
+    変更をプッシュした後：
+    - GitHubでリポジトリを開きます
+    - 「Actions」タブをクリックします
+    - 「Frenglish Translation」ワークフローが実行されていることを確認します
 
 ## 仕組みについて
 GitHub Actionは以下のように動作します:

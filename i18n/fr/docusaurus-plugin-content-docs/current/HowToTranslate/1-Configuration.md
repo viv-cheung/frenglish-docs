@@ -1,32 +1,36 @@
 ---
 id: configuration
 sidebar_position: 1
-description: Comment configurer les paramètres de traduction
+description: Définissez la langue source, les langues cibles et les règles de traduction de votre projet Frenglish, puis activez le projet.
 slug: /configuration
 ---
 
-# Configuration générale
+# Paramètres de traduction
 
 ## Gère les paramètres de traduction sur le site Frenglish.ai
-Dans l’onglet « Configuration générale » :
-a. Active le « Statut actif du projet » et clique sur « Enregistrer »
-b. Entre le chemin de traduction (ex : « src/locales/\* ») pour lequel tu veux gérer les traductions (tous les fichiers sous ce chemin seront traduits), clique sur « Ajouter un chemin » puis sur « Enregistrer ».
 
-![Configuration générale](../../../../../assets/general-configuration.png)
+### Général
+Dans l’onglet **General**, activez **Project Active Status**, puis cliquez sur **Save**. Le projet doit être actif pour que Frenglish puisse traduire son contenu.
 
-Dans l’onglet « Configuration des langues » :
-a. Sélectionne ta langue d’origine (celle que tu utilises habituellement, ex : anglais), puis clique sur « Enregistrer »
-b. Sélectionne les langues que tu veux prendre en charge, puis clique sur « Enregistrer »
+![Onglet General avec le nom du projet et le bouton d’activation](../../../../../assets/general-configuration.png)
 
-![Configuration des langues](../../../../../assets/language-configuration.png)
+Si vous traduisez des fichiers avec la [CLI](./cli/quickstart.md), vous choisissez les fichiers à traduire dans la CLI, et non dans le tableau de bord.
 
-Optionnellement, dans l’onglet « Configuration des règles » :
-a. Entre toutes les règles générales que tes fichiers de traduction doivent suivre, puis clique sur « Enregistrer »
-b. Ajoute des règles spécifiques à chaque langue si besoin, puis clique sur « Enregistrer »
+### Langues
+Dans l’onglet **Languages** :
+1. Sélectionnez votre langue source (la langue dans laquelle vous rédigez, par exemple l’anglais), puis cliquez sur **Save**.
+2. Sélectionnez les langues que vous souhaitez prendre en charge, puis cliquez sur **Save**.
 
-![Configuration des règles](../../../../../assets/rule-configuration.png)
+![Onglet Languages avec la langue source et les langues cibles](../../../../../assets/language-configuration.png)
 
-### Terminologie
+### Règles (facultatif)
+Dans l’onglet **Rules** :
+1. Saisissez les règles générales que toutes vos traductions doivent respecter, puis cliquez sur **Save**.
+2. Saisissez les règles propres à certaines langues, puis cliquez sur **Save**.
+
+![Onglet Rules avec les règles générales et les règles propres à chaque langue](../../../../../assets/rule-configuration.png)
+
+## Terminologie
 **Langue d’origine** : La langue principale de ton document ou site web. C’est celle que tu mets à jour régulièrement pour ajouter du contenu.
 
 **Langues cibles** : Toutes les langues que tu veux offrir
