@@ -5,27 +5,27 @@ description: Übersetzen Sie Ihre Website, ohne ihren Code zu ändern. Fügen Si
 slug: /website-quickstart
 ---
 
-# Website übersetzen
-Frenglish.ai bietet Echtzeit-Website-Übersetzung über ein Reverse-Proxy-System. Wenn Besucher Ihre Website aufrufen, fängt unser Cloudflare Worker die Anfrage ab, ruft Ihren Originalinhalt ab, übersetzt ihn und liefert die übersetzte Version in der bevorzugten Sprache des Nutzers aus.
+# Ihre Website übersetzen
+Frenglish.ai bietet Website-Übersetzungen in Echtzeit über ein Reverse-Proxy-System. Wenn Besucher auf Ihre Website zugreifen, fängt unser Cloudflare Worker die Anfrage ab, ruft Ihre Originalinhalte ab, übersetzt sie und stellt die übersetzte Version in der bevorzugten Sprache bereit.
 
-## Einrichtung der Website-Übersetzung
-![Registerkarte „Website“ mit der Domain und den einzurichtenden DNS-Einträgen](../../../../../../assets/website-configuration.png)
+## Website-Übersetzung einrichten
+![Website-Tab mit der Domain und den einzurichtenden DNS-Einträgen](../../../../../../assets/website-configuration.png)
 1.  **Projekt vorbereiten**
-    - Melden Sie sich in Ihrem Frenglish.ai-Dashboard an
+    - Melden Sie sich bei Ihrem Frenglish.ai-Dashboard an
     - Konfigurieren Sie Ihre gewünschten Zielsprachen
     - Aktivieren Sie Ihr Projekt
-    - Navigieren Sie zum Tab "Website"
+    - Navigieren Sie zum Website-Tab
 
 2.  **Domain registrieren**
-    - Fügen Sie Ihre Website-Domain im Tab "Website" hinzu
+    - Fügen Sie Ihre Website-Domain im Website-Tab hinzu
     - Kopieren Sie die bereitgestellte DNS-Konfiguration
 
 3.  **DNS-Einstellungen konfigurieren**
-    - Gehen Sie zur DNS-Verwaltungsseite Ihres Domain-Anbieters
-    - Folgen Sie den Anweisungen auf Ihrer Projekt-Website-Konfigurationsseite bei Frenglish
+    - Rufen Sie die DNS-Verwaltungsseite Ihres Domainanbieters auf
+    - Folgen Sie den Anweisungen auf der Website-Konfigurationsseite Ihres Projekts in Frenglish
 
-## Testen ohne Domain
-Wenn Sie die Übersetzungsfunktion testen möchten, ohne DNS zu konfigurieren, können Sie unser JavaScript-Snippet zum Body Ihrer Website hinzufügen. Kopieren Sie es von der Registerkarte **Website** Ihres Projekts. Dort enthält es bereits Ihren öffentlichen API-Schlüssel und die richtige Version. Es sieht so aus:
+## Ohne Domain testen
+Wenn Sie die Übersetzungsfunktion ohne DNS-Konfiguration testen möchten, können Sie unser JavaScript-Snippet in den Body Ihrer Website einfügen. Kopieren Sie es aus dem **Website**-Tab Ihres Projekts. Es enthält bereits Ihren öffentlichen API-Schlüssel und die richtige Version. Es sieht so aus:
 
 ```html
 <script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
@@ -39,51 +39,51 @@ Wenn Sie die Übersetzungsfunktion testen möchten, ohne DNS zu konfigurieren, k
 </script>
 ```
 
-## So funktioniert es
+## Funktionsweise
 
-1. Wenn ein Nutzer Ihre Website besucht, erkennt unser System seine bevorzugte Sprache
+1. Wenn jemand Ihre Website besucht, erkennt unser System die bevorzugte Sprache
 2. Die Anfrage wird über unseren Cloudflare Worker geleitet
-3. Der Worker ruft Ihren Originalinhalt ab
-4. Der Inhalt wird automatisch in die bevorzugte Sprache des Nutzers übersetzt
-5. Die übersetzte Version wird dem Nutzer ausgeliefert
+3. Der Worker ruft Ihre Originalinhalte ab
+4. Die Inhalte werden automatisch in die vom jeweiligen Nutzer bevorzugte Sprache übersetzt
+5. Die übersetzte Version wird an den Nutzer ausgeliefert
 
 Ihre übersetzten Seiten sind unter sprachspezifischen URLs verfügbar:
 - Original: `example.com/`
 - Französisch: `example.com/fr/`
 - Spanisch: `example.com/es/`
-- (Weitere Sprachen wie in Ihrem Projekt konfiguriert)
+- (Weitere Sprachen entsprechend Ihrer Projektkonfiguration)
 
 ## Vorteile dieses Ansatzes
 
 - Die Einrichtung dauert nur wenige Minuten und erfordert keine Änderungen an Ihrem Code
-- Echtzeit-Übersetzung, ohne separate Sprachversionen verwalten zu müssen.
+- Echtzeitübersetzung ohne Pflege separater Sprachversionen
 - Automatische Spracherkennung und Weiterleitung
-- Keine Änderungen an der bestehenden Website-Struktur notwendig
+- Keine Änderungen an Ihrer bestehenden Website-Struktur erforderlich
 - SEO-freundliche URLs für jede Sprache
 - Seiten werden auf dem Server übersetzt, sodass Suchmaschinen jede Sprache indexieren können
 
 ## SEO-Vorteile
-Unser Übersetzungssystem ist darauf ausgelegt, die Sichtbarkeit Ihrer Website in Suchmaschinen über verschiedene Sprachen und Regionen hinweg zu maximieren:
+Unser Übersetzungssystem ist darauf ausgelegt, die Sichtbarkeit Ihrer Website in Suchmaschinen für verschiedene Sprachen und Regionen zu maximieren:
 1.  **Lokalisierte URLs**
-    - Jede Sprachversion hat ihre eigene URL-Struktur (z. B. `example.com/fr/`, `example.com/es/`)
-    - Suchmaschinen erkennen diese als eigenständige, lokalisierte Versionen Ihres Inhalts
+    - Jede Sprachversion hat eine eigene URL-Struktur (z. B. `example.com/fr/`, `example.com/es/`)
+    - Suchmaschinen erkennen diese als eigenständige, lokalisierte Versionen Ihrer Inhalte
 
-2.  **Korrekte HTML-Sprach-Tags**
-    - Wir aktualisieren das `<html lang="...">`-Attribut für jede Sprache automatisch
-    - Sprachspezifische Meta-Tags werden hinzugefügt, damit Suchmaschinen die Sprache des Inhalts erkennen können
+2.  **Korrekte HTML-Sprachtags**
+    - Wir passen das lang-Attribut im Tag `<html lang="...">` automatisch an die jeweilige Sprache an
+    - Sprachspezifische Meta-Tags werden hinzugefügt, damit Suchmaschinen die Sprache der Inhalte erkennen können
 
 3.  **Hreflang-Implementierung**
     - Automatisches Hinzufügen von `<link rel="alternate" hreflang="...">`-Tags
     - Hilft Suchmaschinen, die Beziehung zwischen Ihren übersetzten Seiten zu verstehen
-    - Stellt sicher, dass die richtige Sprachversion in den Suchergebnissen angezeigt wird – je nach Standort und Spracheinstellung des Nutzers
+    - Stellt sicher, dass in den Suchergebnissen die Sprachversion angezeigt wird, die zum Standort und zu den Spracheinstellungen des jeweiligen Nutzers passt
 
-4.  **Inhaltslokalisierung**
-    - Alle Inhalte werden korrekt übersetzt, einschließlich Meta-Titel, Beschreibungen und Keywords
-    - Hilft, das Ranking in lokalen Suchergebnissen für jede Zielsprache zu verbessern
+4.  **Lokalisierung von Inhalten**
+    - Alle Inhalte werden korrekt übersetzt, einschließlich Meta-Titeln, Beschreibungen und Keywords
+    - Hilft, die Platzierung in lokalen Suchergebnissen für jede Zielsprache zu verbessern
     - Erhält den SEO-Wert über alle Sprachversionen hinweg
 
 5.  **Serverseitige Übersetzung**
-    - Der Inhalt wird übersetzt, bevor er an den Client ausgeliefert wird
-    - SEO-Crawler erhalten den übersetzten Inhalt sofort und können ihn indexieren
+    - Die Inhalte werden übersetzt, bevor sie den Client erreichen
+    - SEO-Crawler erhalten die übersetzten Inhalte sofort und können sie indexieren
 
-Diese Optimierungen helfen Suchmaschinen, Ihre mehrsprachigen Inhalte korrekt zu indexieren, was Ihre Platzierungen in lokalen Suchergebnissen verbessern und ein größeres internationales Publikum erreichen kann.
+Diese Optimierungen helfen Suchmaschinen, Ihre mehrsprachigen Inhalte korrekt zu indexieren. Dadurch können Sie Ihre Platzierung in lokalen Suchergebnissen verbessern und ein breiteres internationales Publikum erreichen.

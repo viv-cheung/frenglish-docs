@@ -1,17 +1,17 @@
 ---
 id: Translate docusaurus
 sidebar_position: 4
-description: Configurez l’i18n dans Docusaurus, traduisez une page, ajoutez un menu déroulant de langues et générez votre site de documentation en plusieurs langues.
+description: Configurez l’i18n dans Docusaurus, traduisez une page, ajoutez un sélecteur de langue déroulant et générez votre site de documentation en plusieurs langues.
 slug: /translate-docusaurus
 ---
 
 # Traduire un site Docusaurus
-Pour voir un exemple de structure i18n avec Docusaurus, consultez la [documentation de Frenglish](https://github.com/viv-cheung/frenglish-docs).
+Pour voir un exemple de structure i18n avec Docusaurus, consultez [la documentation de Frenglish](https://github.com/viv-cheung/frenglish-docs).
 
 Sinon, traduisons `docs/intro.md` en français.
 
-## Configurer i18n
-Modifie `docusaurus.config.js` pour ajouter le support du fichier de traduction `fr` :
+## Configurer l’i18n
+Modifiez `docusaurus.config.js` pour ajouter la prise en charge du fichier de traduction `fr` :
 
 ```js title="docusaurus.config.js"
 export default {
@@ -22,8 +22,8 @@ export default {
 };
 ```
 
-## Traduire un doc
-Copie le fichier `docs/intro.md` dans le dossier `i18n/fr` :
+## Traduire un document
+Copiez le fichier `docs/intro.md` dans le dossier `i18n/fr` :
 
 ```bash
 mkdir -p i18n/fr/docusaurus-plugin-content-docs/current/
@@ -33,21 +33,21 @@ cp docs/intro.md i18n/fr/docusaurus-plugin-content-docs/current/intro.md
 
 Traduisez `i18n/fr/docusaurus-plugin-content-docs/current/intro.md` en français, manuellement ou avec la [CLI Frenglish](../HowToTranslate/cli/quickstart.md).
 
-## Lance ton site localisé
-Lancez votre site en français :
+## Démarrer votre site localisé
+Démarrez votre site en français :
 
 ```bash
 npm run start -- --locale fr
 ```
 
-Ton site localisé sera accessible à [http://localhost:3000/fr/](http://localhost:3000/fr/) et la page `Getting Started` sera traduite.
+Votre site localisé est accessible à l’adresse [http://localhost:3000/fr/](http://localhost:3000/fr/) et la page `Getting Started` est traduite.
 
-**Remarque :** En développement, vous ne pouvez utiliser qu’une seule langue à la fois.
+**Remarque :** en mode développement, vous ne pouvez utiliser qu’une seule langue à la fois.
 
-## Ajouter un menu déroulant de langues
-Pour passer facilement d’une langue à l’autre, ajoutez un menu déroulant de langues à votre barre de navigation.
+## Ajouter un sélecteur de langue déroulant
+Pour passer facilement d’une langue à l’autre, ajoutez un sélecteur de langue déroulant à votre barre de navigation.
 
-Modifie le fichier `docusaurus.config.js` :
+Modifiez le fichier `docusaurus.config.js` :
 
 ```js title="docusaurus.config.js"
 export default {
@@ -65,18 +65,18 @@ export default {
 };
 ```
 
-Le menu déroulant de langues apparaît maintenant dans ta barre de navigation :
+Le sélecteur de langue déroulant apparaît maintenant dans votre barre de navigation :
 
-![Menu déroulant de langues](./img/localeDropdown.png)
+![Sélecteur de langue déroulant](./img/localeDropdown.png)
 
-## Construire ton site localisé
-Construis ton site pour une langue spécifique :
+## Générer votre site localisé
+Générez votre site pour une langue spécifique :
 
 ```bash
 npm run build -- --locale fr
 ```
 
-Ou construis ton site pour inclure toutes les langues en même temps :
+Ou générez votre site en incluant toutes les langues à la fois :
 
 ```bash
 npm run build

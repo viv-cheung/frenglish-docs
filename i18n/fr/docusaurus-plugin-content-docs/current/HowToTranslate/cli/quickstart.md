@@ -5,21 +5,21 @@ description: Installez la CLI Frenglish, connectez-vous et traduisez vos fichier
 slug: /CLI
 ---
 
-# Démarrage rapide du CLI
+# Démarrage rapide de la CLI
 
 ## Introduction
-Une interface en ligne de commande puissante pour gérer tes traductions avec Frenglish.ai. Cet outil CLI t’aide à gérer tes projets de traduction, configurer les paramètres et générer des traductions pour tes fichiers de localisation directement dans ton terminal.
+Une interface en ligne de commande performante pour gérer vos traductions avec Frenglish.ai. Cet outil vous permet de gérer vos projets de traduction, de configurer les paramètres et de générer des traductions pour vos fichiers de localisation, directement depuis votre terminal.
 
 ## Fonctionnalités
 
 - 🔐 Authentification sécurisée avec Frenglish.ai
-- 📦 Gestion de projets (crée de nouveaux projets ou utilise ceux existants)
-- 🌍 Support multilingue
-- 📂 Navigation interactive dans les dossiers pour choisir les fichiers
+- 📦 Gestion de projets (création de projets ou utilisation de projets existants)
+- 🌍 Prise en charge de plusieurs langues
+- 📂 Navigation interactive dans les dossiers pour sélectionner les fichiers
 - ⚙️ Options de configuration flexibles
-- 🔄 Prise en charge des traductions complètes ou incrémentielles
+- 🔄 Prise en charge des traductions complètes et incrémentielles
 - 🧪 Mode test avec prise en charge de données fictives
-- 💾 Sauvegarde locale de la configuration. Toutes tes modifications de configuration et de projet seront aussi visibles sur Frenglish.ai
+- 💾 Enregistrement local de la configuration. Toutes les modifications apportées à votre configuration et à vos projets seront répercutées à l’identique sur Frenglish.ai
 
 ## Installation
 
@@ -39,20 +39,20 @@ frenglish login
 frenglish translate
 ```
 
-## Flux interactif
-Quand tu lances `frenglish login`, tu seras guidé à travers une configuration interactive et le processus de traduction :
-1. **Authentification** : Ouvre ton navigateur pour une connexion sécurisée
-2. **Sélection du projet** : Choisis de créer un nouveau projet ou d’en utiliser un existant
-3. **Configuration** : Configure, mets à jour ou confirme tes paramètres de traduction :
+## Parcours interactif
+Lorsque vous exécutez `frenglish login`, vous êtes guidé tout au long d’un processus interactif de configuration et de traduction :
+1. **Authentification** : ouvre votre navigateur pour une connexion sécurisée
+2. **Sélection du projet** : choisissez de créer un projet ou d’utiliser un projet existant
+3. **Configuration** : définissez, mettez à jour ou confirmez vos paramètres de traduction :
    - Nom du projet
-   - Langue d’origine
+   - Langue source
    - Langues cibles
    - Chemins de traduction
    - Règles de traduction
-4. **Traduction** : Possibilité de lancer la traduction immédiatement
+4. **Traduction** : possibilité de lancer la traduction immédiatement
 
 ## Configuration locale
-Le flux interactif du CLI sauvegarde ta configuration dans `frenglish.config.json` à la racine de ton projet. Ça inclut :
+Le parcours interactif de la CLI enregistre votre configuration dans le fichier `frenglish.config.json` à la racine de votre projet. Cette configuration comprend :
 - Nom du projet
 - Chemins de traduction
 - Paramètres de langue
@@ -60,7 +60,7 @@ Le flux interactif du CLI sauvegarde ta configuration dans `frenglish.config.jso
 
 et plus encore
 
-## Exemples de commandes sans le processus interactif
+## Exemples de commandes sans le parcours interactif
 
 ```bash
 # Basic translation with default settings
@@ -77,7 +77,7 @@ frenglish translate --partialConfig "./config.json"
 ```
 
 ### Options de traduction
-Quand tu utilises `frenglish translate`, tu peux utiliser les options suivantes :
+Lorsque vous exécutez `frenglish translate`, vous pouvez utiliser les options suivantes :
 
 ```bash
 --apiKey <key>           # Frenglish API key (or set via FRENGLISH_API_KEY)
@@ -86,7 +86,7 @@ Quand tu utilises `frenglish translate`, tu peux utiliser les options suivantes 
 --partialConfig <json>  # Partial config as JSON string or file path
 ```
 
-#### Variables d’environnement \[OPTIONNEL]
+#### Variables d’environnement \[FACULTATIF]
 Vous n’en avez besoin que si vous n’utilisez pas `frenglish.config.json`, le fichier que `frenglish login` crée à la racine de votre projet pour enregistrer vos paramètres.
 
 ```bash
@@ -96,5 +96,5 @@ TRANSLATION_OUTPUT_PATH=<path_for_translated_files>
 EXCLUDED_TRANSLATION_PATH=<json_array_of_excluded_paths>
 ```
 
-## Support
-Pour plus d’infos, visite [https://www.frenglish.ai](https://www.frenglish.ai)
+## Assistance
+Pour en savoir plus, consultez [https://www.frenglish.ai](https://www.frenglish.ai)

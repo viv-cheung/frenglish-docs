@@ -1,97 +1,96 @@
 ---
 id: website-how-it-works
 sidebar_position: 2
-description: So übersetzt Frenglish eine Website über einen Reverse-Proxy – von der DNS-Einrichtung und dem Caching bis hin zu übersetzten URLs, geografischem Routing und dem Sprachumschalter.
+description: So übersetzt Frenglish eine Website über einen Reverse Proxy – von der DNS-Einrichtung und dem Caching bis hin zu übersetzten URLs, Geo-Routing und dem Sprachumschalter.
 slug: /website-how-it-works
 ---
 
 # So funktioniert die Website-Übersetzung
-Unser System für die sofortige Website-Übersetzung ist so konzipiert, dass es möglichst nahtlos funktioniert. In diesem Leitfaden erklären wir die technischen Details im Hintergrund, damit Sie genau wissen, was passiert, wenn jemand Ihre Website über unseren Übersetzungs-Proxy besucht.
+Unser System zur sofortigen Website-Übersetzung ist auf eine möglichst nahtlose Integration ausgelegt. Dieser Leitfaden erläutert die technischen Abläufe im Hintergrund, damit Sie genau wissen, was passiert, wenn jemand Ihre Website über unseren Übersetzungsproxy besucht.
 
 ## DNS-Einrichtung
-Um unseren Dienst zu nutzen, müssen Sie lediglich Ihren DNS auf unseren Cloudflare Worker zeigen lassen. Das bedeutet, dass Sie Ihre DNS-A- oder CNAME-Einträge aktualisieren, um Ihren Traffic über unsere Proxy-Schicht zu leiten.
+Um unseren Dienst zu nutzen, müssen Sie lediglich Ihr DNS auf unseren Cloudflare Worker verweisen lassen. Aktualisieren Sie dazu Ihre DNS-A- oder CNAME-Einträge, um Ihren Datenverkehr über unsere Proxy-Ebene zu leiten.
 
-Wenn Ihre Website zum Beispiel ursprünglich bei Vercel oder Netlify gehostet wurde, ersetzen Sie einfach den DNS-Eintrag, der auf deren Edge-Server zeigte, durch einen Eintrag, der auf unseren zeigt. Sie müssen Ihren Code nicht ändern oder etwas neu bereitstellen.
+Wenn Ihre Website beispielsweise bisher auf Vercel oder Netlify gehostet wurde, ersetzen Sie einfach den DNS-Eintrag, der auf deren Edge-Server verwies, durch einen Eintrag, der auf unsere Server verweist. Sie müssen weder Ihre Codebasis ändern noch etwas anderes bereitstellen.
 
-Wenn Sie unseren Dienst nicht mehr nutzen möchten, machen Sie die DNS-Änderung einfach rückgängig und zeigen Ihre Einträge wieder auf Ihren ursprünglichen Anbieter – so einfach ist das.
+Wenn Sie unseren Dienst nicht mehr nutzen möchten, machen Sie die DNS-Änderung einfach rückgängig und lassen Sie Ihre Einträge wieder auf Ihren ursprünglichen Anbieter verweisen – so einfach ist das.
 
 ## So funktioniert der Reverse Proxy
-Wenn ein Nutzer Ihre Website besucht, laufen alle Anfragen über den Frenglish Cloudflare Worker, der als Reverse Proxy agiert.
+Wenn jemand Ihre Website besucht, laufen alle Anfragen über den Frenglish Cloudflare Worker, der als Reverse Proxy fungiert.
 
-So läuft der Anfrageprozess ab:
+So läuft eine Anfrage ab:
 
 <div style={{ textAlign: 'center' }}>
   <div style={{ display: 'inline-block', textAlign: 'left' }}>
-    <img src="/assets/cloudflare_worker_diag.png" alt="Cloudflare Worker Architektur" width="800" />
+    <img src="/assets/cloudflare_worker_diag.png" alt="Cloudflare-Worker-Architektur" width="800" />
 
     <div style={{ fontSize: '0.9rem', color: '#666', marginTop: '1px' }}>
-      Cloudflare Worker Architektur
+      Cloudflare-Worker-Architektur
     </div>
   </div>
 </div>
 
 1.  **Sprachprüfung**\
-    Der Proxy prüft die URL, ob ein Sprachcode enthalten ist (z. B. `/fr/about`).
+    Der Proxy prüft die URL darauf, ob ein Sprachcode vorhanden ist (z. B. `/fr/about`).
 
-2.  **Erkennung der Ursprungssprache**\
-    Wenn die Anfrage bereits in Ihrer Ursprungssprache (meist Englisch) ist, leiten wir sie an Ihren Originalserver weiter und liefern den Inhalt unverändert aus.
+2.  **Erkennung der Ausgangssprache**\
+    Wenn die Anfrage bereits in Ihrer Ausgangssprache erfolgt (üblicherweise Englisch), leiten wir sie an Ihren ursprünglichen Server weiter und geben die Inhalte unverändert zurück.
 
-3.  **Übersetzungsprozess**\
-    Wenn die angeforderte Sprache von der Ursprungssprache abweicht, prüfen wir, ob bereits eine Übersetzung in unserem Edge-Cache vorhanden ist.
-    - Wenn **im Cache**, wird die übersetzte Version sofort ausgeliefert.
-    - Wenn **nicht im Cache**, holen wir den Originalinhalt, stellen ihn zur Übersetzung in die Warteschlange und liefern in der Zwischenzeit die unübersetzte Version (meist Englisch) aus. Sobald die Übersetzung fertig ist, erhalten zukünftige Nutzer die übersetzte und gecachte Version.
-    - Wenn **nicht im Cache**, aber bereits übersetzt, holen wir sie aus Amazon S3, wo alle Übersetzungen doppelt verschlüsselt gespeichert werden.
+3.  **Übersetzungsablauf**\
+    Wenn sich die angeforderte Sprache von der Ausgangssprache unterscheidet, prüfen wir, ob bereits eine Übersetzung in unserem Edge-Cache vorhanden ist.
+    - Wenn die Übersetzung **im Cache vorhanden** ist, wird sie sofort zurückgegeben.
+    - Wenn die Übersetzung **nicht im Cache vorhanden** ist, rufen wir die Originalinhalte ab, stellen sie zur Übersetzung in die Warteschlange und liefern in der Zwischenzeit die nicht übersetzte Version aus (üblicherweise auf Englisch). Sobald die Übersetzung abgeschlossen ist, erhalten nachfolgende Besucher die übersetzte und zwischengespeicherte Version.
+    - Wenn die Inhalte **nicht im Cache vorhanden**, aber bereits übersetzt sind, rufen wir die Übersetzung von Amazon S3 ab, wo alle Übersetzungen doppelt verschlüsselt gespeichert werden.
 
 4.  **Caching**\
-    Wir nutzen das globale Edge-Caching von Cloudflare, damit Übersetzungen überall auf der Welt schnell ausgeliefert werden. Unser Caching ist „serve while revalidating“, das heißt, auch wenn eine Übersetzung aktualisiert wird, wird der alte Inhalt sofort angezeigt, während im Hintergrund die neue Version vorbereitet wird.
+    Wir nutzen das globale Edge-Caching von Cloudflare, damit Übersetzungen unabhängig vom Standort Ihrer Nutzer schnell bereitgestellt werden. Unser Caching folgt dem Prinzip „Ausliefern während der erneuten Validierung“: Auch wenn eine Übersetzung aktualisiert wird, werden die alten Inhalte sofort angezeigt, während die neuen Inhalte im Hintergrund vorbereitet werden.
 
 ## Übersetzte URLs
-Sie können **URLs pro Sprache übersetzen** lassen, sodass Pfade lokalisiert werden, nicht nur der Inhalt. Zum Beispiel:
+Sie können **URLs für jede Sprache übersetzen** lassen, sodass nicht nur die Inhalte, sondern auch die Pfade lokalisiert werden. Zum Beispiel:
 - **Original (z. B. Englisch):** `example.com/about-us`
 - **Französisch:** `example.com/fr/a-propos`
 - **Spanisch:** `example.com/es/sobre-nosotros`
 
-Wenn diese Option in Ihrer Projektkonfiguration aktiviert ist, pflegt Frenglish eine Zuordnung zwischen Ihren ursprünglichen URL-Pfaden und deren übersetzten Entsprechungen für jede Sprache. Links, Weiterleitungen und Sitemaps verwenden dann den richtigen lokalisierten Pfad für jede Sprache. Das verbessert sowohl das **SEO** (Suchmaschinen sehen sprachspezifische URLs) als auch die **Nutzererfahrung** (Besucher sehen URLs in ihrer Sprache). Sie können übersetzte URLs in den **Website**- (oder Konfigurations-) Einstellungen Ihres Projekts im Frenglish-Dashboard aktivieren und verwalten.
+Wenn diese Option in Ihrer Projektkonfiguration aktiviert ist, verwaltet Frenglish eine Zuordnung zwischen Ihren ursprünglichen URL-Pfaden und ihren übersetzten Entsprechungen für jede Sprache. Links, Weiterleitungen und Sitemaps verwenden dann jeweils den richtigen lokalisierten Pfad. Das verbessert sowohl die **SEO** (Suchmaschinen sehen sprachspezifische URLs) als auch die **Nutzererfahrung** (Besucher sehen URLs in ihrer Sprache). Sie können übersetzte URLs in den **Website**- oder Konfigurationseinstellungen Ihres Projekts im Frenglish-Dashboard aktivieren und verwalten.
 
 ## Geo-Routing
-**Geo-Routing** leitet Besucher zu einer Sprachversion basierend auf ihrem **Land oder ihrer Region** weiter. Zum Beispiel:
+**Geo-Routing** leitet Besucher anhand ihres **Landes oder ihrer Region** zu einer Sprachversion weiter. Zum Beispiel:
 - Besucher aus Frankreich → französische Version (`/fr/`)
-- Besucher aus Quebec → kanadisch-französische Version (`/fr-ca/`), wenn Sie regionsbasierte Regeln verwenden
+- Besucher aus Québec → kanadisch-französische Version (`/fr-ca/`), wenn Sie Regeln auf regionaler Ebene verwenden
 - Besucher aus Spanien → spanische Version (`/es/`)
 
-Sie konfigurieren Zuordnungen wie Land → Sprache (und optional Region → Sprache, z. B. Quebec) in Ihren Projekteinstellungen. Wenn ein Nutzer Ihre Seite ohne Sprachangabe im Pfad aufruft (z. B. `example.com/`), kann unser Proxy seinen Standort erkennen und ihn zur passenden Sprachversion weiterleiten. So landen viele Nutzer direkt auf der richtigen Sprache, ohne den Sprachumschalter zu benutzen. **Wenn ein Nutzer bereits eine Sprache gewählt hat** (zum Beispiel über den Sprachumschalter), wird diese Auswahl in Cookies gespeichert und **hat Vorrang** vor dem Geo-Routing – so sehen wiederkehrende Besucher ihre bevorzugte Sprache, anstatt standortbasiert weitergeleitet zu werden. Geo-Routing ist optional und kann im Bereich **Website** oder Konfiguration Ihres Projekts im Frenglish-Dashboard eingerichtet werden.
+In Ihren Projekteinstellungen konfigurieren Sie Zuordnungen wie Land → Sprache und optional Region → Sprache, z. B. für Québec. Wenn jemand Ihre Website über eine URL ohne Sprachangabe im Pfad aufruft (z. B. `example.com/`), kann unser Proxy den Standort erkennen und die Person zur passenden Sprache weiterleiten. So gelangen viele Nutzer direkt zur richtigen Sprachversion, ohne die Sprachauswahl zu verwenden. **Hat jemand bereits eine Sprache gewählt**, zum Beispiel über die Sprachauswahl, wird diese Auswahl in Cookies gespeichert und **hat Vorrang** vor dem Geo-Routing. Wiederkehrende Besucher sehen also ihre bevorzugte Sprache, statt anhand ihres Standorts weitergeleitet zu werden. Geo-Routing ist optional und lässt sich im Bereich **Website** oder im Konfigurationsbereich Ihres Projekts im Frenglish-Dashboard einrichten.
 
 ## Was passiert, wenn unsere API ausfällt?
-Sollte unsere Übersetzungs-API vorübergehend nicht verfügbar sein, sehen Ihre Nutzer weiterhin Ihren Originalinhalt in der Standardsprache. Wir haben unser Proxy-System so konzipiert, dass es bei einem Ausfall der Übersetzungsdienste automatisch und reibungslos auf die Originalsprache zurückfällt, sodass Ihre Website stets funktioniert, selbst wenn der Übersetzungsdienst unterbrochen ist.
+Sollte unsere Übersetzungs-API aus irgendeinem Grund vorübergehend nicht verfügbar sein, sehen Ihre Nutzer weiterhin Ihre Originalinhalte in der Standardsprache. Unser Proxy-System greift in diesem Fall automatisch auf die Originalinhalte zurück, damit Ihre Website auch bei einer Unterbrechung der Übersetzungsdienste funktioniert.
 
-## Frenglish Bundle
-Wir fügen Ihrer Seite außerdem ein kleines JavaScript-Bundle hinzu, das **Frenglish Bundle** genannt wird. Dieses Skript ermöglicht mehrere Funktionen:
-- **Clientseitige Übersetzung**: Es erkennt neuen Inhalt, der nach dem initialen Laden der Seite erscheint (z. B. durch JavaScript eingefügt oder per AJAX geladen), und übersetzt ihn automatisch mithilfe gecachter Übersetzungen.
-- **Sprachumschalter-UI**: Das Bundle fügt Ihrer Seite automatisch ein Standard-Widget zum Umschalten der Sprache hinzu.\
-  Sie können das Aussehen und die Platzierung dieses Umschalters mit unserem **language toggle builder** anpassen.
+## Frenglish-Bundle
+Wir binden außerdem ein kleines JavaScript-Bundle in Ihre Website ein, das **Frenglish-Bundle**. Dieses Skript ermöglicht mehrere Funktionen:
+- **Clientseitige Übersetzung**: Es erkennt neue Inhalte, die nach dem ersten Laden der Seite erscheinen, z. B. durch JavaScript eingefügte oder über AJAX geladene Inhalte, und übersetzt sie automatisch mithilfe zwischengespeicherter Übersetzungen.
+- **Sprachauswahl**: Das Bundle bindet automatisch ein Standard-Widget zur Sprachauswahl in Ihre Website ein.\ Sie können das Aussehen und die Position dieser Sprachauswahl mit unserem **Sprachauswahl-Builder** anpassen.
 
 <div style={{ textAlign: 'center' }}>
   <div style={{ display: 'inline-block', textAlign: 'left' }}>
-    <img src="/assets/language-selector-config.png" alt="language toggle builder" width="500" />
+    <img src="/assets/language-selector-config.png" alt="Sprachauswahl-Builder" width="500" />
 
     <div style={{ fontSize: '0.9rem', color: '#666', marginTop: '1px' }}>
-      Konfiguration des Sprachwählers
+      Konfiguration der Sprachauswahl
     </div>
   </div>
 </div>
 
 ## Den Worker selbst hosten
-Wenn Sie den Cloudflare Worker lieber selbst auf Ihrem eigenen Cloudflare-Konto hosten möchten, um die volle Kontrolle zu haben, unterstützen und beraten wir Sie gerne. [Kontaktieren Sie uns hier](https://www.frenglish.ai/en/contact), um mehr zu erfahren.
+Wenn Sie den Cloudflare Worker für volle Kontrolle lieber selbst in Ihrem eigenen Cloudflare-Konto hosten möchten, unterstützen wir Sie gerne dabei. [Kontaktieren Sie uns hier](https://www.frenglish.ai/en/contact), um mehr zu erfahren.
 
-## Funktioniert es mit JavaScript-lastigen Frameworks wie React, Vue oder Next.js?
-Ja. Das Frenglish-Bundle überwacht DOM-Änderungen und übersetzt Inhalte, sobald sie clientseitig gerendert werden. Dazu gehört auch Inhalt, der durch clientseitige Navigation in SPA-Frameworks geladen wird. Wir unterstützen außerdem serverseitige Übersetzungen für vorgerenderte Seiten.
+## Funktioniert es mit JavaScript-intensiven Frameworks wie React, Vue oder Next.js?
+Ja. Das Frenglish-Bundle überwacht DOM-Änderungen und übersetzt Inhalte, sobald sie clientseitig gerendert werden. Dazu gehören auch Inhalte, die bei der clientseitigen Navigation in SPA-Frameworks geladen werden. Für vorgerenderte Seiten unterstützen wir außerdem die serverseitige Übersetzung.
 
-## Wird meine Seite dadurch langsamer?
-Nein. Frenglish ist auf Geschwindigkeit optimiert. Da alles über Cloudflare am Edge bereitgestellt und aggressiv zwischengespeichert wird, erleben Nutzer kaum Verzögerungen. Das JavaScript-Bundle ist winzig und blockiert nichts.
+## Wird meine Website dadurch langsamer?
+Nein. Frenglish ist auf Geschwindigkeit optimiert. Da alle Inhalte über Cloudflare am Edge bereitgestellt und umfassend zwischengespeichert werden, entstehen für Nutzer nur minimale Verzögerungen. Das JavaScript-Bundle ist sehr klein und blockiert das Laden der Seite nicht.
 
 ## Wie lange werden Übersetzungen zwischengespeichert?
-Zwischengespeicherte Seiten werden alle 15 Minuten auf Änderungen geprüft. Zwischen den Prüfungen sowie während der Aktualisierung einer Seite wird Besuchern die zwischengespeicherte Version angezeigt.
+Zwischengespeicherte Seiten werden alle 15 Minuten auf Änderungen geprüft. Dazwischen und während eine Seite aktualisiert wird, erhalten Besucher die zwischengespeicherte Version.
 
 Um eine frühere Aktualisierung auszulösen, hängen Sie einen der folgenden Parameter an eine URL an:
-- `?frenglish_bust_cache_local` aktualisiert nur diese Seite. Beispiel: `https://example.com/fr/pricing?frenglish_bust_cache_local`.
+- `?frenglish_bust_cache_local` aktualisiert nur die betreffende Seite. Zum Beispiel: `https://example.com/fr/pricing?frenglish_bust_cache_local`.
 - `?frenglish_bust_cache_global` leert den Cache für Ihre gesamte Website und erzwingt das Abrufen neuer Inhalte.

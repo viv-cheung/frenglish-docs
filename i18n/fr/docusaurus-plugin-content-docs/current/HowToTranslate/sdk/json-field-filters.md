@@ -3,7 +3,7 @@ description: Choisissez les champs JSON que Frenglish traduit. Utilisez keyFilte
 ---
 
 # Filtres de clés JSON
-Traduisez **uniquement** les champs JSON souhaités. Utilisez `keyFilters` dans l’appel au SDK pour inclure les chaînes visibles par les utilisateurs (libellés, titres) et exclure les clés structurelles (identifiants, slugs, routes, etc.).
+Traduisez **uniquement** les champs JSON de votre choix. Utilisez `keyFilters` dans l’appel au SDK pour inclure les chaînes visibles par les utilisateurs (libellés, titres) et exclure les clés structurelles (identifiants, slugs, routes, etc.).
 
 ---
 
@@ -33,7 +33,7 @@ await fr.translate(
 )
 ```
 
-> **Règle générale :** incluez le texte visible par les utilisateurs ; excluez les clés qui déterminent le routage, les recherches ou la logique du programme.
+> **Règle générale :** incluez le texte visible par les utilisateurs ; excluez les clés utilisées pour le routage, les recherches ou la logique du programme.
 
 ---
 
@@ -65,27 +65,27 @@ export interface Filter {
 }
 ```
 
-Transmettez `keyFilters` dans l’argument **`PartialConfiguration` propre à l’appel** de `translate(...)` ou `translateString(...)`.
+Transmettez `keyFilters` dans l’argument **`PartialConfiguration` propre à chaque appel** de `translate(...)` ou `translateString(...)`.
 
 ---
 
 ## Syntaxe des motifs \{#pattern-syntax}
 
-- Les segments des chemins sont **séparés par des points** : `meta.title`, `profile.bio`.
+- Les éléments des chemins sont **séparés par des points** : `meta.title`, `profile.bio`.
 - **Sans `*`**, un motif correspond à tous les chemins qui contiennent son texte. `title` correspond à `title`, `meta.title` et `subtitle`, et `id` correspond aussi à `video`.
-- **Avec `*`**, chaque partie du motif doit correspondre à une clé entière. Le caractère `*` représente un nombre quelconque de clés ou de positions dans un tableau :
+- **Avec `*`**, chaque partie du motif doit correspondre à une clé entière. Le `*` représente un nombre quelconque de clés ou de positions dans un tableau :
   - `sections.*.heading` → `sections[0].heading`, `sections[1].heading`, …
   - `*.id` → `id` à n’importe quel niveau, mais pas `video`.
   - `*.meta.title` → tout `meta.title`, quel que soit son préfixe.
   - `meta.*` → tout ce qui se trouve dans `meta`.
-- **Priorité** : `excludeFilters` l’emporte sur `includeFilters`.
-- **Conflits** : un même motif présent dans les deux listes provoque une erreur.
+- **Priorité** : `excludeFilters` prévaut sur `includeFilters`.
+- **Conflits** : un même motif présent dans les deux listes entraîne une erreur.
 
 ---
 
-## Exemples génériques
+## Exemples (généraux)
 
-### Contenu du CMS
+### Contenu de CMS
 Traduisez le texte destiné aux auteurs ; ignorez les champs techniques.
 
 ```ts
@@ -95,8 +95,8 @@ keyFilters: {
 }
 ```
 
-### Paramètres de l’application
-Traduisez ce que les utilisateurs lisent ; ignorez les valeurs techniques par défaut.
+### Paramètres d’application
+Localisez ce que les utilisateurs lisent ; ignorez les valeurs techniques par défaut.
 
 ```ts
 keyFilters: {
@@ -117,7 +117,7 @@ keyFilters: {
 
 ---
 
-## Exemple complet minimal
+## Exemple minimal de bout en bout
 
 ```ts
 import { promises as fs } from 'fs'
@@ -141,4 +141,4 @@ for (const { language, files } of out.content ?? []) {
 
 ---
 
-_Utilisez `keyFilters` pour obtenir des traductions fiables, prévisibles et faciles à vérifier lors de la revue de code._
+_Utilisez `keyFilters` pour garantir des traductions sûres, prévisibles et faciles à vérifier lors des revues de code._

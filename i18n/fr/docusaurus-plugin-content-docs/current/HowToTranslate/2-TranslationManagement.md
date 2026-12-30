@@ -1,22 +1,22 @@
 ---
 id: translationFilesManagement
 sidebar_position: 2
-description: Deux façons d’organiser vos fichiers de langue pour que Frenglish puisse les traduire automatiquement, avec des exemples d’arborescences et de chemins de traduction.
+description: Deux façons d’organiser vos fichiers de localisation pour que Frenglish puisse les traduire automatiquement, avec des exemples d’arborescences et de chemins de traduction.
 slug: /translation-files-management
 ---
 
 # Organiser vos fichiers de traduction
 
-## Comment organiser tes fichiers de traduction pour des traductions automatiques
+## Comment structurer vos fichiers de traduction pour les traduire automatiquement
 
 ### Option 1 : un dossier par langue
 
-- Le dossier de la langue d’origine doit porter le code de la langue (ex : « en »)
-- Les fichiers à l’intérieur du dossier de langue d’origine doivent seulement contenir les fichiers à traduire
-- Ces fichiers n’ont pas besoin d’inclure le nom du dossier de langue d’origine (ex : intro.md, about.json, contactUs.po)
+- Le dossier de la langue source doit porter le code de la langue (par exemple « en »)
+- Le dossier de la langue source ne doit contenir que les fichiers à traduire
+- Le nom de ces fichiers n’a pas besoin de contenir le nom du dossier de la langue source (par exemple, intro.md, about.json, contactUs.po)
 
-**Exemple de structure de répertoire**
-- Les fichiers de traduction seront organisés comme suit. Le chemin de traduction pour cet exemple serait `docs/locales/*` :
+**Exemple d’arborescence**
+- Les fichiers de traduction seront organisés comme suit. Dans cet exemple, le chemin de traduction serait `docs/locales/*` :
 
 ```plaintext
     docs/
@@ -31,12 +31,12 @@ slug: /translation-files-management
 
 ### Option 2 : le code de langue dans chaque nom de fichier
 
-- Crée un dossier parent nommé `locales`, `languages` ou un nom qui indique que tous les fichiers enfants sont des fichiers de traduction/langue
-- Nomme chaque fichier avec le code de langue dans le nom du fichier
-- Les fichiers portant le code de votre langue source servent de référence et ne sont pas modifiés. Frenglish traduit le contenu dans les fichiers portant les codes de vos langues cibles
+- Utilisez un dossier parent nommé `locales`, `languages` ou un autre nom indiquant que tous les fichiers qu’il contient sont des fichiers de traduction ou de langue
+- Incluez le code de langue dans le nom de chaque fichier
+- Les fichiers dont le nom contient le code de votre langue source ne sont pas modifiés. Frenglish traduit leur contenu et enregistre les traductions dans les fichiers dont le nom contient le code de la langue cible correspondante
 
-**Exemple de structure de répertoire**
-- Les fichiers de traduction seront organisés comme suit. Le chemin de traduction pour cet exemple serait `docs/locales/*` :
+**Exemple d’arborescence**
+- Les fichiers de traduction seront organisés comme suit. Dans cet exemple, le chemin de traduction serait `docs/locales/*` :
 
 ```plaintext
     docs/
