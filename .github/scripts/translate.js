@@ -15,6 +15,12 @@ const TRANSLATION_OUTPUT_DIR = path.resolve('i18n/');
 // List of files or directories to exclude from processing
 const EXCLUDED_FILES = ['package.json', 'package-lock.json', 'node_modules'];
 
+// Languages to translate again from scratch, for example after a rule change.
+// Set by adding a "retranslate-<language>" label to the pull request, such as "retranslate-fr".
+const FULL_TRANSLATION_LANGUAGES = (JSON.parse(process.env.PR_LABELS || '[]') || [])
+    .filter((label) => label.startsWith('retranslate-'))
+    .map((label) => label.replace('retranslate-', ''));
+
 // ============================================================
 // MODIFY BELOW THIS LINE FOR CUSTOM GITHUB ACTIONS
 // ============================================================
@@ -111,7 +117,11 @@ const EXCLUDED_FILES = ['package.json', 'package-lock.json', 'node_modules'];
             console.log(`🔀  Diff base: ${baseBranch} @ ${baseSha}`);
             console.log(`🔝  Head     : ${currentBranch} @ HEAD`);
 
-            const output = execSync(`git diff --diff-filter=ACM --name-only ${baseSha} HEAD`).toString().trim();
+            // A full retranslation covers every source file, not only the changed ones
+            const command = FULL_TRANSLATION_LANGUAGES.length
+                ? `git ls-files "${path.relative('.', ORIGIN_LANGUAGE_DIR)}"`
+                : `git diff --diff-filter=ACM --name-only ${baseSha} HEAD`;
+            const output = execSync(command).toString().trim();
             const changedFiles = output ? output.split('\n') : [];
             const supportedFiles = [];
 
@@ -160,7 +170,9 @@ const EXCLUDED_FILES = ['package.json', 'package-lock.json', 'node_modules'];
             const contents = validFileContents.map(file => file.content);
 
             console.log(`🚀  Initiating translation for ${filenames.length} file(s).`);
-            const translation = await frenglish.translate(contents, false, filenames);
+            const translation = FULL_TRANSLATION_LANGUAGES.length
+                ? await frenglish.translate(contents, true, filenames, { languages: FULL_TRANSLATION_LANGUAGES })
+                : await frenglish.translate(contents, false, filenames);
             console.log(`📤  Translation request submitted. ID: ${translation.translationId}`);
 
             for (const languageData of translation.content) {

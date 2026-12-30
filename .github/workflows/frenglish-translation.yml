@@ -228,6 +228,7 @@ jobs:
         env:
           FRENGLISH_API_KEY: ${{ secrets.FRENGLISH_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: node .github/scripts/translate.js
 
       - name: Stage ALL changes (new, modified, deleted, renamed)
