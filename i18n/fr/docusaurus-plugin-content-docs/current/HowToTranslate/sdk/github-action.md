@@ -1,20 +1,20 @@
 ---
-description: Traduisez automatiquement votre dépôt avec une GitHub Action. Copiez le workflow et les scripts, ajoutez votre clé API Frenglish et obtenez des traductions dans chaque PR.
+description: Traduisez automatiquement votre dépôt avec une GitHub Action. Copiez le workflow et les scripts, ajoutez votre clé API Frenglish et obtenez des traductions dans chaque pull request.
 ---
 
 # Configurer la GitHub Action de traduction
-Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduire automatiquement le contenu de ton dépôt avec le SDK Frenglish.
+Ce guide vous accompagne dans la configuration d’une GitHub Action pour traduire automatiquement le contenu de votre dépôt à l’aide du SDK Frenglish.
 
 ## Prérequis
 
-1. Un dépôt GitHub où tu veux activer les traductions
+1. Un dépôt GitHub dans lequel vous souhaitez mettre en place les traductions
 2. Une clé API privée Frenglish (disponible sur [www.frenglish.ai](https://www.frenglish.ai), dans l’onglet **Developer Settings** de votre projet CLI/SDK)
 
 ## Étapes de configuration
 
-1.  **Crée le fichier de workflow GitHub Action**
+1.  **Créer le fichier de workflow GitHub Action**
 
-    Crée un nouveau fichier dans ton dépôt à `.github/workflows/frenglish-translation.yml` et copie le code GitHub Action fourni dedans (voir le code ci-dessous).
+    Créez un fichier dans votre dépôt à l’emplacement `.github/workflows/frenglish-translation.yml` et copiez-y le code GitHub Action fourni (voir le code ci-dessous).
 
 <details>
   <summary>Afficher le code du workflow <strong>GitHub Action</strong> à copier</summary>
@@ -289,19 +289,19 @@ Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduir
   ```
 </details>
 
-2.  **Configure la clé API Frenglish**
+2.  **Configurer la clé API Frenglish**
 
-    Enregistre ta clé API Frenglish comme secret GitHub :
+    Enregistrez votre clé API Frenglish en tant que secret GitHub :
     - Accédez à votre dépôt sur GitHub
-    - Cliquez sur « Settings » > « Secrets and variables » > « Actions »
-    - Cliquez sur « New repository secret »
+    - Cliquez sur « Settings » > « Secrets and variables » > « Actions »
+    - Cliquez sur « New repository secret »
     - Nom : `FRENGLISH_API_KEY`
     - Valeur : votre clé API privée Frenglish
-    - Cliquez sur « Add secret »
+    - Cliquez sur « Add secret »
 
-3.  **Créer le script utilitaire de configuration Frenglish**
+3.  **Créer le script auxiliaire de configuration Frenglish**
 
-    Créez un fichier à l’emplacement `.github/scripts/fetch-frenglish-configuration.js`. Ce script récupère la configuration de votre projet Frenglish (langue source et langues cibles) et la met à disposition sous forme de sorties GitHub Action pour le workflow.
+    Créez un fichier à l’emplacement `.github/scripts/fetch-frenglish-configuration.js`. Ce script récupère la configuration de votre projet Frenglish et fournit la langue source et les langues cibles en tant que sorties de la GitHub Action, que le workflow peut ensuite utiliser.
 
 <details>
   <summary>Afficher le code de <strong>.github/scripts/fetch-frenglish-configuration.js</strong> à copier</summary>
@@ -376,11 +376,11 @@ Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduir
   ```
 </details>
 
-4.  **Crée le script de traduction**
+4.  **Créer le script de traduction**
 
-    Crée un nouveau fichier à `.github/scripts/translate.js`. Ce script va utiliser le SDK Frenglish pour faire les traductions.
+    Créez un fichier à l’emplacement `.github/scripts/translate.js`. Ce script utilisera le SDK Frenglish pour effectuer les traductions.
 
-    **Important :** après avoir copié le script, ajustez les chemins dans sa section `🔧 REQUIRED CONFIGURATION`. `ORIGIN_LANGUAGE_DIR` est le dossier contenant vos fichiers dans la langue d’origine, et `TRANSLATION_OUTPUT_DIR` est le dossier dans lequel les fichiers traduits sont enregistrés pour chaque langue.
+    **Important :** après avoir copié le script, ajustez les chemins dans sa section `🔧 REQUIRED CONFIGURATION`. `ORIGIN_LANGUAGE_DIR` est le dossier contenant vos fichiers dans la langue source, et `TRANSLATION_OUTPUT_DIR` est le dossier dans lequel les fichiers traduits de chaque langue sont enregistrés.
 
     Copiez ce script dans `.github/scripts/translate.js` :
 
@@ -608,9 +608,9 @@ Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduir
   ```
 </details>
 
-5.  **Installe les dépendances du SDK Frenglish**
+5.  **Installer les dépendances du SDK Frenglish**
 
-    Utilise ton gestionnaire de paquets préféré pour installer Frenglish :
+    Utilisez votre gestionnaire de paquets préféré pour installer Frenglish :
 
     ```bash
     npm install @frenglish/cli @frenglish/sdk @frenglish/utils
@@ -628,9 +628,9 @@ Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduir
     pnpm add @frenglish/cli @frenglish/sdk @frenglish/utils
     ```
 
-6.  **Valide et pousse tes changements**
+6.  **Créer un commit et pousser vos modifications**
 
-    Ajoute les nouveaux fichiers à ton dépôt :
+    Ajoutez les nouveaux fichiers à votre dépôt :
 
     ```bash
     git add .github/workflows/frenglish-translation.yml .github/scripts/translate.js .github/scripts/fetch-frenglish-configuration.js
@@ -638,51 +638,51 @@ Ce guide va t’expliquer comment mettre en place une GitHub Action pour traduir
     git push
     ```
 
-7.  **Vérifie l’Action**
+7.  **Vérifier l’Action**
 
-    Après avoir envoyé vos modifications :
+    Après avoir poussé vos modifications :
     - Accédez à votre dépôt sur GitHub
-    - Cliquez sur l’onglet « Actions »
-    - Vous devriez voir le workflow « Frenglish Translation » en cours d’exécution
+    - Cliquez sur l’onglet « Actions »
+    - Vous devriez voir le workflow « Frenglish Translation » en cours d’exécution
 
-## Comment ça fonctionne
-La GitHub Action fonctionne comme ceci :
-1.  **Pull Requests (interne)** :
-    - Traduit les changements à chaque événement pull request (`opened`, `synchronize`, `reopened`) pour les branches du même dépôt (ex : branche feature vers branche principale).
+## Fonctionnement
+La GitHub Action fonctionne comme suit :
+1.  **Pull requests internes** :
+    - Traduit les modifications à chaque événement de pull request (`opened`, `synchronize`, `reopened`) pour les branches d’un même dépôt (par exemple, d’une branche de fonctionnalité vers la branche principale).
 
-2.  **Pull Requests (externe/fork)** :
-    - Les traductions sont **déclenchées seulement quand une pull request externe (d’un fork)** est fusionnée dans la branche par défaut.
+2.  **Pull requests externes (issues de forks)** :
+    - Les traductions sont **déclenchées uniquement lorsqu’une pull request externe (issue d’un fork)** est fusionnée dans la branche par défaut.
 
-3.  **Pushs directs sur la branche par défaut** :
-    - L’Action traduit les changements pour les pushs directs sur la branche par défaut sauf si :
-      - Le commit est fait par `github-actions[bot]`.
-      - Un message de commit dans le push contient la phrase `chore(i18n): update translations`.
-      - Le message du commit commence par `Merge ` (les commits de fusion sont ignorés).
+3.  **Pushs directs vers la branche par défaut** :
+    - L’Action traduit les modifications poussées directement vers la branche par défaut, sauf si :
+      - `github-actions[bot]` est l’auteur du commit.
+      - Un message de commit du push contient la phrase `chore(i18n): update translations`.
+      - Le message de commit commence par `Merge ` (les commits de fusion sont ignorés).
 
-4.  **Modifications via le tableau de bord** :
-    - Si des traductions sont modifiées manuellement via le tableau de bord Frenglish, la prochaine exécution de la GitHub Action synchronisera automatiquement ces traductions mises à jour dans les fichiers du dépôt.
+4.  **Modifications dans le tableau de bord** :
+    - Si les traductions d’un fichier sont modifiées manuellement dans le tableau de bord Frenglish, la prochaine exécution de la GitHub Action synchronisera automatiquement ces traductions mises à jour avec les fichiers correspondants du dépôt.
 
-5.  **Détection des changements** :
-    - Pour les pull requests, l’Action compare les changements avec le fork-point (l’ancêtre commun du commit).
-    - Pour les pushs directs, la comparaison se fait avec le commit précédent sur la branche par défaut.
+5.  **Détection des modifications** :
+    - Pour les pull requests, l’Action compare les modifications au point de divergence (le commit ancêtre commun).
+    - Pour les pushs directs, la comparaison est effectuée avec le commit précédent sur la branche par défaut.
 
 6.  **Gestion des opérations sur les fichiers** :
-    - Si des changements (y compris des renommages ou suppressions) sont détectés, l’Action synchronisera ces opérations dans tous les dossiers de langues.
+    - Si des modifications sont détectées, notamment des changements de nom ou des suppressions, l’Action synchronise ces opérations dans tous les dossiers de langue.
 
 7.  **Exécution de la traduction** :
-    - Il exécute le processus de traduction avec le SDK Frenglish, formate les fichiers traduits, puis fait un seul commit regroupé avec les résultats de la traduction.
+    - Elle lance le processus de traduction à l’aide du SDK Frenglish, met en forme les fichiers traduits et crée un seul commit regroupant les résultats de traduction.
 
 ## Personnalisation
 
-- Tu peux ajuster le déclencheur dans le fichier de workflow pour qu’il s’exécute sur certaines branches ou événements.
-- Modifie le script `translate.js` pour gérer différents types de fichiers ou processus de traduction selon tes besoins.
-- Mets à jour l’étape de création de pull request si tu veux changer la façon dont les traductions sont soumises pour révision.
+- Vous pouvez modifier le déclencheur dans le fichier de workflow pour que le workflow s’exécute pour certaines branches ou certains événements.
+- Modifiez le script `translate.js` pour prendre en charge d’autres types de fichiers ou processus de traduction selon vos besoins.
+- Mettez à jour l’étape de création de la pull request si vous souhaitez modifier la façon dont les traductions sont soumises pour révision.
 
 ## Dépannage
-Si tu rencontres des problèmes :
-1. Vérifie les journaux de l’Action dans l’onglet GitHub Actions pour voir les messages d’erreur.
-2. Assure-toi que ta clé API privée Frenglish est bien configurée dans les secrets du dépôt.
+Si vous rencontrez des problèmes :
+1. Consultez les journaux de l’Action dans l’onglet GitHub Actions pour repérer les messages d’erreur.
+2. Assurez-vous que votre clé API privée Frenglish est correctement définie dans les secrets du dépôt.
 3. Vérifiez que vos scripts `translate.js` et `fetch-frenglish-configuration.js` utilisent correctement le SDK Frenglish.
-4. Si les traductions ne se déclenchent pas comme prévu, assure-toi que tes messages de commit n’incluent pas `chore(i18n): update translations` et que les commits ne sont pas faits par `github-actions[bot]`, car ces cas empêchent volontairement le lancement des traductions.
+4. Si les traductions ne se déclenchent pas comme prévu, vérifiez que vos messages de commit ne contiennent pas `chore(i18n): update translations` et que `github-actions[bot]` n’est pas l’auteur des commits : l’un ou l’autre de ces cas bloque délibérément le lancement des traductions.
 
-N’oublie pas de garder ta clé API Frenglish secrète et de ne jamais la commettre directement dans ton dépôt.
+Veillez à garder votre clé API Frenglish secrète et ne l’ajoutez jamais directement à un commit de votre dépôt.

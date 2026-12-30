@@ -1,13 +1,13 @@
 ---
 id: sdk-quickstart
 sidebar_position: 1
-description: Installieren Sie das Frenglish-SDK für JavaScript und TypeScript, übersetzen Sie Ihre ersten Inhalte und entdecken Sie alle Methoden für Projekte, Einstellungen und das Glossar.
+description: Installieren Sie das Frenglish SDK für JavaScript und TypeScript, übersetzen Sie Ihre ersten Inhalte und lernen Sie alle Methoden für Projekte, Einstellungen und das Glossar kennen.
 ---
 
 # SDK-Schnellstart
 
 ## Einführung
-Das Frenglish SDK ist ein leistungsstarkes Werkzeug, mit dem Entwickler automatische Übersetzungen von Inhaltsdateien in ihre Anwendungen integrieren können. Das SDK übernimmt den gesamten Übersetzungsprozess – vom Einreichen der Dateien bis zum Abrufen der Übersetzungen.
+Das Frenglish SDK ist ein leistungsstarkes Tool, mit dem Entwickler die automatische Übersetzung von Inhaltsdateien in ihre Anwendungen integrieren können. Es übernimmt den gesamten Übersetzungsprozess, vom Einreichen der Dateien bis zum Abrufen der übersetzten Inhalte.
 
 ## Installation \{#installation}
 
@@ -110,71 +110,71 @@ const textMap = await sdk.getTextMap();
 1.  **translate**
     - Beschreibung: Übersetzt mehrere Strings oder Inhaltsblöcke in alle konfigurierten Zielsprachen
     - Parameter:
-      - `content`: string\[] – Array von Inhalten, die übersetzt werden sollen
-      - `isFullTranslation`: boolean (optional) – Gibt an, ob eine vollständige Übersetzung durchgeführt werden soll
-      - `filenames`: string\[] (optional) – Dateinamen für die Inhalte
-      - `partialConfig`: PartialConfiguration (optional) – Konfigurationsüberschreibungen
-    - Rückgabewert: `Promise<{ translationId: number, content: TranslationResponse[] }>`
+      - `content`: string\[] - Array der zu übersetzenden Inhalte
+      - `isFullTranslation`: boolean (optional) - Gibt an, ob eine vollständige Übersetzung durchgeführt werden soll
+      - `filenames`: string\[] (optional) - Dateinamen für die Inhalte
+      - `partialConfig`: PartialConfiguration (optional) - Überschreibungen der Konfiguration
+    - Rückgabe: `Promise<{ translationId: number, content: TranslationResponse[] }>`
 
 2.  **translateString**
     - Beschreibung: Übersetzt einen einzelnen String in eine bestimmte Zielsprache
     - Parameter:
-      - `content`: string | string\[] - Eine einzelne zu übersetzende Zeichenfolge oder ein Array zu übersetzender Zeichenfolgen
-      - `lang`: string – Sprachcode der Zielsprache
-      - `isFullTranslation`: boolean (optional) – Gibt an, ob eine vollständige Übersetzung durchgeführt werden soll
-      - `partialConfig`: PartialConfiguration (optional) – Konfigurationsüberschreibungen
-    - Rückgabewert: `Promise<string | string[] | undefined>`
+      - `content`: string | string\[] - Ein einzelner zu übersetzender String oder ein Array zu übersetzender Strings
+      - `lang`: string - Sprachcode der Zielsprache
+      - `isFullTranslation`: boolean (optional) - Gibt an, ob eine vollständige Übersetzung durchgeführt werden soll
+      - `partialConfig`: PartialConfiguration (optional) - Überschreibungen der Konfiguration
+    - Rückgabe: `Promise<string | string[] | undefined>`
 
 3.  **getTranslationStatus**
-    - Beschreibung: Prüft den aktuellen Status einer Übersetzungsanfrage (z. B. abgeschlossen, in Bearbeitung, abgebrochen)
+    - Beschreibung: Prüft den aktuellen Status einer Übersetzungsanfrage, z. B. abgeschlossen, in Bearbeitung oder abgebrochen
     - Parameter:
-      - `translationId`: number – ID der zu prüfenden Übersetzung
-    - Rückgabewert: `Promise<TranslationStatus>`
+      - `translationId`: number - ID der zu prüfenden Übersetzung
+    - Rückgabe: `Promise<TranslationStatus>`
 
 4.  **getTranslationContent**
-    - Beschreibung: Ruft die übersetzten Inhalte für eine abgeschlossene Übersetzung ab
+    - Beschreibung: Ruft die übersetzten Inhalte einer abgeschlossenen Übersetzung ab
     - Parameter:
-      - `translationId`: number – ID der abzurufenden Übersetzung
-    - Rückgabewert: `Promise<TranslationResponse[]>`
+      - `translationId`: number - ID der abzurufenden Übersetzung
+    - Rückgabe: `Promise<TranslationResponse[]>`
 
-### Projektverwaltungs-Methoden
+### Methoden zur Projektverwaltung
 
 1.  **getProjectInformation**
-    - Beschreibung: Ruft detaillierte Informationen zum aktuellen Projekt ab
-    - Rückgabewert: `Promise<Project>`
+    - Beschreibung: Ruft ausführliche Informationen zum aktuellen Projekt ab
+    - Rückgabe: `Promise<Project>`
 
 2.  **updateProjectName**
     - Beschreibung: Aktualisiert den Namen des aktuellen Projekts
     - Parameter:
-      - `updatedProjectName`: string – Neuer Projektname
-    - Rückgabewert: `Promise<Project>`
+      - `updatedProjectName`: string - Neuer Projektname
+    - Rückgabe: `Promise<Project>`
 
 3.  **setProjectActiveStatus**
-    - Beschreibung: Aktiviert oder deaktiviert den Projektstatus
+    - Beschreibung: Aktiviert oder deaktiviert das Projekt
     - Parameter:
-      - `isActive`: boolean – Neuer Aktivstatus
-    - Rückgabewert: `Promise<Project>`
+      - `isActive`: boolean - Neuer Aktivierungsstatus
+    - Rückgabe: `Promise<Project>`
 
 4.  **setTestMode**
-    - Beschreibung: Schaltet den Testmodus für das Projekt um, nützlich zum Testen ohne Verbrauch von API-Credits
+    - Beschreibung: Schaltet den Testmodus für das Projekt ein oder aus. Nützlich für Tests ohne Verbrauch von API-Guthaben
     - Parameter:
-      - `isTestMode`: boolean – Neuer Testmodus-Status
-    - Rückgabewert: `Promise<Project>`
+      - `isTestMode`: boolean - Neuer Status des Testmodus
+    - Rückgabe: `Promise<Project>`
 
 ### Konfigurationsmethoden
 
 1.  **getDefaultConfiguration**
-    - Beschreibung: Ruft die Standardkonfigurationseinstellungen für das Projekt ab
-    - Rückgabewert: `Promise<Configuration>`
+    - Beschreibung: Ruft die Standardkonfiguration des Projekts ab
+    - Rückgabe: `Promise<Configuration>`
 
 2.  **updateConfiguration**
-    - Beschreibung: Aktualisiert die Konfigurationseinstellungen des Projekts
+    - Beschreibung: Aktualisiert die Konfiguration des Projekts
     - Parameter:
-      - `partiallyUpdatedConfig`: PartialConfiguration – Konfigurationsaktualisierungen
-    - Rückgabewert: `Promise<Configuration>`
+      - `partiallyUpdatedConfig`: PartialConfiguration - Konfigurationsänderungen
+    - Rückgabe: `Promise<Configuration>`
 
 3.  **getProjectSupportedLanguages**
-    - Beschreibung: Ruft die Liste der vom Projekt unterstützten Sprachen sowie die Ursprungssprache ab
+    - Beschreibung: Ruft die Liste der vom Projekt unterstützten Sprachen und die Ausgangssprache ab
     - Rückgabe: `Promise<{ languages: string[], originLanguage: string }>`
 
 4.  **getSupportedLanguages**
@@ -182,13 +182,13 @@ const textMap = await sdk.getTextMap();
     - Rückgabe: `Promise<string[]>`
 
 5.  **getSupportedFileTypes**
-    - Beschreibung: Ruft alle Dateitypen ab, die für die Übersetzung verarbeitet werden können
+    - Beschreibung: Ruft alle Dateitypen ab, die zur Übersetzung verarbeitet werden können
     - Rückgabe: `Promise<string[]>`
 
-### Dateiverwaltungs-Methoden
+### Methoden zur Dateiverwaltung
 
 1. **getTextMap**
-   - Beschreibung: Ruft die Text-Map des Projekts ab, die Zuordnungen von Textinhalten für Konsistenz enthält
+   - Beschreibung: Ruft die Textzuordnung des Projekts ab, die Zuordnungen von Textinhalten zur Wahrung der Konsistenz enthält
    - Rückgabe: `Promise<{ content: FlatJSON[] } | null>`
 
 ### Glossarmethoden
@@ -200,14 +200,14 @@ Beispiele finden Sie unter [Regeln und Glossar](./rules-and-glossary.md).
     - Rückgabe: `Promise<{ success: boolean }>`
 
 2.  **getGlossaryEntries**
-    - Beschreibung: Ruft das Glossar des Projekts ab, mit einem Eintrag pro Zielsprache
-    - Rückgabewert: `Promise<TranslationResponse[]>`
+    - Beschreibung: Ruft das Glossar des Projekts mit einem Eintrag pro Zielsprache ab
+    - Rückgabe: `Promise<TranslationResponse[]>`
 
 3.  **modifyGlossaryEntries**
-    - Beschreibung: Ändert vorhandene Glossarbegriffe in einer Zielsprache
+    - Beschreibung: Ändert bestehende Glossarbegriffe in einer Zielsprache
     - Parameter:
       - `entries`: GlossaryModification\[] - Die zu ändernden Begriffe (`oldKey`, `newKey`, `oldValue`, `newValue`)
-      - `language`: string (optional) - Die Zielsprache, für die Glossareinträge geändert werden sollen. Erforderlich, wenn das Projekt mehr als eine Zielsprache hat
+      - `language`: string (optional) - Zielsprache, in der die Glossarbegriffe geändert werden sollen. Erforderlich, wenn das Projekt mehr als eine Zielsprache hat
     - Rückgabe: `Promise<{ success: boolean, language: string, updated: number }>`
 
 4.  **deleteGlossaryEntries**
@@ -215,19 +215,19 @@ Beispiele finden Sie unter [Regeln und Glossar](./rules-and-glossary.md).
     - Parameter:
       - `entries`: string\[] - Ausgangstexte der zu löschenden Begriffe
       - `language`: string (optional) - Löscht nur die Übersetzung in dieser Sprache. Weglassen, um die Begriffe in allen Sprachen zu löschen
-    - Rückgabe: `Promise<{ success: boolean, removed: number }>`
+    - Rückgabewert: `Promise<{ success: boolean, removed: number }>`
 
-### Domainverwaltungs-Methoden
+### Methoden zur Domainverwaltung
 
 1.  **getProjectDomain**
-    - Beschreibung: Ruft die mit dem aktuellen Projekt verknüpfte Domain-URL ab
-    - Rückgabe: `Promise<string>`
+    - Beschreibung: Ruft die Domain-URL des aktuellen Projekts ab
+    - Rückgabewert: `Promise<string>`
 
 2.  **getPublicAPIKeyFromDomain**
-    - Beschreibung: Ruft den öffentlichen API-Schlüssel für eine angegebene Domain ab
+    - Beschreibung: Ruft den öffentlichen API-Schlüssel für eine bestimmte Domain ab
     - Parameter:
-      - `domainURL`: string – Domain-URL, für die der API-Schlüssel abgerufen werden soll
-    - Rückgabe: `Promise<string>`
+      - `domainURL`: string - Domain-URL, für die der API-Schlüssel abgerufen werden soll
+    - Rückgabewert: `Promise<string>`
 
 ## Konfigurationstypen
 

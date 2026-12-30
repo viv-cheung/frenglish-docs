@@ -7,7 +7,7 @@ description: Installez le SDK Frenglish pour JavaScript et TypeScript, traduisez
 # Démarrage rapide du SDK
 
 ## Introduction
-Le SDK Frenglish est un outil puissant qui te permet, en tant que développeur, d’intégrer la traduction automatique de fichiers de contenu dans tes applications. Ce SDK gère tout le processus de traduction, de l’envoi des fichiers à la récupération du contenu traduit.
+Le SDK Frenglish est un outil puissant qui permet aux développeurs d’intégrer la traduction automatique de fichiers de contenu à leurs applications. Il prend en charge l’ensemble du processus de traduction, de l’envoi des fichiers à traduire à la récupération du contenu traduit.
 
 ## Installation \{#installation}
 
@@ -108,126 +108,126 @@ const textMap = await sdk.getTextMap();
 ### Méthodes de traduction
 
 1.  **translate**
-    - Description : Traduit plusieurs textes ou blocs de contenu vers toutes les langues cibles configurées
+    - Description : traduit plusieurs chaînes ou blocs de contenu dans toutes les langues cibles configurées
     - Paramètres :
-      - `content`: string\[] - Tableau de contenu à traduire
-      - `isFullTranslation`: boolean (optionnel) - Indique si une traduction complète doit être effectuée
-      - `filenames`: string\[] (optionnel) - Noms de fichiers pour le contenu
-      - `partialConfig`: PartialConfiguration (optionnel) - Surcharges de configuration
-    - Retourne : `Promise<{ translationId: number, content: TranslationResponse[] }>`
+      - `content`: string\[] - Tableau de contenus à traduire
+      - `isFullTranslation`: boolean (facultatif) - Indique si une traduction complète doit être effectuée
+      - `filenames`: string\[] (facultatif) - Noms des fichiers correspondant au contenu
+      - `partialConfig`: PartialConfiguration (facultatif) - Paramètres remplaçant la configuration par défaut
+    - Valeur de retour : `Promise<{ translationId: number, content: TranslationResponse[] }>`
 
 2.  **translateString**
-    - Description : Traduit une seule chaîne vers une langue cible spécifique
+    - Description : traduit une chaîne dans une langue cible donnée
     - Paramètres :
-      - `content` : string | string\[] - Une chaîne de caractères ou un tableau de chaînes à traduire
+      - `content`: string | string\[] - Chaîne ou tableau de chaînes à traduire
       - `lang`: string - Code de la langue cible
-      - `isFullTranslation`: boolean (optionnel) - Indique si une traduction complète doit être effectuée
-      - `partialConfig`: PartialConfiguration (optionnel) - Surcharges de configuration
-    - Retourne : `Promise<string | string[] | undefined>`
+      - `isFullTranslation`: boolean (facultatif) - Indique si une traduction complète doit être effectuée
+      - `partialConfig`: PartialConfiguration (facultatif) - Paramètres remplaçant la configuration par défaut
+    - Valeur de retour : `Promise<string | string[] | undefined>`
 
 3.  **getTranslationStatus**
-    - Description : Vérifie le statut actuel d’une demande de traduction (ex : terminée, en cours, annulée)
+    - Description : vérifie l’état actuel d’une demande de traduction (par exemple, terminée, en cours, annulée)
     - Paramètres :
-      - `translationId`: number - ID de la traduction à vérifier
-    - Retourne : `Promise<TranslationStatus>`
+      - `translationId`: number - Identifiant de la traduction à vérifier
+    - Valeur de retour : `Promise<TranslationStatus>`
 
 4.  **getTranslationContent**
-    - Description : Récupère le contenu traduit pour une traduction terminée
+    - Description : récupère le contenu traduit d’une traduction terminée
     - Paramètres :
-      - `translationId`: number - ID de la traduction à récupérer
-    - Retourne : `Promise<TranslationResponse[]>`
+      - `translationId`: number - Identifiant de la traduction à récupérer
+    - Valeur de retour : `Promise<TranslationResponse[]>`
 
 ### Méthodes de gestion de projet
 
 1.  **getProjectInformation**
-    - Description : Récupère des infos détaillées sur le projet actuel
-    - Retourne : `Promise<Project>`
+    - Description : récupère des informations détaillées sur le projet actuel
+    - Valeur de retour : `Promise<Project>`
 
 2.  **updateProjectName**
-    - Description : Met à jour le nom du projet actuel
+    - Description : met à jour le nom du projet actuel
     - Paramètres :
       - `updatedProjectName`: string - Nouveau nom du projet
-    - Retourne : `Promise<Project>`
+    - Valeur de retour : `Promise<Project>`
 
 3.  **setProjectActiveStatus**
-    - Description : Active ou désactive le statut actif du projet
+    - Description : active ou désactive le projet
     - Paramètres :
-      - `isActive`: boolean - Nouveau statut actif
-    - Retourne : `Promise<Project>`
+      - `isActive`: boolean - Nouvel état d’activation
+    - Valeur de retour : `Promise<Project>`
 
 4.  **setTestMode**
-    - Description : Active ou désactive le mode test pour le projet, pratique pour tester sans consommer de crédits API
+    - Description : active ou désactive le mode test du projet, utile pour effectuer des tests sans consommer de crédits API
     - Paramètres :
-      - `isTestMode`: boolean - Nouveau statut du mode test
-    - Retourne : `Promise<Project>`
+      - `isTestMode`: boolean - Nouvel état du mode test
+    - Valeur de retour : `Promise<Project>`
 
 ### Méthodes de configuration
 
 1.  **getDefaultConfiguration**
-    - Description : Récupère les paramètres de configuration par défaut du projet
-    - Retourne : `Promise<Configuration>`
+    - Description : récupère les paramètres de configuration par défaut du projet
+    - Valeur de retour : `Promise<Configuration>`
 
 2.  **updateConfiguration**
-    - Description : Met à jour les paramètres de configuration du projet
+    - Description : met à jour les paramètres de configuration du projet
     - Paramètres :
-      - `partiallyUpdatedConfig`: PartialConfiguration - Mises à jour de la configuration
-    - Retourne : `Promise<Configuration>`
+      - `partiallyUpdatedConfig`: PartialConfiguration - Modifications de la configuration
+    - Valeur de retour : `Promise<Configuration>`
 
 3.  **getProjectSupportedLanguages**
-    - Description : Récupère la liste des langues supportées par le projet ainsi que la langue d'origine
-    - Retourne : `Promise<{ languages: string[], originLanguage: string }>`
+    - Description : récupère la liste des langues prises en charge par le projet et la langue source
+    - Valeur de retour : `Promise<{ languages: string[], originLanguage: string }>`
 
 4.  **getSupportedLanguages**
-    - Description : Récupère toutes les langues supportées par le service Frenglish
-    - Retourne : `Promise<string[]>`
+    - Description : récupère toutes les langues prises en charge par le service Frenglish
+    - Valeur de retour : `Promise<string[]>`
 
 5.  **getSupportedFileTypes**
-    - Description : Récupère tous les types de fichiers pouvant être traités pour la traduction
-    - Retourne : `Promise<string[]>`
+    - Description : récupère tous les types de fichiers pouvant être traités pour la traduction
+    - Valeur de retour : `Promise<string[]>`
 
 ### Méthodes de gestion des fichiers
 
 1. **getTextMap**
-   - Description : Récupère la carte des textes du projet, qui contient les correspondances de contenu pour assurer la cohérence
-   - Retourne : `Promise<{ content: FlatJSON[] } | null>`
+   - Description : récupère la table de correspondance des textes du projet, qui contient les correspondances entre les contenus textuels pour assurer leur cohérence
+   - Valeur de retour : `Promise<{ content: FlatJSON[] } | null>`
 
 ### Méthodes du glossaire
-Consultez [Règles et glossaire](./rules-and-glossary.md) pour voir des exemples.
+Consultez [Règles et glossaire](./rules-and-glossary.md) pour des exemples.
 1.  **saveGlossaryEntries**
-    - Description : Ajoute ou met à jour des termes du glossaire. Les termes que vous n’envoyez pas sont conservés
+    - Description : ajoute ou met à jour des termes du glossaire. Les termes que vous n’envoyez pas sont conservés
     - Paramètres :
       - `entries`: TranslationResponse\[] - Une entrée par langue cible, chacune associant les termes sources à leurs traductions
-    - Renvoie : `Promise<{ success: boolean }>`
+    - Valeur de retour : `Promise<{ success: boolean }>`
 
 2.  **getGlossaryEntries**
-    - Description : Récupère le glossaire du projet, avec une entrée par langue cible
-    - Retourne : `Promise<TranslationResponse[]>`
+    - Description : récupère le glossaire du projet, avec une entrée par langue cible
+    - Valeur de retour : `Promise<TranslationResponse[]>`
 
 3.  **modifyGlossaryEntries**
-    - Description : Modifie les termes existants du glossaire dans une langue cible
+    - Description : modifie les termes existants du glossaire dans une langue cible
     - Paramètres :
       - `entries`: GlossaryModification\[] - Les termes à modifier (`oldKey`, `newKey`, `oldValue`, `newValue`)
-      - `language`: string (facultatif) - La langue cible dans laquelle modifier les termes du glossaire. Obligatoire lorsque le projet comporte plusieurs langues cibles
-    - Renvoie : `Promise<{ success: boolean, language: string, updated: number }>`
+      - `language`: string (facultatif) - Langue cible dans laquelle modifier les termes. Obligatoire lorsque le projet comporte plusieurs langues cibles
+    - Valeur de retour : `Promise<{ success: boolean, language: string, updated: number }>`
 
 4.  **deleteGlossaryEntries**
-    - Description : Supprime des termes du glossaire, désignés par leur texte source
+    - Description : supprime les termes du glossaire désignés par leur texte source
     - Paramètres :
       - `entries`: string\[] - Textes sources des termes à supprimer
-      - `language`: string (facultatif) - Indiquez la langue dont vous souhaitez supprimer la traduction. Omettez ce paramètre pour supprimer les termes dans toutes les langues
-    - Renvoie : `Promise<{ success: boolean, removed: number }>`
+      - `language`: string (facultatif) - Indique la langue cible dans laquelle supprimer les traductions des termes. Omettez ce paramètre pour supprimer les termes dans toutes les langues
+    - Valeur de retour : `Promise<{ success: boolean, removed: number }>`
 
-### Méthodes de gestion de domaine
+### Méthodes de gestion des domaines
 
 1.  **getProjectDomain**
-    - Description : Récupère l’URL de domaine associée au projet actuel
-    - Retourne : `Promise<string>`
+    - Description : récupère l’URL du domaine associé au projet actuel
+    - Valeur de retour : `Promise<string>`
 
 2.  **getPublicAPIKeyFromDomain**
     - Description : Récupère la clé API publique associée à un domaine donné
     - Paramètres :
-      - `domainURL` : string - URL du domaine pour obtenir la clé API
-    - Retourne : `Promise<string>`
+      - `domainURL` : string - URL du domaine dont vous souhaitez récupérer la clé API
+    - Valeur de retour : `Promise<string>`
 
 ## Types de configuration
 

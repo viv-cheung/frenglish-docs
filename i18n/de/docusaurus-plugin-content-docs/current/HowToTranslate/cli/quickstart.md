@@ -1,25 +1,25 @@
 ---
 id: cli-quickstart
 sidebar_position: 4
-description: Installieren Sie die Frenglish-CLI, melden Sie sich an und übersetzen Sie Ihre Lokalisierungsdateien über das Terminal. Mit Befehlen, Optionen und Umgebungsvariablen.
+description: Installieren Sie die Frenglish-CLI, melden Sie sich an und übersetzen Sie Ihre Lokalisierungsdateien über das Terminal. Diese Anleitung enthält Befehle, Optionen und Umgebungsvariablen.
 slug: /CLI
 ---
 
-# CLI Schnellstart
+# CLI-Schnellstart
 
 ## Einführung
-Ein leistungsstarkes Kommandozeilen-Tool zur Verwaltung von Übersetzungen mit Frenglish.ai. Mit diesem CLI-Tool kannst du Übersetzungsprojekte verwalten, Einstellungen konfigurieren und Übersetzungen für deine Lokalisierungsdateien direkt im Terminal generieren.
+Eine leistungsstarke Befehlszeilenschnittstelle zur Verwaltung von Übersetzungen mit Frenglish.ai. Mit diesem CLI-Tool können Sie Ihre Übersetzungsprojekte verwalten, Einstellungen konfigurieren und Übersetzungen für Ihre Lokalisierungsdateien erstellen – alles direkt im Terminal.
 
 ## Funktionen
 
-- 🔐 Sichere Authentifizierung mit Frenglish.ai
-- 📦 Projektverwaltung (neue Projekte erstellen oder bestehende nutzen)
+- 🔐 Sichere Authentifizierung bei Frenglish.ai
+- 📦 Projektverwaltung (neue Projekte erstellen oder bestehende verwenden)
 - 🌍 Unterstützung mehrerer Sprachen
-- 📂 Interaktive Verzeichnisauswahl für die Dateiauswahl
-- ⚙️ Flexible Konfigurationsmöglichkeiten
-- 🔄 Unterstützung für vollständige und inkrementelle Übersetzungen
-- 🧪 Testmodus mit Unterstützung für Mock-Daten
-- 💾 Lokale Konfigurationsspeicherung. Alle deine Konfigurations- und Projektänderungen werden auch auf Frenglish.ai übernommen.
+- 📂 Interaktive Verzeichnisnavigation zur Dateiauswahl
+- ⚙️ Flexible Konfigurationsoptionen
+- 🔄 Unterstützung vollständiger und inkrementeller Übersetzungen
+- 🧪 Testmodus mit Unterstützung für simulierte Daten
+- 💾 Dauerhafte lokale Speicherung der Konfiguration. Alle Änderungen an Ihrer Konfiguration und Ihren Projekten werden auch auf Frenglish.ai angezeigt.
 
 ## Installation
 
@@ -27,7 +27,7 @@ Ein leistungsstarkes Kommandozeilen-Tool zur Verwaltung von Übersetzungen mit F
 npm install -g @frenglish/cli
 ```
 
-## Nutzung
+## Verwendung
 
 ### Grundlegende Befehle
 
@@ -40,19 +40,19 @@ frenglish translate
 ```
 
 ## Interaktiver Ablauf
-Wenn du `frenglish login` ausführst, wirst du durch einen interaktiven Einrichtungs- und Übersetzungsprozess geführt:
-1. **Authentifizierung**: Öffnet deinen Browser für einen sicheren Login
-2. **Projektauswahl**: Wähle, ob du ein neues Projekt erstellen oder ein bestehendes verwenden möchtest
-3. **Konfiguration**: Richte deine Übersetzungseinstellungen ein, aktualisiere oder bestätige sie:
+Wenn Sie `frenglish login` ausführen, werden Sie durch einen interaktiven Einrichtungs- und Übersetzungsprozess geführt:
+1. **Authentifizierung**: Öffnet Ihren Browser für eine sichere Anmeldung
+2. **Projektauswahl**: Erstellen Sie ein neues Projekt oder verwenden Sie ein bestehendes
+3. **Konfiguration**: Richten Sie Ihre Übersetzungseinstellungen ein oder aktualisieren oder bestätigen Sie sie:
    - Projektname
    - Ausgangssprache
    - Zielsprachen
    - Übersetzungspfade
    - Übersetzungsregeln
-4. **Übersetzung**: Möglichkeit, direkt mit der Übersetzung zu starten
+4. **Übersetzung**: Möglichkeit, die Übersetzung sofort zu starten
 
 ## Lokale Konfiguration
-Der interaktive CLI-Ablauf speichert deine Einstellungen in `frenglish.config.json` im Projektverzeichnis. Enthalten sind:
+Der interaktive CLI-Ablauf speichert Ihre Konfiguration in `frenglish.config.json` im Stammverzeichnis Ihres Projekts. Dazu gehören:
 - Projektname
 - Übersetzungspfade
 - Spracheinstellungen
@@ -60,7 +60,7 @@ Der interaktive CLI-Ablauf speichert deine Einstellungen in `frenglish.config.js
 
 und mehr
 
-## Befehlsbeispiele ohne interaktiven Ablauf
+## Befehlsbeispiele ohne den interaktiven Ablauf
 
 ```bash
 # Basic translation with default settings
@@ -77,7 +77,7 @@ frenglish translate --partialConfig "./config.json"
 ```
 
 ### Übersetzungsoptionen
-Beim Ausführen von `frenglish translate` kannst du folgende Optionen verwenden:
+Beim Ausführen von `frenglish translate` können Sie die folgenden Optionen verwenden:
 
 ```bash
 --apiKey <key>           # Frenglish API key (or set via FRENGLISH_API_KEY)
@@ -87,7 +87,7 @@ Beim Ausführen von `frenglish translate` kannst du folgende Optionen verwenden:
 ```
 
 #### Umgebungsvariablen \[OPTIONAL]
-Diese benötigen Sie nur, wenn Sie `frenglish.config.json` nicht verwenden. Die Datei wird von `frenglish login` im Stammverzeichnis Ihres Projekts erstellt, um Ihre Einstellungen zu speichern.
+Diese benötigen Sie nur, wenn Sie `frenglish.config.json` nicht verwenden. Diese Datei wird von `frenglish login` im Stammverzeichnis Ihres Projekts erstellt, um Ihre Einstellungen zu speichern.
 
 ```bash
 FRENGLISH_API_KEY=<your_api_key>
@@ -97,4 +97,4 @@ EXCLUDED_TRANSLATION_PATH=<json_array_of_excluded_paths>
 ```
 
 ## Support
-Weitere Informationen findest du unter [https://www.frenglish.ai](https://www.frenglish.ai)
+Weitere Informationen finden Sie unter [https://www.frenglish.ai](https://www.frenglish.ai)

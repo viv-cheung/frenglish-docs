@@ -1,10 +1,10 @@
 ---
-description: Définissez le ton et le style de vos traductions à l’aide de règles, et préservez les noms de produits et les termes clés grâce à un glossaire, avec le SDK ou l’API Frenglish.
+description: Avec le SDK ou l’API Frenglish, définissez le ton et le style de vos traductions à l’aide de règles, et fixez la forme à utiliser pour les noms de produits et les termes clés à l’aide d’un glossaire.
 ---
 
 # Règles de traduction et glossaire
 Contrôlez la façon dont Frenglish traduit votre contenu de deux manières :
-- **Règles** : instructions sur le ton, le style et votre produit, rédigées en langage courant.
+- **Règles** : instructions rédigées en langage courant sur le ton, le style et votre produit.
 - **Glossaire** : traductions fixes pour des termes précis, comme les noms de produits ou le vocabulaire propre à votre secteur.
 
 Les deux se configurent avec la **clé API privée** de votre projet. Les méthodes du glossaire nécessitent `@frenglish/sdk` version 1.0.67 ou ultérieure.
@@ -18,7 +18,7 @@ const frenglish = FrenglishSDK(process.env.FRENGLISH_API_KEY!)
 ---
 
 ## Règles \{#rules}
-Les règles sont des instructions en langage naturel destinées au traducteur. Elles permettent aussi de fournir des informations sur votre produit ou votre public. Les deux champs, `rules` et `rulesPerLanguage`, sont décrits dans la [référence du SDK](./methodDescriptions.md#translation-rules). Pour les enregistrer dans votre projet :
+Les règles sont des instructions rédigées en langage courant pour le traducteur. Elles permettent aussi de fournir des informations sur votre produit ou votre public. Les deux champs, `rules` et `rulesPerLanguage`, sont décrits dans la [référence du SDK](./methodDescriptions.md#translation-rules). Pour les enregistrer dans votre projet :
 
 ```ts
 await frenglish.updateConfiguration({
@@ -32,14 +32,14 @@ await frenglish.updateConfiguration({
 
 > **Envoyez la liste complète.** `rulesPerLanguage` est enregistré dans son intégralité. Incluez toutes les langues à chaque envoi, sinon les langues omises perdront leurs règles.
 
-Pour appliquer des règles à une seule traduction sans modifier les paramètres enregistrés de votre projet, transmettez-les en tant qu’argument `partialConfig` de [`translate`](./methodDescriptions.md#translate), ou utilisez l’option `--partialConfig` de la CLI.
+Pour appliquer des règles à une seule traduction sans modifier les paramètres enregistrés de votre projet, transmettez-les dans l’argument `partialConfig` de [`translate`](./methodDescriptions.md#translate), ou utilisez l’option `--partialConfig` de la CLI.
 
 ---
 
 ## Glossaire
 
 ### Ajouter ou mettre à jour des termes
-Envoyez une entrée par langue cible. Chaque entrée contient un seul fichier `glossary` dont le contenu est une chaîne JSON associant chaque terme source à la traduction souhaitée.
+Envoyez une entrée par langue cible. Chaque entrée contient un seul fichier `glossary` dont le contenu est une chaîne JSON associant votre terme source à la traduction souhaitée.
 
 ```ts
 await frenglish.saveGlossaryEntries([
@@ -63,7 +63,7 @@ await frenglish.saveGlossaryEntries([
 ])
 ```
 
-L’enregistrement ajoute ou met à jour les termes envoyés et conserve les autres. Pour ne pas traduire un nom, associez-le à lui-même, comme pour « Acme Planner » ci-dessus.
+L’enregistrement ajoute ou met à jour les termes envoyés et conserve les autres. Pour qu’un nom ne soit pas traduit, associez-le à lui-même, comme pour « Acme Planner » ci-dessus.
 
 ### Consulter le glossaire
 
@@ -89,7 +89,7 @@ await frenglish.modifyGlossaryEntries(
 // { success: true, language: 'fr', updated: 1 }
 ```
 
-La nouvelle traduction s’applique à la langue indiquée. Toute modification d’un terme source (`newKey`) s’applique à toutes les langues.
+La nouvelle traduction s’applique à la langue indiquée. La modification d’un terme source (`newKey`) s’applique à toutes les langues.
 
 La langue est obligatoire lorsque votre projet comporte plusieurs langues cibles. Sans elle, la requête est refusée.
 
@@ -111,14 +111,14 @@ await frenglish.deleteGlossaryEntries(['Acme Planner'])
 
 ## Bon à savoir
 
-- **Les modifications s’appliquent aux nouvelles traductions.** Les textes déjà traduits conservent leur traduction actuelle. Pour retraduire le contenu existant avec vos nouvelles règles et votre nouveau glossaire, lancez une traduction complète : définissez `isFullTranslation` sur `true` dans [`translate`](./methodDescriptions.md#translate), ou utilisez l’option `--isFullTranslation` de la CLI.
+- **Les modifications s’appliquent aux nouvelles traductions.** Le texte déjà traduit conserve sa traduction actuelle. Pour retraduire le contenu existant avec vos nouvelles règles et votre nouveau glossaire, lancez une traduction complète : définissez `isFullTranslation` sur `true` dans [`translate`](./methodDescriptions.md#translate), ou utilisez l’option `--isFullTranslation` de la CLI.
 - **Limitez le glossaire à l’essentiel.** Répertoriez les termes importants : noms de produits, vocabulaire propre à votre secteur et mots ayant plusieurs traductions possibles.
-- **Tableau de bord et CLI.** Vous pouvez également gérer les règles et le glossaire dans le tableau de bord. La CLI permet de définir les règles avec `frenglish login` ; elle ne dispose pas de commande pour le glossaire.
+- **Tableau de bord et CLI.** Vous pouvez également gérer les règles et le glossaire dans le tableau de bord. La CLI permet de définir des règles avec `frenglish login`, mais ne dispose pas de commande pour le glossaire.
 
 ---
 
 ## Sans le SDK
-Les mêmes opérations sont disponibles sous forme de requêtes `POST` vers `https://api.frenglish.ai`, avec votre clé API privée comme valeur de `apiKey` dans le corps JSON.
+Les mêmes opérations sont disponibles sous forme de requêtes `POST` vers `https://api.frenglish.ai`, avec votre clé API privée dans le champ `apiKey` du corps JSON.
 
 | Point de terminaison                           | Corps                                                             |
 | ---------------------------------------------- | ----------------------------------------------------------------- |
@@ -128,7 +128,7 @@ Les mêmes opérations sont disponibles sous forme de requêtes `POST` vers `htt
 | `/api/project/modify-project-glossary-entries` | `{ apiKey, entries, language }`                                   |
 | `/api/project/delete-project-glossary-entries` | `{ apiKey, entries, language }`                                   |
 
-`entries` utilise les formats présentés ci-dessus, avec une différence pour `modify-project-glossary-entries` : sérialisez la liste des modifications en une chaîne JSON.
+`entries` suit les formats présentés ci-dessus, à une exception près : pour `modify-project-glossary-entries`, sérialisez la liste des modifications en une chaîne JSON.
 
 ```json
 {

@@ -1,12 +1,12 @@
 ---
 id: supported-file-types
 sidebar_position: 3
-description: Dateiformate, die Frenglish übersetzen kann, darunter JSON-, PO-, HTML-, Markdown-, MDX-, Word- und PowerPoint-Dateien.
+description: Dateiformate, die Frenglish übersetzen kann, darunter JSON, PO, HTML, Markdown, MDX sowie Word- und PowerPoint-Dateien.
 slug: /supported-file-types
 ---
 
 # Unterstützte Dateitypen
-Wir arbeiten ständig daran, weitere Dateitypen zu unterstützen. Wenn du einen bestimmten Dateityp vermisst, melde dich gerne bei uns. Hier sind die Dateitypen, die wir aktuell unterstützen:
+Wir arbeiten ständig daran, weitere Dateitypen zu unterstützen. Kontaktieren Sie uns gerne, wenn ein gewünschter Dateityp nicht aufgeführt ist. Hier finden Sie die aktuell unterstützten Dateitypen:
 
 | Format       | Dateiendungen   |
 | ------------ | --------------- |

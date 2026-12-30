@@ -1,5 +1,5 @@
 ---
-description: Legen Sie fest, welche JSON-Felder Frenglish übersetzt. Verwenden Sie keyFilters, um Beschriftungen und Überschriften einzuschließen und IDs, Slugs, URLs und Routen zu überspringen.
+description: Wählen Sie aus, welche JSON-Felder Frenglish übersetzt. Verwenden Sie keyFilters, um Beschriftungen und Überschriften einzuschließen und IDs, Slugs, URLs und Routen zu überspringen.
 ---
 
 # JSON-Schlüsselfilter
@@ -33,7 +33,7 @@ await fr.translate(
 )
 ```
 
-> **Faustregel:** Schließen Sie sichtbare Texte ein; schließen Sie Schlüssel aus, die Routing, Suchvorgänge oder Programmlogik steuern.
+> **Faustregel:** Schließen Sie sichtbare Texte ein und Schlüssel aus, die für Routing, Suchvorgänge oder Programmlogik verwendet werden.
 
 ---
 
@@ -65,7 +65,7 @@ export interface Filter {
 }
 ```
 
-Übergeben Sie `keyFilters` im **aufrufspezifischen `PartialConfiguration`-Argument** an `translate(...)` oder `translateString(...)`.
+Übergeben Sie `keyFilters` im **`PartialConfiguration`-Argument des jeweiligen Aufrufs** an `translate(...)` oder `translateString(...)`.
 
 ---
 
@@ -75,18 +75,18 @@ export interface Filter {
 - **Ohne `*`** entspricht ein Muster jedem Pfad, der seinen Text enthält. `title` entspricht `title`, `meta.title` und `subtitle`, und `id` entspricht auch `video`.
 - **Mit `*`** muss jeder Teil des Musters einem vollständigen Schlüssel entsprechen. Das `*` steht für eine beliebige Anzahl von Schlüsseln oder Array-Positionen:
   - `sections.*.heading` → `sections[0].heading`, `sections[1].heading`, …
-  - `*.id` → `id` auf jeder Ebene, aber nicht `video`.
+  - `*.id` → `id` auf jeder Verschachtelungsebene, aber nicht `video`.
   - `*.meta.title` → jedes `meta.title`, unabhängig vom Präfix.
   - `meta.*` → alles innerhalb von `meta`.
-- **Priorität**: `excludeFilters` haben Vorrang vor `includeFilters`.
-- **Konflikte**: Steht dasselbe Muster in beiden Listen, wird ein Fehler zurückgegeben.
+- **Vorrang**: `excludeFilters` haben Vorrang vor `includeFilters`.
+- **Konflikte**: Dasselbe Muster in beiden Listen führt zu einem Fehler.
 
 ---
 
 ## Beispiele (allgemein)
 
 ### CMS-Inhalte
-Übersetzen Sie Texte für Autoren; lassen Sie Felder aus, die für die maschinelle Verarbeitung bestimmt sind.
+Übersetzen Sie Texte, die für die Autorinnen und Autoren sichtbar sind, und lassen Sie Felder aus, die der maschinellen Verarbeitung dienen.
 
 ```ts
 keyFilters: {
@@ -96,7 +96,7 @@ keyFilters: {
 ```
 
 ### App-Einstellungen
-Lokalisieren Sie Texte, die Nutzer lesen; ignorieren Sie technische Standardwerte.
+Lokalisieren Sie Texte, die Nutzer lesen, und ignorieren Sie technische Standardwerte.
 
 ```ts
 keyFilters: {
@@ -106,7 +106,7 @@ keyFilters: {
 ```
 
 ### Navigationsdaten
-Behalten Sie die Struktur bei; übersetzen Sie nur sichtbare Beschriftungen.
+Behalten Sie die Struktur bei und übersetzen Sie nur sichtbare Beschriftungen.
 
 ```ts
 keyFilters: {
@@ -141,4 +141,4 @@ for (const { language, files } of out.content ?? []) {
 
 ---
 
-_Verwenden Sie `keyFilters`, damit Übersetzungen sicher, vorhersehbar und leicht im Code-Review zu prüfen sind._
+_Verwenden Sie `keyFilters`, damit Übersetzungen sicher und vorhersehbar bleiben und sich bei Code-Reviews leicht prüfen lassen._

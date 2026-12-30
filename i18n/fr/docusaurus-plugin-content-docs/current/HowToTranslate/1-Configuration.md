@@ -7,7 +7,7 @@ slug: /configuration
 
 # Paramètres de traduction
 
-## Gère les paramètres de traduction sur le site Frenglish.ai
+## Gérer les paramètres de traduction sur le site Frenglish.ai
 
 ### Général
 Dans l’onglet **General**, activez **Project Active Status**, puis cliquez sur **Save**. Le projet doit être actif pour que Frenglish puisse traduire son contenu.
@@ -31,8 +31,8 @@ Dans l’onglet **Rules** :
 ![Onglet Rules avec les règles générales et les règles propres à chaque langue](../../../../../assets/rule-configuration.png)
 
 ## Terminologie
-**Langue d’origine** : La langue principale de ton document ou site web. C’est celle que tu mets à jour régulièrement pour ajouter du contenu.
+**Langue source** : langue dans laquelle votre document ou votre page web a été rédigé à l’origine. C’est dans cette langue que vous mettrez régulièrement à jour le document ou la page pour y ajouter du contenu.
 
-**Langues cibles** : Toutes les langues que tu veux offrir
+**Langues cibles** : toutes les langues que vous souhaitez prendre en charge
 
-**Règles** : Toutes les règles de traduction que tu veux appliquer pendant la traduction.
+**Règles** : toutes les règles de traduction que vous souhaitez appliquer lors de la traduction.

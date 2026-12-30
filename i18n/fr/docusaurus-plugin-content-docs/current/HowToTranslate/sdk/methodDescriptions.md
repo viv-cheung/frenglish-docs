@@ -1,47 +1,47 @@
 ---
 id: method-descriptions
 sidebar_position: 2
-description: Référence des méthodes de traduction du SDK Frenglish, avec les paramètres, les valeurs de retour, les erreurs, les exemples, les règles de traduction et les filtres de clés JSON.
+description: "Référence des méthodes de traduction du SDK Frenglish : paramètres, valeurs de retour, erreurs, exemples, règles de traduction et filtres de clés JSON."
 ---
 
 # Référence des méthodes du SDK
 
 ## Introduction
-Le SDK Frenglish est un outil puissant qui permet aux développeurs d’intégrer la traduction automatique de contenu dans leurs applications. Ce SDK gère tout le processus de traduction, de l’envoi du contenu à traduire jusqu’à la récupération du contenu traduit. Ce document donne des infos détaillées sur chaque méthode du SDK.
+Le SDK Frenglish est un outil puissant qui permet aux développeurs d’intégrer la traduction automatique de contenu à leurs applications. Il prend en charge l’ensemble du processus de traduction, de l’envoi du contenu à traduire à la récupération du contenu traduit. Ce document explique en détail comment utiliser chaque méthode du SDK.
 
 ## Installation
-Réfère-toi au [Guide de démarrage rapide](./quickstart.md#installation) pour les instructions d’installation.
+Consultez le [guide de démarrage rapide](./quickstart.md#installation) pour les instructions d’installation.
 
-## Règles et filtres par clé \{#rules-and-key-filters}
-Les options de configuration qui déterminent _ce qui_ est traduit et _comment_ peuvent être regroupées sous les règles et les filtres de clés. Vous pouvez les transmettre via `partialConfig` lors de l'appel à `translate()` ou `translateString()`, ou les définir dans le tableau de bord de votre projet.
+## Règles et filtres de clés \{#rules-and-key-filters}
+Les options de configuration qui déterminent _ce qui_ est traduit et _comment_ peuvent être regroupées en règles et en filtres de clés. Vous pouvez les transmettre via `partialConfig` lors de l’appel à `translate()` ou `translateString()`, ou les définir dans le tableau de bord de votre projet.
 
 ### Règles de traduction \{#translation-rules}
 
-- **rules** (chaîne de caractères, optionnelle) – Instructions générales pour le traducteur (ex. : ton, terminologie, style). Appliquées à toutes les langues cibles, sauf si elles sont remplacées par des règles spécifiques à une langue.
-- **rulesPerLanguage** (tableau de `{ language, rules }`, optionnel) – Remplace les règles pour certaines langues cibles. Chaque entrée contient un code langue (ex : `"fr"`) et une chaîne `rules`. Utile si une locale nécessite un style ou une terminologie différente.
+- **rules** (chaîne, facultatif) – Instructions générales pour la traduction (par exemple, ton, terminologie, style). Elles s’appliquent à toutes les langues cibles, sauf si des règles propres à une langue les remplacent.
+- **rulesPerLanguage** (tableau de `{ language, rules }`, facultatif) – Remplace les règles pour certaines langues cibles. Chaque entrée contient un code de langue (par exemple, `"fr"`) et une chaîne `rules`. Utile lorsqu’une langue nécessite un style ou une terminologie différente.
 
 Pour un exemple d’enregistrement de règles dans votre projet, consultez [Règles et glossaire](./rules-and-glossary.md#rules).
 
-### Filtres d’inclusion et d’exclusion (filtres par clé) \{#include-and-exclude-filters-key-filters}
-Les filtres de clés déterminent quelles **clés** de votre JSON (ou autre contenu structuré) sont envoyées à la traduction. Ils s'appliquent au chemin de la clé (ex : clé de premier niveau `"title"` ou chemin imbriqué comme `"meta.description"`).
--   **keyFilters** (objet ou `null`, optionnel) :
-    - **includeFilters** – Tableau de motifs. Lorsqu'il n'est **pas vide**, seules les clés dont le chemin correspond à **au moins un** de ces motifs sont traduites. Toutes les autres clés restent inchangées.
-    - **excludeFilters** – Tableau de motifs. Les clés dont le chemin correspond à **l'un** de ces motifs **ne sont pas** traduites ; elles restent dans la langue d'origine.
+### Filtres d’inclusion et d’exclusion (filtres de clés) \{#include-and-exclude-filters-key-filters}
+Les filtres de clés déterminent quelles **clés** de votre JSON (ou d’un autre contenu structuré) sont envoyées pour traduction. Ils s’appliquent au chemin de la clé (par exemple, une clé de premier niveau comme `"title"` ou un chemin imbriqué comme `"meta.description"`).
+-   **keyFilters** (objet ou `null`, facultatif) :
+    - **includeFilters** – Tableau de motifs. Lorsqu’il **n’est pas vide**, seules les clés dont le chemin correspond à **au moins un** de ces motifs sont traduites. Toutes les autres clés restent inchangées.
+    - **excludeFilters** – Tableau de motifs. Les clés dont le chemin correspond à **l’un** de ces motifs ne sont **pas** traduites et restent dans la langue source.
     - Si `includeFilters` et `excludeFilters` sont tous deux `null` ou vides, **toutes** les clés sont traduites (aucun filtrage).
-    - **Comportement si les deux sont définis :** L'inclusion est appliquée en premier (seules les clés correspondantes sont candidates) ; puis l'exclusion est appliquée (les clés correspondantes sont retirées de cet ensemble). Ainsi, une clé est traduite uniquement si elle correspond à un motif d'inclusion (si des inclusions sont présentes) et ne correspond à aucun motif d'exclusion.
+    - **Comportement lorsque les deux sont définis :** le filtre d’inclusion est appliqué en premier (seules les clés correspondantes sont retenues), puis le filtre d’exclusion est appliqué (les clés correspondantes sont retirées de cet ensemble). Une clé n’est donc traduite que si elle correspond à un motif d’inclusion (lorsque des filtres d’inclusion sont définis) et ne correspond à aucun motif d’exclusion.
 
--   **keyFiltersPerLanguage** (tableau de `{ language, keyFilters }`, optionnel) – Remplace les filtres de clés par langue cible. Chaque entrée contient un code langue et un objet `keyFilters` avec ses propres `includeFilters` et `excludeFilters`. Si vous ne définissez pas de filtre par langue pour une langue, le filtre global `keyFilters` est utilisé pour cette langue.
+-   **keyFiltersPerLanguage** (tableau de `{ language, keyFilters }`, facultatif) – Remplace les filtres de clés pour chaque langue cible. Chaque entrée contient un code de langue et un objet `keyFilters` avec ses propres `includeFilters` et `excludeFilters`. Si vous ne définissez pas de filtre propre à une langue, le paramètre global `keyFilters` est utilisé pour cette langue.
 
-**Format des motifs :** chaque motif est un chemin de clés séparées par des points (par exemple `title`, `meta.description`). Le chemin de clés d’une entrée est comparé à ces motifs. Un motif sans `*` correspond à tous les chemins de clés qui contiennent son texte : `id` correspond donc aussi à `video`. Utilisez `*` pour cibler des clés entières : `*` représente un nombre quelconque de clés ou de positions dans un tableau. Ainsi, `*.id` correspond à `id` à n’importe quel niveau, et `meta.*` correspond à tout ce qui se trouve dans `meta`. Pour en savoir plus, consultez les [filtres de clés JSON](./json-field-filters.md#pattern-syntax). Vous ne pouvez pas utiliser le même motif dans les listes d’inclusion et d’exclusion.
+**Format des motifs :** chaque motif est un chemin de clés dont les éléments sont séparés par des points (par exemple, `title`, `meta.description`). Le chemin de clés d’une entrée est comparé à ces motifs. Un motif sans `*` correspond à tout chemin de clés qui contient son texte : ainsi, `id` correspond aussi à `video`. Utilisez `*` pour cibler des clés entières : `*` représente un nombre quelconque de clés ou de positions dans un tableau. Ainsi, `*.id` correspond à `id` à n’importe quel niveau d’imbrication, et `meta.*` correspond à tout ce qui se trouve dans `meta`. Pour en savoir plus, consultez [Filtres de clés JSON](./json-field-filters.md#pattern-syntax). Vous ne pouvez pas utiliser le même motif à la fois pour l’inclusion et l’exclusion.
 
-**Cas d'utilisation typiques :**
-- **Inclure uniquement certaines clés :** Définissez `includeFilters` avec les motifs des clés que vous souhaitez traduire (ex : `["title", "meta.label"]`). Tout le reste reste non traduit.
-- **Exclure des clés sensibles ou non traduisibles :** Définissez `excludeFilters` avec les motifs des clés à ne pas traduire (ex : `["internalId", "code", "url"]`). Toutes les autres clés sont traduites.
-- **Clés différentes selon la langue :** Utilisez `keyFiltersPerLanguage` pour que, par exemple, une langue ne reçoive qu'un sous-ensemble de clés tandis qu'une autre reçoive toutes les clés.
+**Cas d’utilisation courants :**
+- **Inclure uniquement certaines clés :** définissez `includeFilters` avec les motifs correspondant aux clés à traduire (par exemple, `["title", "meta.label"]`). Tout le reste demeure non traduit.
+- **Exclure les clés sensibles ou non traduisibles :** définissez `excludeFilters` avec les motifs correspondant aux clés qui ne doivent pas être traduites (par exemple, `["internalId", "code", "url"]`). Toutes les autres clés sont traduites.
+- **Utiliser des clés différentes selon la langue :** utilisez `keyFiltersPerLanguage` pour qu’une langue ne reçoive, par exemple, qu’un sous-ensemble de clés, tandis qu’une autre les reçoit toutes.
 
-**Exemple : JSON d'entrée vs sortie avec filtres**
+**Exemple : JSON d’entrée et résultat avec filtres**
 
-Supposons que la langue d'origine soit l'anglais et que vous traduisiez en français. JSON d'entrée :
+Supposons que la langue source soit l’anglais et que vous traduisiez vers le français. JSON d’entrée :
 
 ```json
 {
@@ -54,7 +54,7 @@ Supposons que la langue d'origine soit l'anglais et que vous traduisiez en fran�
 }
 ```
 
-- **Avec `includeFilters: ["title", "meta.label"]`** — Seuls ces chemins de clés sont traduits ; le reste reste dans la langue d'origine :
+- **Avec `includeFilters: ["title", "meta.label"]`** — Seuls ces chemins de clés sont traduits ; le reste demeure dans la langue source :
 
 ```json
 {
@@ -67,7 +67,7 @@ Supposons que la langue d'origine soit l'anglais et que vous traduisiez en fran�
 }
 ```
 
-- **Avec `excludeFilters: ["id", "code"]`** — Tout est traduit sauf les clés dont le chemin contient `id` ou `code` :
+- **Avec `excludeFilters: ["id", "code"]`** — Tout est traduit, sauf les clés dont le chemin contient `id` ou `code` :
 
 ```json
 {
@@ -80,7 +80,7 @@ Supposons que la langue d'origine soit l'anglais et que vous traduisiez en fran�
 }
 ```
 
-Vous pouvez transmettre des filtres de clés dans `partialConfig` lors de l'appel à `translate()` ; voir les paramètres de [translate](#translate) et l'exemple ci-dessous dans cette section.
+Vous pouvez transmettre des filtres de clés dans `partialConfig` lors de l’appel à `translate()` ; consultez les paramètres de [translate](#translate) et l’exemple ci-dessous dans cette section.
 
 ## Méthodes du SDK
 
@@ -90,26 +90,26 @@ Vous pouvez transmettre des filtres de clés dans `partialConfig` lors de l'appe
 translate(content: string[], isFullTranslation?: boolean, filenames?: string[], partialConfig?: PartialConfiguration): Promise<RequestTranslationResponse>
 ```
 
-Envoie du contenu à traduire. Cette méthode gère automatiquement le polling et retourne le contenu traduit une fois terminé.
+Envoie du contenu à traduire. Cette méthode vérifie automatiquement et à intervalles réguliers l’état de la demande, puis renvoie le contenu traduit une fois la traduction terminée.
 
 #### Paramètres :
 
-- content: string\[] - Un tableau de textes à traduire. Chaque élément représente un morceau de contenu distinct.
+- content: string\[] - Tableau de contenus textuels à traduire. Chaque élément représente un contenu distinct.
 - isFullTranslation: boolean (facultatif, false par défaut) - Contrôle le comportement de la traduction :
-  - Quand c’est false (par défaut) : Optimise la traduction en vérifiant le contenu déjà traduit dans la base de données. Seul le contenu nouveau ou modifié est traduit, ce qui réduit le temps et les coûts.
-  - Quand c’est true : Force une retraduction complète de tout le contenu, sans tenir compte des traductions existantes.
-- filenames: string\[] (optionnel) - Un tableau de noms de fichiers correspondant à chaque élément de contenu. Sert à suivre et identifier les traductions dans ton projet. Si fourni, doit avoir la même longueur que le tableau de contenu. Les noms de fichiers doivent inclure les extensions (ex : .json).
-- partialConfig : PartialConfiguration (optionnel) - Remplace les paramètres de configuration par défaut pour cette traduction. Principales options :
+  - Lorsque la valeur est false (par défaut) : optimise la traduction en vérifiant le contenu déjà traduit dans la base de données. Seul le contenu nouveau ou modifié est traduit, ce qui réduit le temps et les coûts de traduction.
+  - Lorsque la valeur est true : force une nouvelle traduction complète de tout le contenu, sans tenir compte des traductions existantes.
+- filenames: string\[] (facultatif) - Tableau des noms de fichiers correspondant à chaque élément de contenu. Utilisé pour suivre et identifier les traductions dans votre projet. S’il est fourni, il doit contenir autant d’éléments que le tableau content. Les noms de fichiers doivent inclure leur extension (par exemple, .json).
+- partialConfig: PartialConfiguration (facultatif) - Remplace les paramètres de configuration par défaut pour cette traduction. Options principales :
   - **originLanguage**, **languages** – Codes des langues source et cibles.
   - **rules**, **rulesPerLanguage** – Règles de traduction (voir [Règles et filtres de clés](#rules-and-key-filters)).
-  - **keyFilters** – `{ includeFilters: string[], excludeFilters: string[] } | null` pour inclure ou exclure des clés de la traduction (voir [Filtres d'inclusion et d'exclusion](#include-and-exclude-filters-key-filters)).
-  - **keyFiltersPerLanguage** – Remplacements par langue pour les filtres de clés (voir [Filtres d'inclusion et d'exclusion](#include-and-exclude-filters-key-filters)).
+  - **keyFilters** – `{ includeFilters: string[], excludeFilters: string[] } | null` pour inclure ou exclure des clés de la traduction (voir [Filtres d’inclusion et d’exclusion](#include-and-exclude-filters-key-filters)).
+  - **keyFiltersPerLanguage** – Filtres de clés propres à chaque langue, qui remplacent les filtres globaux (voir [Filtres d’inclusion et d’exclusion](#include-and-exclude-filters-key-filters)).
   - **autoMergeToBaseBranch** – Paramètre de fusion automatique.
 
-#### Retourne :
-Une Promise qui retourne un objet RequestTranslationResponse contenant :
-- translationId: number - Identifiant unique pour la demande de traduction.
-- content?: TranslationResponse\[] - Tableau d’objets TranslationResponse, chacun représentant le contenu traduit pour une langue spécifique.
+#### Valeur de retour :
+Une Promise qui se résout en un objet RequestTranslationResponse contenant :
+- translationId: number - Identifiant unique de la demande de traduction.
+- content?: TranslationResponse\[] - Tableau d’objets TranslationResponse, chacun représentant le contenu traduit pour une langue donnée.
 
 #### Exemple :
 
@@ -136,7 +136,7 @@ try {
 }
 ```
 
-**Exemple avec filtres d'inclusion/exclusion** (traduire uniquement certaines clés, ou en exclure d'autres) :
+**Exemple avec des filtres d’inclusion et d’exclusion** (traduire uniquement certaines clés ou en exclure d’autres) :
 
 ```javascript
 // Only translate keys matching these patterns; leave all other keys unchanged
@@ -162,8 +162,8 @@ const translation = await frenglish.translate(contents, false, filenames, partia
 
 #### Erreurs :
 
-- Lance une erreur si la demande de traduction échoue ou si le polling dépasse le temps maximal autorisé.
-- Lance une erreur si la traduction est annulée.
+- Lève une erreur si la demande de traduction échoue ou si les vérifications périodiques de son état se poursuivent au-delà du délai maximal autorisé.
+- Lève une erreur si la traduction est annulée.
 
 ### translateString
 
@@ -173,13 +173,13 @@ translateString(content: string | string[], lang: string, isFullTranslation?: bo
 
 #### Paramètres :
 
-- content: string | string\[] - Le texte à traduire ou un tableau de textes.
-- lang: string - Le code de la langue cible (ex : 'fr' pour le français).
-- isFullTranslation: boolean (facultatif, false par défaut) - Si la valeur est true, retraduit le texte même si une traduction existe déjà.
-- partialConfig: PartialConfiguration (optionnel) - Permet de remplacer les paramètres de configuration par défaut pour cette traduction. Même structure que la méthode translate().
+- content: string | string\[] - Texte à traduire ou tableau de textes.
+- lang: string - Code de la langue cible (par exemple, « fr » pour le français).
+- isFullTranslation: boolean (facultatif, false par défaut) - Lorsque la valeur est true, traduit à nouveau le texte même si une traduction existe déjà.
+- partialConfig: PartialConfiguration (facultatif) - Remplace les paramètres de configuration par défaut pour cette traduction. Même structure que dans la méthode translate().
 
-#### Retourne :
-Une Promise qui se résout avec la chaîne traduite ou, si un tableau a été fourni, avec un tableau de chaînes traduites.
+#### Valeur de retour :
+Une Promise qui fournit la chaîne traduite ou, si un tableau a été fourni, un tableau de chaînes traduites.
 
 #### Exemple :
 
@@ -194,8 +194,8 @@ try {
 
 #### Erreurs :
 
-- Lance une erreur si la langue cible n’est pas supportée.
-- Lance une erreur si la demande de traduction échoue ou si le polling dépasse le temps maximal autorisé.
+- Lève une erreur si la langue cible n’est pas prise en charge.
+- Lève une erreur si la demande de traduction échoue ou si les vérifications périodiques de son état se poursuivent au-delà du délai maximal autorisé.
 
 ### getTranslationContent
 
@@ -203,13 +203,13 @@ try {
 getTranslationContent(translationId: number): Promise<TranslationResponse[]>
 ```
 
-Récupère le contenu traduit pour une demande de traduction terminée.
+Récupère le contenu traduit d’une demande de traduction terminée.
 
 #### Paramètres :
 
-- translationId: number - L’identifiant unique pour la demande de traduction.
+- translationId: number - Identifiant unique de la demande de traduction.
 
-#### Retourne :
+#### Valeur de retour :
 Une Promise qui se résout en un tableau d’objets TranslationResponse.
 
 #### Exemple :
@@ -225,7 +225,7 @@ try {
 
 #### Erreurs :
 
-- Lance une erreur si la demande échoue.
+- Lève une erreur si la demande échoue.
 
 ### getDefaultConfiguration
 
@@ -238,8 +238,8 @@ Récupère la configuration par défaut du SDK Frenglish.
 #### Paramètres :
 Aucun.
 
-#### Retourne :
-Une Promise qui retourne un objet Configuration.
+#### Valeur de retour :
+Une Promise qui se résout en un objet Configuration.
 
 #### Exemple :
 
@@ -254,7 +254,7 @@ try {
 
 #### Erreurs :
 
-- Lance une erreur si la demande échoue.
+- Lève une erreur si la demande échoue.
 
 ### getSupportedLanguages
 
@@ -262,13 +262,13 @@ try {
 getSupportedLanguages(): Promise<string[]>
 ```
 
-Récupère la liste des langues supportées par l’API Frenglish.
+Récupère la liste des langues prises en charge par l’API Frenglish.
 
 #### Paramètres :
 Aucun.
 
-#### Retourne :
-Une Promise qui se résout en un tableau de codes de langue pris en charge.
+#### Valeur de retour :
+Une Promise qui se résout en un tableau contenant les codes des langues prises en charge.
 
 #### Exemple :
 
@@ -287,13 +287,13 @@ try {
 getSupportedFileTypes(): Promise<string[]>
 ```
 
-Récupère la liste des types de fichiers supportés par l’API Frenglish.
+Récupère la liste des types de fichiers pris en charge par l’API Frenglish.
 
 #### Paramètres :
 Aucun.
 
-#### Retourne :
-Une Promise qui se résout en un tableau d’extensions de fichier prises en charge.
+#### Valeur de retour :
+Une Promise qui se résout en un tableau contenant les extensions des types de fichiers pris en charge.
 
 #### Exemple :
 
@@ -308,4 +308,4 @@ try {
 
 #### Erreurs :
 
-- Lance une erreur si la demande échoue.
+- Lève une erreur si la demande échoue.

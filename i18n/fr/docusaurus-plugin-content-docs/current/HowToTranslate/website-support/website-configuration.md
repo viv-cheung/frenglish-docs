@@ -1,31 +1,31 @@
 ---
 id: website-quickstart
 sidebar_position: 1
-description: Traduisez votre site web sans modifier son code. Ajoutez votre domaine, mettez à jour votre DNS et publiez chaque version linguistique à une URL distincte, optimisée pour le référencement.
+description: Traduisez votre site web sans modifier son code. Ajoutez votre domaine, mettez à jour votre configuration DNS et rendez chaque version linguistique accessible à sa propre URL optimisée pour le référencement.
 slug: /website-quickstart
 ---
 
 # Traduire votre site web
-Frenglish.ai offre la traduction de site web en temps réel grâce à un système de proxy inversé. Quand des visiteurs accèdent à ton site, notre worker Cloudflare intercepte la requête, récupère ton contenu original, le traduit, puis sert la version traduite dans la langue préférée du visiteur.
+Frenglish.ai traduit les sites web en temps réel à l’aide d’un proxy inverse. Lorsqu’une personne accède à votre site, notre worker Cloudflare intercepte la requête, récupère votre contenu original, le traduit et lui présente la version traduite dans sa langue préférée.
 
-## Configuration de la traduction de site web
-![Onglet Website avec le domaine et les enregistrements DNS à configurer](../../../../../../assets/website-configuration.png)
-1.  **Prépare ton projet**
-    - Connecte-toi à ton tableau de bord Frenglish.ai
-    - Configure les langues cibles que tu veux
-    - Active ton projet
-    - Va dans l’onglet Site web
+## Configurer la traduction de votre site web
+![Onglet Site web avec le domaine et les enregistrements DNS à configurer](../../../../../../assets/website-configuration.png)
+1.  **Préparez votre projet**
+    - Connectez-vous à votre tableau de bord Frenglish.ai
+    - Configurez les langues cibles souhaitées
+    - Activez votre projet
+    - Accédez à l’onglet Site web
 
-2.  **Enregistre ton domaine**
-    - Ajoute le domaine de ton site dans l’onglet Site web
-    - Copie la configuration DNS fournie
+2.  **Enregistrez votre domaine**
+    - Ajoutez le domaine de votre site web dans l’onglet Site web
+    - Copiez la configuration DNS fournie
 
-3.  **Configure les paramètres DNS**
-    - Va sur la page de gestion DNS de ton fournisseur de domaine
-    - Suis les instructions affichées sur la page de configuration de ton projet sur Frenglish
+3.  **Configurez les paramètres DNS**
+    - Accédez à la page de gestion DNS de votre fournisseur de domaine
+    - Suivez les instructions fournies sur la page de configuration du site web de votre projet dans Frenglish
 
 ## Tester sans domaine
-Si vous souhaitez tester la fonctionnalité de traduction sans configurer le DNS, vous pouvez ajouter notre extrait JavaScript dans l’élément body de votre page web. Copiez-le depuis l’onglet **Website** de votre projet : il contient déjà votre clé API publique et le numéro de version approprié. Il ressemble à ceci :
+Si vous souhaitez tester la fonctionnalité de traduction sans configurer le DNS, vous pouvez insérer notre extrait de code JavaScript dans l’élément body de votre site web. Copiez-le depuis l’onglet **Site web** de votre projet : il contient déjà votre clé API publique et utilise la bonne version du script. Il se présente ainsi :
 
 ```html
 <script src="https://www.frenglish.ai/frenglish.bundle.js" strategy="beforeInteractive"></script>
@@ -39,51 +39,51 @@ Si vous souhaitez tester la fonctionnalité de traduction sans configurer le DNS
 </script>
 ```
 
-## Comment ça fonctionne
+## Fonctionnement
 
-1. Quand un utilisateur visite ton site, notre système détecte sa langue préférée
-2. La requête passe par notre worker Cloudflare
-3. Le worker va chercher ton contenu original
-4. Le contenu est automatiquement traduit dans la langue préférée de l’utilisateur
-5. La version traduite est servie à l’utilisateur
+1. Lorsqu’une personne visite votre site web, notre système détecte sa langue préférée
+2. La requête est acheminée via notre worker Cloudflare
+3. Le worker récupère votre contenu original
+4. Le contenu est automatiquement traduit dans la langue préférée de la personne
+5. La version traduite lui est présentée
 
-Tes pages traduites seront accessibles à des URLs spécifiques à chaque langue :
+Vos pages traduites seront accessibles à des adresses URL propres à chaque langue :
 - Original : `example.com/`
 - Français : `example.com/fr/`
 - Espagnol : `example.com/es/`
-- (Autres langues selon la configuration de ton projet)
+- (Autres langues configurées dans votre projet)
 
 ## Avantages de cette approche
 
 - La configuration prend quelques minutes, sans modification de votre code
-- Traduction en temps réel sans avoir à maintenir plusieurs versions du site
-- Détection et redirection automatique selon la langue
-- Aucune modification de la structure de ton site web
-- Des URLs optimisées pour le SEO pour chaque langue
+- Traduction en temps réel sans avoir à gérer des versions distinctes pour chaque langue
+- Détection automatique de la langue et routage
+- Aucune modification de la structure existante de votre site web n’est nécessaire
+- URL optimisées pour le référencement dans chaque langue
 - Les pages sont traduites sur le serveur, ce qui permet aux moteurs de recherche d’indexer chaque langue
 
-## Avantages SEO
-Notre système de traduction est conçu pour maximiser la visibilité de ton site sur les moteurs de recherche dans différentes langues et régions :
-1.  **URLs localisées**
-    - Chaque version linguistique a sa propre structure d’URL (ex. : `example.com/fr/`, `example.com/es/`)
-    - Les moteurs de recherche reconnaissent ces URLs comme des versions localisées distinctes de ton contenu
+## Avantages pour le référencement
+Notre système de traduction est conçu pour maximiser la visibilité de votre site web dans les moteurs de recherche, dans différentes langues et régions :
+1.  **URL localisées**
+    - Chaque version linguistique possède sa propre structure d’URL (par exemple, `example.com/fr/`, `example.com/es/`)
+    - Les moteurs de recherche les reconnaissent comme des versions localisées distinctes de votre contenu
 
-2.  **Balises HTML de langue appropriées**
-    - On met automatiquement à jour l’attribut `<html lang="...">` pour chaque langue
-    - Des balises meta spécifiques à chaque langue sont ajoutées pour aider les moteurs de recherche à comprendre la langue du contenu
+2.  **Balises de langue HTML appropriées**
+    - Nous mettons automatiquement à jour l’attribut `lang` de la balise `<html lang="...">` pour chaque langue
+    - Des balises méta propres à chaque langue sont ajoutées pour aider les moteurs de recherche à identifier la langue du contenu
 
-3.  **Implémentation hreflang**
+3.  **Mise en place des balises hreflang**
     - Ajout automatique des balises `<link rel="alternate" hreflang="...">`
-    - Aide les moteurs de recherche à comprendre la relation entre tes pages traduites
-    - Assure que la bonne version linguistique s’affiche dans les résultats de recherche selon la localisation et la langue de l’utilisateur
+    - Aide les moteurs de recherche à comprendre les liens entre vos pages traduites
+    - Garantit que la bonne version linguistique apparaît dans les résultats de recherche en fonction de la localisation et des préférences linguistiques de la personne
 
 4.  **Localisation du contenu**
-    - Tout le contenu est bien traduit, y compris les titres meta, descriptions meta et mots-clés meta
-    - Aide à améliorer le classement dans les résultats locaux pour chaque langue cible
-    - Maintient la valeur SEO sur toutes les versions linguistiques
+    - Tout le contenu est traduit correctement, y compris les titres méta, les descriptions et les mots-clés
+    - Contribue à améliorer le classement dans les résultats de recherche locaux pour chaque langue cible
+    - Préserve les acquis en matière de référencement dans toutes les versions linguistiques
 
 5.  **Traduction côté serveur**
-    - Le contenu est traduit avant d’arriver chez l’utilisateur
-    - Les robots SEO reçoivent directement le contenu traduit, ce qui leur permet de l’indexer tout de suite
+    - Le contenu est traduit avant d’être envoyé au client
+    - Les robots des moteurs de recherche reçoivent immédiatement le contenu traduit et peuvent ainsi l’indexer
 
-Toutes ces optimisations aident les moteurs de recherche à bien indexer ton contenu multilingue, ce qui peut améliorer ton classement dans les résultats locaux et élargir ton audience internationale.
+Ces optimisations aident les moteurs de recherche à indexer correctement votre contenu multilingue. Elles peuvent améliorer votre classement dans les résultats de recherche locaux et vous permettre de toucher un public international plus large.
